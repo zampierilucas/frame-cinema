@@ -1,9 +1,9 @@
 # Getting started
 
-Frame Cinema plays Netflix, HBO Max, Disney+, Prime Video and Plex in a VR
-cinema on Steam Frame. Choose the Moon, Coast, Desert, Observation Deck or
-Dark Room. The app and browser run on the headset; Plex libraries also need
-a reachable Plex Media Server.
+Frame Cinema plays Netflix, HBO Max, Disney+, Prime Video, Plex and Jellyfin in
+a VR cinema on Steam Frame. Choose the Moon, Coast, Desert, Observation Deck or
+Dark Room. The app and browser run on the headset; Plex and Jellyfin libraries
+also need a reachable media server.
 
 You'll need your own service accounts and any required subscriptions.
 Availability and picture quality depend on the provider, subscription, region
@@ -68,7 +68,7 @@ Clouds are included but are outside the view from the seat.
 The brighter stars and catalogued objects are at their real positions. A faint
 background layer uses invented positions.
 
-### Prime Video and Plex
+### Prime Video, Plex and Jellyfin
 
 Prime Video opens the service's website. Sign in with your Amazon account and
 choose a title. Picture quality is subject to Amazon's Linux browser support.
@@ -77,6 +77,14 @@ Plex opens the hosted Plex Web app. Sign in with an account that can access your
 server, and keep that server running and reachable. If Chrome asks for
 local-network access, allow it to connect to a local server. Playback formats,
 transcoding and subscription requirements depend on Chrome and your Plex setup.
+
+Jellyfin has no hosted web app, so Frame Cinema first asks for your server's
+address, such as `192.168.1.20:8096` or `https://jellyfin.example.com`. Type it
+with the keyboard and choose **Connect**. The app remembers the address and
+fills it in next time; to use another server, return to **Services**, open
+Jellyfin again and change it. Then sign in on your server's own page. Addresses
+without `https://` are opened with `http://`, which is common on a home network
+but isn't encrypted.
 
 If Frame Cinema's play or seek buttons are unavailable, use the service's player.
 

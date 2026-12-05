@@ -2,18 +2,23 @@
 import json
 import time
 from urllib.parse import urlparse
+import jellyfin_server
 
 HOSTS = ('netflix.com', 'hbomax.com', 'max.com', 'disneyplus.com', 'primevideo.com',
          'amazon.com', 'amazon.co.uk', 'amazon.de', 'amazon.co.jp', 'app.plex.tv')
 AMAZON_HOSTS = ('amazon.com', 'amazon.co.uk', 'amazon.de', 'amazon.co.jp')
 
 
-def supported_url(url):
+def supported_url(url, jellyfin=None):
+    """A service page; jellyfin is the saved server (None reads it, '' means none)."""
     try:
         parsed = urlparse(url)
         host = parsed.hostname or ''
     except ValueError:
         return False
+    # The wearer's own server may be plain http on the home network.
+    if jellyfin_server.is_client_url(url, jellyfin_server.load() if jellyfin is None else jellyfin):
+        return True
     if parsed.scheme != 'https' or parsed.username is not None or parsed.password is not None:
         return False
     if host == 'app.plex.tv':
@@ -28,7 +33,15 @@ def supported_url(url):
 
 PREFIX = r'''const matchesDomain=(host,domain)=>host===domain || host.endsWith('.'+domain);
 const amazonDomains=['amazon.com','amazon.co.uk','amazon.de','amazon.co.jp'];
+// The saved Jellyfin server ({origin, base}) or null. Its web client is
+// served at <base>/web/ and may use http on the home network.
+const jellyfinServer=JELLYFIN_SERVER;
+const jellyfinSignIn=/^#!?\/(?:login|forgotpassword|forgotpasswordpin|selectserver|addserver|wizard|startup)(?:[./?]|$)/;
+const jellyfinLocation=loc=>!!jellyfinServer && loc.origin===jellyfinServer.origin &&
+ (loc.pathname===jellyfinServer.base+'/web' || loc.pathname.startsWith(jellyfinServer.base+'/web/')) &&
+ !jellyfinSignIn.test(loc.hash);
 const allowedLocation=loc=>{
+ if(jellyfinLocation(loc)) return true;
  if(loc.hostname && loc.protocol && loc.protocol!=='https:') return false;
  if(loc.hostname==='app.plex.tv') return /^\/desktop(?:\/|$)/.test(loc.pathname);
  if(loc.hostname.endsWith('.app.plex.tv')) return false;
@@ -70,6 +83,7 @@ const hboPlayer=hbo && /^\/(video\/watch|player|watch)(\/|$)/.test(location.path
 const prime=matchesDomain(location.hostname,'primevideo.com') ||
  amazonDomains.some(d=>matchesDomain(location.hostname,d));
 const plex=location.hostname==='app.plex.tv';
+const jellyfin=jellyfinLocation(location);
 // Prime's player can overlay its detail page; Plex can keep its existing hash
 // route during playback. A route alone must never classify an autoplay preview.
 // Require a top-document full-size player (or explicit browser fullscreen).
@@ -92,7 +106,12 @@ if(plex && v){
  }
 }
 const plexPlayer=plex && !!v && (fullscreenVideo || (plexFullPlayer && fillsViewport));
-const titlePlayer=netflixPlayer || disneyPlayer || hboPlayer || primePlayer || plexPlayer;
+// Jellyfin Web plays on its #/video route (10.9 and later; #!/video in 10.8,
+// #!/videoosd.html before). Background theme videos and trailers on other
+// routes are not title playback, so require the route and a full-page video.
+const jellyfinRoute=/^#!?\/(?:video|videoosd\.html)(?:[/?]|$)/.test(location.hash);
+const jellyfinPlayer=jellyfin && !!v && (fullscreenVideo || (jellyfinRoute && fillsViewport));
+const titlePlayer=netflixPlayer || disneyPlayer || hboPlayer || primePlayer || plexPlayer || jellyfinPlayer;
 const playerAllowed=titlePlayer;
 const editing=(()=>{
  let focused=document.activeElement;
@@ -193,6 +212,13 @@ OPERATIONS = {
 }
 
 
+def page_prefix(jellyfin=None):
+    """PREFIX with the provider domains and the saved Jellyfin server filled in."""
+    server = jellyfin_server.load() if jellyfin is None else jellyfin
+    return (PREFIX.replace('DOMAINS', json.dumps(HOSTS))
+            .replace('JELLYFIN_SERVER', json.dumps(jellyfin_server.script_value(server) if server else None)))
+
+
 def evaluate(browser, session, script):
     response = browser.request('Runtime.evaluate', {
         'expression': '(async()=>{' + script + '})()', 'returnByValue': True,
@@ -226,7 +252,7 @@ def operation(browser, session, name):
                 return {'ok': True}
             time.sleep(.025)
         return {'ok': False, 'reason': 'unavailable'}
-    prefix = PREFIX.replace('DOMAINS', json.dumps(HOSTS))
+    prefix = page_prefix()
     if name in ('toggle_play', 'back_10', 'forward_10'):
         # Validate and operate against one DOM snapshot. Native UI can be stale
         # after a field receives focus, so enforce these guards at dispatch too.
@@ -259,4 +285,4 @@ if(netflix || prime) return {shortcut:true};
 
 
 def state(browser, session):
-    return evaluate(browser, session, PREFIX.replace('DOMAINS', json.dumps(HOSTS)) + STATE)
+    return evaluate(browser, session, page_prefix() + STATE)

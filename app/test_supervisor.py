@@ -6,6 +6,7 @@ from unittest.mock import Mock, patch
 
 if sys.platform == 'linux':
     from supervisor import Session, panel_command
+    import jellyfin_server
 
 
 @unittest.skipUnless(sys.platform == 'linux', 'Native Frame supervisor uses Linux process groups')
@@ -25,17 +26,26 @@ class SupervisorTests(unittest.TestCase):
             panel_command('pc', {'host': '192.168.1.10', 'application': 'Desktop',
                                  'display_capture_acknowledged': True})
 
-    def test_five_services_have_isolated_profiles_and_fixed_destinations(self):
-        commands = [panel_command('local', {}, name) for name in ['netflix', 'hbomax', 'disneyplus', 'primevideo', 'plex']]
+    def test_six_services_have_isolated_profiles_and_fixed_destinations(self):
+        names = ['netflix', 'hbomax', 'disneyplus', 'primevideo', 'plex', 'jellyfin']
+        with patch('jellyfin_server.load', return_value=None):
+            commands = [panel_command('local', {}, name) for name in names]
         profiles = [next(part for part in command if part.startswith('--user-data-dir=')) for command in commands]
-        self.assertEqual(len(set(profiles)), 5)
+        self.assertEqual(len(set(profiles)), 6)
         self.assertTrue(profiles[0].endswith('/frame-cinema'))
         self.assertIn('--app=https://www.disneyplus.com/', commands[2])
         self.assertIn('--app=https://www.primevideo.com/', commands[3])
         self.assertIn('--app=https://app.plex.tv/desktop/', commands[4])
+        self.assertTrue(profiles[5].endswith('/frame-cinema-jellyfin'))
+        self.assertIn('--app=' + jellyfin_server.CONNECT_PAGE.as_uri(), commands[5])
         self.assertTrue(all('--kiosk' in command for command in commands))
         with self.assertRaises(ValueError):
             panel_command('local', {}, '../../foreign-profile')
+
+    def test_jellyfin_opens_the_connect_page_prefilled_with_the_saved_server(self):
+        with patch('jellyfin_server.load', return_value='http://192.168.1.20:8096'):
+            command = panel_command('local', {}, 'jellyfin')
+        self.assertIn('--app=' + jellyfin_server.CONNECT_PAGE.as_uri() + '#server=http%3A%2F%2F192.168.1.20%3A8096', command)
 
     def test_switching_service_replaces_panel_and_preserves_selected_service(self):
         session = Session()

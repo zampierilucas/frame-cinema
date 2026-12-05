@@ -89,7 +89,7 @@ the headset and are not redistributed.
 
 ## Trademarks
 
-Netflix, HBO Max, Disney+, Prime Video and Plex are trademarks of their owners.
+Netflix, HBO Max, Disney+, Prime Video, Plex and Jellyfin are trademarks of their owners.
 Their names identify the services opened by the app. Steam and
 Steam Frame are trademarks of Valve Corporation. Frame Cinema is an independent
 app and is not affiliated with, endorsed by or sponsored by any of them, by NASA

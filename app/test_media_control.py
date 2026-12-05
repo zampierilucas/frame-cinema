@@ -2,11 +2,13 @@
 import unittest
 from unittest.mock import Mock, patch
 
-from media_control import operation, supported_url
+from media_control import operation, page_prefix, supported_url
 
 
+# Never read this machine's saved Jellyfin server.
+@patch('jellyfin_server.load', return_value=None)
 class ServiceOrigins(unittest.TestCase):
-    def test_prime_and_hosted_plex_navigation(self):
+    def test_prime_and_hosted_plex_navigation(self, _):
         for url in ('https://www.primevideo.com/', 'https://www.primevideo.com/detail/example',
                     'https://www.amazon.com/gp/video/detail/example',
                     'https://www.amazon.co.uk/gp/video/storefront',
@@ -16,7 +18,7 @@ class ServiceOrigins(unittest.TestCase):
             with self.subTest(url=url):
                 self.assertTrue(supported_url(url))
 
-    def test_shopping_auth_untrusted_and_non_hosted_plex_are_not_media_pages(self):
+    def test_shopping_auth_untrusted_and_non_hosted_plex_are_not_media_pages(self, _):
         for url in ('https://www.amazon.com/dp/example', 'https://www.amazon.com/ap/signin',
                     'https://www.amazon.com/gp/videoish/example', 'https://www.primevideo.com.evil.test/',
                     'https://amazon.com.evil.test/gp/video/detail/example',
@@ -26,6 +28,36 @@ class ServiceOrigins(unittest.TestCase):
                     'https://user:password@app.plex.tv/desktop/', 'https://[bad'):
             with self.subTest(url=url):
                 self.assertFalse(supported_url(url))
+
+
+class JellyfinOrigins(unittest.TestCase):
+    SERVER = 'http://192.168.1.20:8096'
+
+    def test_only_the_saved_servers_web_client_is_a_media_page(self):
+        for url in ('http://192.168.1.20:8096/web/', 'http://192.168.1.20:8096/web/#/home',
+                    'http://192.168.1.20:8096/web/index.html#!/details?id=fixture',
+                    'http://192.168.1.20:8096/web/#/video'):
+            with self.subTest(url=url):
+                self.assertTrue(supported_url(url, self.SERVER))
+        for url in ('http://192.168.1.20:8096/web/#/login', 'http://192.168.1.20:8096/web/#!/login.html',
+                    'http://192.168.1.20:8096/web/#/wizard/start', 'http://192.168.1.20:8096/System/Info',
+                    'https://192.168.1.20:8096/web/', 'http://192.168.1.21:8096/web/',
+                    'http://192.168.1.20:8920/web/', 'http://user:pass@192.168.1.20:8096/web/',
+                    'http://192.168.1.20:8096.evil.test/web/'):
+            with self.subTest(url=url):
+                self.assertFalse(supported_url(url, self.SERVER))
+
+    def test_no_saved_server_means_no_jellyfin_pages(self):
+        self.assertFalse(supported_url('http://192.168.1.20:8096/web/', ''))
+        with patch('jellyfin_server.load', return_value=None):
+            self.assertFalse(supported_url('http://192.168.1.20:8096/web/'))
+            self.assertIn('const jellyfinServer=null;', page_prefix())
+
+    def test_page_scripts_name_only_the_saved_origin_and_base(self):
+        prefix = page_prefix('https://media.example.com/jellyfin')
+        self.assertIn('const jellyfinServer={"origin": "https://media.example.com", "base": "/jellyfin"};', prefix)
+        self.assertNotIn('JELLYFIN_SERVER', prefix)
+        self.assertNotIn('DOMAINS', prefix)
 
 
 class NetflixCommands(unittest.TestCase):

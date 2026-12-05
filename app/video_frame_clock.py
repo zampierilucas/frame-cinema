@@ -4,7 +4,7 @@ import math
 import os
 import re
 import time
-from media_control import PREFIX, HOSTS
+from media_control import page_prefix
 
 BINDING = '__frameCinemaVideoFrame'
 INSTALL = r'''
@@ -69,7 +69,7 @@ class VideoFrameClock:
         browser.request('Runtime.addBinding',{'name':BINDING},session=session)
 
     def install(self, browser, fixture=False):
-        prefix="const v=document.querySelector('video');" if fixture else 'const DOMAINS='+json.dumps(HOSTS)+';'+PREFIX
+        prefix="const v=document.querySelector('video');" if fixture else page_prefix()
         browser.request('Runtime.evaluate',{'expression':'(()=>{'+prefix+INSTALL+'})()', 'returnByValue':True},session=self.session,timeout=2)
 
     def event(self, event):

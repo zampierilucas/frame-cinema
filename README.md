@@ -1,7 +1,7 @@
 # Frame Cinema
 
 Frame Cinema is a free cinema app I'm building for Steam Frame. Watch Netflix,
-HBO Max, Disney+, Prime Video or your Plex library on a big screen, on the Moon,
+HBO Max, Disney+, Prime Video or your Plex or Jellyfin library on a big screen, on the Moon,
 by the sea, in the desert, or in a spacecraft lounge above Earth. There's a
 plain dark room, too.
 

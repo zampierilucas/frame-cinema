@@ -22,6 +22,12 @@ For Plex, the hosted web app connects to your account and media server. Chrome
 may ask for local-network access. Frame Cinema does not discover servers,
 collect library contents or grant that permission itself.
 
+For Jellyfin, Chrome connects directly to the server address you enter. Frame
+Cinema saves that address in its settings folder (`jellyfin.json`) and offers
+playback controls only on that server's web client. It does not search for
+servers or read your library. An `http://` address is not encrypted, so use it
+only on a network you trust.
+
 ## How the app talks to Chrome
 
 The app uses local files and pipes to talk to Chrome. It doesn't open a network
@@ -47,6 +53,7 @@ Chrome profile folders:
 - Disney+: `frame-cinema-disneyplus`
 - Prime Video: `frame-cinema-primevideo`
 - Plex: `frame-cinema-plex`
+- Jellyfin: `frame-cinema-jellyfin`
 
 ## Remove your data
 

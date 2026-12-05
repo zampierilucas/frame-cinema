@@ -79,6 +79,39 @@ async function stateCase(options, expected, expectedControl = expected) {
   await stateCase({url:'https://evil.app.plex.tv/desktop/', plexFull:true}, false);
   await stateCase({url:'http://app.plex.tv/desktop/', plexFull:true}, false);
 
+  // Jellyfin: only the saved server's web client (fixture: http://jellyfin.test:8096),
+  // on its video route with a full-page player or in browser fullscreen.
+  for (const hash of ['#/video', '#!/video', '#!/videoosd.html', '#/video?serverId=fixture']) {
+    await stateCase({url:'http://jellyfin.test:8096/web/'+hash}, true);
+  }
+  await stateCase({url:'http://jellyfin.test:8096/web/index.html#/video'}, true);
+  for (const hash of ['#/home', '#/details?id=fixture', '#/tv', '#/videos']) {
+    await stateCase({url:'http://jellyfin.test:8096/web/'+hash}, false); // theme videos, trailers
+  }
+  await stateCase({url:'http://jellyfin.test:8096/web/#/details?id=fixture', fullscreen:true}, true);
+  await stateCase({url:'http://jellyfin.test:8096/web/#/video', bounds:{left:900, top:500, width:320, height:180}}, false);
+  await stateCase({url:'http://jellyfin.test:8096/web/#/video', editing:true}, true, false);
+  await stateCase({url:'http://jellyfin.test:8096/web/#/video', live:true}, true);
+  for (const url of ['http://jellyfin.test:8096/web/#/login', 'http://jellyfin.test:8096/web/#!/login.html',
+      'http://jellyfin.test:8096/web/#/wizard/start', 'https://jellyfin.test:8096/web/#/video',
+      'http://jellyfin.test:8920/web/#/video', 'http://jellyfin.test.evil.test:8096/web/#/video',
+      'http://other.test:8096/web/#/video', 'http://jellyfin.test:8096/System/#/video']) {
+    await stateCase({url, fullscreen:true}, false);
+  }
+  const jelly = fixture({url:'http://jellyfin.test:8096/web/#/video', paused:true});
+  assert.equal((await jelly.run(scripts.commands.toggle_play)).ok,true);
+  assert.equal(jelly.video.paused,false);
+  assert.equal((await jelly.run(scripts.commands.forward_10)).ok,true);
+  assert.equal(jelly.video.currentTime,40);
+  assert.equal((await jelly.run(scripts.commands.back_10)).ok,true);
+  assert.equal(jelly.video.currentTime,30);
+  const jellyHome = fixture({url:'http://jellyfin.test:8096/web/#/home'});
+  assert.equal((await jellyHome.run(scripts.commands.toggle_play)).reason,'no_video');
+  const jellyPrivate = await stateCase({url:'http://jellyfin.test:8096/web/#/video?id=private-fixture'}, true);
+  assert(!JSON.stringify(jellyPrivate.state).includes('private'));
+  assert(!JSON.stringify(jellyPrivate.state).includes('jellyfin.test'));
+  checks+=5;
+
   // Existing providers retain their route guards independent of new geometry.
   for (const [url, expected] of [['https://www.netflix.com/browse',false],
       ['https://www.netflix.com/watch/example',true], ['https://www.disneyplus.com/play/example',true],

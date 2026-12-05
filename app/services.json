@@ -33,5 +33,13 @@
     "url": "https://app.plex.tv/desktop/",
     "profile": "frame-cinema-plex",
     "color": "e5a00d"
+  },
+  {
+    "id": "jellyfin",
+    "name": "Jellyfin",
+    "url": "jellyfin_connect.html",
+    "server": "user",
+    "profile": "frame-cinema-jellyfin",
+    "color": "aa5cc3"
   }
 ]

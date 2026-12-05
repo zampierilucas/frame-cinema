@@ -1,7 +1,11 @@
 import time
 import unittest
 from unittest.mock import patch
-from browser_bridge import developer_hooks, dispatch, keep_page_focused
+from pathlib import Path
+import tempfile
+from urllib.parse import urlencode
+from browser_bridge import connect_jellyfin, developer_hooks, dispatch, keep_page_focused
+import jellyfin_server
 
 
 class DeveloperHookTests(unittest.TestCase):
@@ -54,6 +58,41 @@ class CommandTests(unittest.TestCase):
     def test_accepts_only_explicit_success_and_known_reason(self):
         with patch('browser_bridge.operation', return_value={'ok': True, 'reason': 'unexpected page detail'}):
             self.assertEqual(dispatch(None, None, self.command()), {'id': 12, 'ok': True, 'reason': ''})
+
+
+class JellyfinConnectTests(unittest.TestCase):
+    class Browser:
+        def __init__(self, url):
+            self.url, self.calls = url, []
+
+        def request(self, method, params=None, session=None, timeout=4):
+            self.calls.append((method, params, session))
+            return {'targetInfo': {'url': self.url}} if method == 'Target.getTargetInfo' else {}
+
+    def submit(self, typed):
+        page = jellyfin_server.CONNECT_PAGE.as_uri()
+        browser = self.Browser(page if typed is None else page + '?' + urlencode({'server': typed}))
+        with tempfile.TemporaryDirectory() as temp:
+            settings = Path(temp) / 'FrameCinema/jellyfin.json'
+            handled = connect_jellyfin(browser, 'connect-session', 'tab', settings)
+            saved = jellyfin_server.load(settings)
+        return handled, saved, [call for call in browser.calls if call[0] == 'Page.navigate']
+
+    def test_a_valid_address_is_saved_and_its_web_client_opened(self):
+        handled, saved, navigations = self.submit(' 192.168.1.20:8096 ')
+        self.assertTrue(handled)
+        self.assertEqual(saved, 'http://192.168.1.20:8096')
+        self.assertEqual(navigations, [('Page.navigate', {'url': 'http://192.168.1.20:8096/web/'}, 'connect-session')])
+
+    def test_an_invalid_address_returns_to_the_page_without_saving(self):
+        handled, saved, navigations = self.submit('ftp://user@server')
+        self.assertTrue(handled)
+        self.assertIsNone(saved)
+        url = navigations[0][1]['url']
+        self.assertTrue(jellyfin_server.connect_page(url) and url.endswith('&error=1'))
+
+    def test_the_page_before_submission_is_left_alone(self):
+        self.assertEqual(self.submit(None), (False, None, []))
 
 
 if __name__ == '__main__':

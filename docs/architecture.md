@@ -28,7 +28,12 @@ such as Python and Chrome, then starts `supervisor.py`.
 The supervisor starts Godot and manages the browser processes. Selecting a
 service starts its browser group; returning to the library stops it. Services
 and profile paths come from `app/services.json`. The supervisor does not accept
-arbitrary URLs or profile folders. Processes exchange commands and status through
+arbitrary URLs or profile folders. Jellyfin is self-hosted, so its entry opens
+the bundled `jellyfin_connect.html` (copied into Chrome's Flatpak data folder,
+which Chrome can read). When that page's form submits, `browser_bridge.py`
+checks the address with `jellyfin_server.py`, saves it as
+`~/.local/share/FrameCinema/jellyfin.json` and opens `<server>/web/`. Only that
+server's web client gets media controls. Processes exchange commands and status through
 files in `$XDG_RUNTIME_DIR/frame-cinema`.
 
 ## Scene and menus

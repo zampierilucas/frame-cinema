@@ -58,13 +58,14 @@ func run() -> void:
 		check(Rect2(Vector2.ZERO, host._ui_size()).encloses(button.get_global_rect()), "Library button is outside the viewport")
 		if button.has_meta("service_id"):
 			cards.append(button)
-	check(cards.size() == 5, "Library must show all five providers")
+	check(cards.size() == 6, "Library must show all six providers")
 	var ids: Array = []
 	var previous: Button
 	for card in cards:
 		var id: String = card.get_meta("service_id")
 		ids.append(id)
-		check(card.size.x >= 270 and card.size.y >= 250, "Provider target is too small: " + id)
+		# Six tiles share the 1488 px row: about 225 px each.
+		check(card.size.x >= 220 and card.size.y >= 250, "Provider target is too small: " + id)
 		check(not card.accessibility_name.is_empty(), "Missing accessible provider name: " + id)
 		check(card.focus_mode == Control.FOCUS_ALL, "Provider card cannot receive controller/keyboard focus: " + id)
 		if previous:
@@ -88,7 +89,7 @@ func run() -> void:
 		var point := card.get_global_rect().get_center()
 		native_input.consume_events([{"kind":"move", "position":point}, {"kind":"click", "position":point}])
 		check(host.selected.size() == ids.size() and host.selected[-1] == id, "Native pointer activates wrong service: " + id)
-	check(ids == ["netflix", "hbomax", "disneyplus", "primevideo", "plex"], "Provider IDs/order differ from catalog")
+	check(ids == ["netflix", "hbomax", "disneyplus", "primevideo", "plex", "jellyfin"], "Provider IDs/order differ from catalog")
 	check(host._ui_size() == Vector2(1600, 650) and host.ui_viewport.size == Vector2i(3200, 1300), "Library changes native texture or hit-target geometry")
 	var output := OS.get_environment("FRAME_CINEMA_LIBRARY_PROOF")
 	if not output.is_empty() and DisplayServer.get_name() != "headless":

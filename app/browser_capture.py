@@ -5,6 +5,13 @@ import json
 import re
 import time
 from media_control import HOSTS
+import jellyfin_server
+
+
+def jellyfin_origin():
+    # The saved Jellyfin server's origin; a value no page has when none is saved.
+    value = jellyfin_server.script_value(jellyfin_server.load())
+    return value['origin'] if value else 'none:'
 
 
 def capture_pending(browser, session, runtime):
@@ -23,7 +30,8 @@ def capture_pending(browser, session, runtime):
         if not 0 <= time.time() - float(value.get('created', 0)) < 5:
             return
         eligible = browser.request('Runtime.evaluate', {'expression':
-            '(()=>' + json.dumps(HOSTS) + '.some(d=>location.hostname===d || location.hostname.endsWith("."+d)))()',
+            '(()=>' + json.dumps(HOSTS) + '.some(d=>location.hostname===d || location.hostname.endsWith("."+d))'
+            ' || location.origin===' + json.dumps(jellyfin_origin()) + ')()',
             'returnByValue': True}, session)
         if eligible.get('result', {}).get('value') is not True:
             return

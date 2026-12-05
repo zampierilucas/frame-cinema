@@ -31,7 +31,8 @@ const UI_MESH_LAYER := 1 << 18
 const WINDOW_RADIUS := 52.0
 # Fallback colours when bundled provider artwork is unavailable.
 const CARD_HUES := {"netflix": Color(0.07, 0.07, 0.08), "hbomax": Color(0.30, 0.20, 0.86), "disneyplus": Color(0.04, 0.16, 0.50),
-	"primevideo": Color(0.02, 0.26, 0.42), "plex": Color(0.26, 0.19, 0.04)}
+	"primevideo": Color(0.02, 0.26, 0.42), "plex": Color(0.26, 0.19, 0.04),
+	"jellyfin": Color(0.22, 0.10, 0.32)}
 
 func icon(kind: String) -> Texture2D:
 	if icons.has(kind):
@@ -419,7 +420,7 @@ func service_card(entry: Dictionary, width: float, height: float) -> Button:
 	card.mouse_exited.connect(update_highlight)
 	card.focus_entered.connect(update_highlight)
 	card.focus_exited.connect(update_highlight)
-	# Five tiles are narrower than the original three. Keep a readable name
+	# Six tiles are narrower than the original three. Keep a readable name
 	# centred above the open button when no provider-logo asset is available.
 	var name_width := width - 48.0
 	var name_size := 46

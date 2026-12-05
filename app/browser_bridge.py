@@ -12,6 +12,7 @@ from browser_scroll import ScrollChannel
 from native_scroll_activity import NativeScrollActivity
 from browser_capture import capture_pending
 from media_control import OPERATIONS, operation, state, supported_url
+import jellyfin_server
 
 
 def dispatch(browser, session, command):
@@ -43,6 +44,21 @@ def keep_page_focused(browser, session):
         return False
 
 
+def connect_jellyfin(browser, session, target_id, settings=None):
+    """Finish a Jellyfin connect-page submission: save a valid address and open its web
+    client, or return to the page with the address prefilled. False while none is pending."""
+    url = browser.request('Target.getTargetInfo', {'targetId': target_id}, timeout=2)['targetInfo'].get('url', '')
+    typed = jellyfin_server.submission(url)
+    if typed is None:
+        return False
+    try:
+        destination = jellyfin_server.client_url(jellyfin_server.save(typed, settings))
+    except (ValueError, OSError):
+        destination = jellyfin_server.connect_url(typed, error=True)
+    browser.request('Page.navigate', {'url': destination}, session, timeout=5)
+    return True
+
+
 def developer_hooks(environ=os.environ):
     # Page screenshots on request are for development. They stay off unless FRAME_CINEMA_DEVELOPER=1.
     return environ.get('FRAME_CINEMA_DEVELOPER') == '1'
@@ -68,7 +84,10 @@ def run(arguments):
     commands.mkdir(mode=0o700, exist_ok=True)
     clock = VideoFrameClock(runtime) if os.environ.get("FRAME_CINEMA_STEREO") == "1" else None
     capture = developer_hooks()
+    if any(argument.startswith('--app=' + jellyfin_server.CONNECT_PAGE.as_uri()) for argument in arguments):
+        jellyfin_server.stage_connect_page()
     session = None
+    connect_target = None
     last_poll = 0.0
     last_command = {'id': 0, 'ok': True}
     with BrowserPipe(arguments) as browser:
@@ -76,12 +95,15 @@ def run(arguments):
             try:
                 if session is None:
                     targets = browser.request('Target.getTargets', timeout=8)['targetInfos']
-                    pages = [target for target in targets if target['type'] == 'page' and supported_url(target.get('url', ''))]
+                    # The Jellyfin connect page is attached too, for focus while typing and to see its form submit.
+                    pages = [target for target in targets if target['type'] == 'page' and
+                             (supported_url(target.get('url', '')) or jellyfin_server.connect_page(target.get('url', '')))]
                     if not pages:
                         write_status(runtime, {'available': True, 'page_ready': False, 'video': False})
                         time.sleep(0.3)
                         continue
                     session = browser.request('Target.attachToTarget', {'targetId': pages[0]['targetId'], 'flatten': True})['sessionId']
+                    connect_target = pages[0]['targetId'] if jellyfin_server.connect_page(pages[0].get('url', '')) else None
                     keep_page_focused(browser, session)
                     if clock: clock.attach(browser, session)
                 if clock: browser.pump_events()
@@ -99,6 +121,9 @@ def run(arguments):
                         last_command = {'id': 0, 'ok': False, 'reason': 'unavailable'}
                     finally:
                         path.unlink(missing_ok=True)
+                if connect_target and time.monotonic() - last_poll > 0.4:
+                    # The session stays on this tab: once the server is saved, its client is a supported page.
+                    connect_jellyfin(browser, session, connect_target)
                 if time.monotonic() - last_poll > 0.4 and not scroll.busy():
                     snapshot = state(browser, session)
                     if clock: clock.install(browser)
@@ -114,6 +139,7 @@ def run(arguments):
                     except (RuntimeError, TimeoutError, OSError):
                         pass
                 session = None
+                connect_target = None
                 time.sleep(0.5)
         return browser.process.returncode
 

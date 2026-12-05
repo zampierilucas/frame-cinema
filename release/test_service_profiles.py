@@ -8,28 +8,37 @@ import unittest
 from unittest.mock import patch
 from urllib.parse import urlparse
 
+import sys
 import install
 
 
 PROJECT = Path(__file__).resolve().parent.parent / 'app'
+sys.path.insert(0, str(PROJECT))  # service_catalog imports jellyfin_server
 spec = importlib.util.spec_from_file_location('catalog_fixture', PROJECT / 'service_catalog.py')
 catalog = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(catalog)
 
 
 class ServiceProfilesTests(unittest.TestCase):
-    def test_five_fixed_destinations_have_distinct_contained_profiles(self):
+    def test_six_fixed_destinations_have_distinct_contained_profiles(self):
         services = json.loads((PROJECT / 'services.json').read_text())
-        self.assertEqual({'netflix', 'hbomax', 'disneyplus', 'primevideo', 'plex'}, set(catalog.SERVICES))
-        self.assertEqual(5, len({item['profile'] for item in services}))
+        self.assertEqual({'netflix', 'hbomax', 'disneyplus', 'primevideo', 'plex', 'jellyfin'}, set(catalog.SERVICES))
+        self.assertEqual(6, len({item['profile'] for item in services}))
         for item in services:
             with self.subTest(service=item['id']):
                 self.assertEqual(item, catalog.service(item['id']))
-                self.assertEqual('https', urlparse(item['url']).scheme)
+                if item.get('server') == 'user':
+                    # A self-hosted server opens the bundled connect page, never a URL from IPC.
+                    self.assertTrue((PROJECT / item['url']).is_file())
+                else:
+                    self.assertEqual('https', urlparse(item['url']).scheme)
                 self.assertEqual(item['profile'], Path(item['profile']).name)
                 self.assertTrue(item['profile'].startswith('frame-cinema'))
         self.assertEqual('https://www.primevideo.com/', catalog.service('primevideo')['url'])
         self.assertEqual('https://app.plex.tv/desktop/', catalog.service('plex')['url'])
+        with patch('jellyfin_server.load', return_value=None):
+            self.assertTrue(catalog.destination('jellyfin').startswith('file://'))
+            self.assertTrue(catalog.destination('jellyfin').endswith('/jellyfin_connect.html'))
 
     def test_ipc_cannot_supply_an_arbitrary_url_or_profile(self):
         for value in ('https://example.com', '../../personal', 'http://192.168.1.2:32400/web', '', None, {}):

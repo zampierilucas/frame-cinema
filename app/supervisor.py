@@ -10,7 +10,7 @@ import sys
 import subprocess
 import time
 import uuid
-from service_catalog import service
+from service_catalog import destination, service
 from process_group import ProcessGroup
 from exit_record import event as exit_event
 
@@ -101,7 +101,7 @@ def panel_command(source, config, service_id='netflix'):
         child = [sys.executable, str(ROOT / 'browser_bridge.py'), '--no-first-run',
                  '--no-default-browser-check', f'--user-data-dir={profile}',
                  '--ozone-platform=x11', '--start-maximized', '--force-renderer-accessibility',
-                 '--kiosk', '--app=' + selected['url']]
+                 '--kiosk', '--app=' + destination(service_id)]
     return base + [str(ROOT / 'panel_host')] + child
 
 

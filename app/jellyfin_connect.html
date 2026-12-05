@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Connect to Jellyfin</title>
+<style>
+  :root { color-scheme: dark; font-family: Inter, system-ui, sans-serif; }
+  html, body { margin: 0; height: 100%; background: #101018; color: #f6f7fb; }
+  body { display: flex; align-items: center; justify-content: center; }
+  main { width: 1080px; }
+  h1 { font-size: 64px; font-weight: 700; margin: 0 0 16px; }
+  p { font-size: 30px; line-height: 1.45; color: rgba(255, 255, 255, 0.68); margin: 0 0 40px; }
+  label { display: block; font-size: 28px; font-weight: 600; margin-bottom: 14px; }
+  .field { display: flex; gap: 20px; }
+  input { flex: 1; min-width: 0; font: inherit; font-size: 36px; padding: 22px 28px; border-radius: 22px;
+          border: 2px solid rgba(255, 255, 255, 0.24); background: rgba(255, 255, 255, 0.08); color: inherit; }
+  input:focus { outline: none; border-color: #aa5cc3; }
+  button { font: inherit; font-size: 34px; font-weight: 700; padding: 22px 48px; border: 0; border-radius: 22px;
+           background: #aa5cc3; color: #fff; cursor: pointer; }
+  button:focus-visible { outline: 4px solid #f6f7fb; outline-offset: 4px; }
+  #message { min-height: 44px; margin: 22px 0 0; font-size: 28px; color: #ffb4b4; }
+  .hint { font-size: 24px; margin: 28px 0 0; color: rgba(255, 255, 255, 0.5); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Connect to Jellyfin</h1>
+  <p>Enter the address of your Jellyfin server. Frame Cinema remembers it on this headset.</p>
+  <form id="connect" method="get" action="" autocomplete="off" novalidate>
+    <label for="server">Server address</label>
+    <div class="field">
+      <input id="server" name="server" type="text" inputmode="url" autocomplete="off" autocapitalize="off"
+             spellcheck="false" maxlength="512" placeholder="192.168.1.20:8096" aria-describedby="message" required>
+      <button type="submit">Connect</button>
+    </div>
+    <p id="message" role="alert"></p>
+  </form>
+  <p class="hint">For example http://192.168.1.20:8096 or https://jellyfin.example.com. The server must be running and reachable from the headset.</p>
+</main>
+<script>
+  // Prefill only. The app checks and saves the address after the form submits.
+  const values = new URLSearchParams(location.hash.slice(1));
+  const input = document.getElementById('server');
+  const message = document.getElementById('message');
+  input.value = values.get('server') || '';
+  if (values.get('error')) message.textContent = 'That address cannot be used. Check it and try again.';
+  document.getElementById('connect').addEventListener('submit', event => {
+    const text = input.value.trim();
+    let valid = text.length > 0 && !/\s/.test(text);
+    if (valid) {
+      try {
+        const url = new URL(text.includes('://') ? text : 'http://' + text);
+        valid = (url.protocol === 'http:' || url.protocol === 'https:') && !!url.hostname &&
+          !url.username && !url.password && !url.search && !url.hash;
+      } catch (_) {
+        valid = false;
+      }
+    }
+    if (!valid) {
+      event.preventDefault();
+      message.textContent = 'Enter an address such as 192.168.1.20:8096.';
+      input.focus();
+      return;
+    }
+    input.value = text;
+  });
+  (input.value ? document.querySelector('button') : input).focus();
+</script>
+</body>
+</html>
