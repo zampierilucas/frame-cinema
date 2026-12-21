@@ -21,6 +21,7 @@ window/size/viewport_height=800
 renderer/rendering_method="mobile"
 anti_aliasing/quality/msaa_3d=1
 textures/default_filters/use_nearest_mipmap_filter=false
+textures/default_filters/anisotropic_filtering_level=4
 environment/defaults/default_clear_color=Color(0.012, 0.016, 0.025, 1)
 
 [shader_globals]
@@ -39,4 +40,5 @@ openxr/reference_space=0
 openxr/extensions/render_model=true
 openxr/foveation_level=0
 openxr/foveation_eye_tracked=false
+openxr/foveation_with_subsampled_images=false
 shaders/enabled=true

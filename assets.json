@@ -394,8 +394,8 @@
    "sha256": "f85e15551fed7c6ac20f952ef46adfc9b9f24fa9d072e9806ee5028c29c2d021"
   },
   "app/godot": {
-   "bytes": 137953888,
-   "sha256": "3fcb80f4fe794e3859360eb641d8c41d8ffe2c2e54ba1981e55a76851d5ed1f4",
+   "bytes": 139465200,
+   "sha256": "539c1d1035bd9d5ec97815c92fc8a11529394a69846606399519939d63d1aacf",
    "exec": true
   },
   "app/lib/libSPIRV-Tools-opt.so": {

@@ -158,7 +158,8 @@ func _ready() -> void:
 		stereo_mode = clampi(int(settings.get_value("scene", "stereo_mode", 0)), 0, 3)
 		ambient_mode = clampi(int(settings.get_value("ambient", "mode", 2)), 0, 4)
 		ambient_brightness = clampf(float(settings.get_value("ambient", "brightness", 0.5)), 0.0, 1.0)
-		# 0.5.1: edge smoothing and foveation are fixed (MSAA 2x, off); not user options.
+		# 0.5.1: edge smoothing is fixed (MSAA 2x); not a user option.
+		foveation = clampi(int(settings.get_value("scene", "foveated", FOVEATION_GODOT)), 0, FOVEATION_NAMES.size() - 1)
 		alpine_height = clampi(int(settings.get_value("scene", "alpine_layout", 0)), 0, ALPINE_BOTTOM_DEG.size() - 1)
 	if not preload("res://cinema_rooms.gd").available(environment_index):
 		environment_index = preload("res://cinema_rooms.gd").default_index()
@@ -171,11 +172,9 @@ func _ready() -> void:
 	# constructor mode is only a placeholder before setup_play_space runs.
 	reference_mode_ready = not xr_active
 	get_viewport().use_xr = xr_active
+	_arm_foveation_failsafe()
 	_apply_antialiasing()
 	_apply_foveation()
-	# Foveation is off: clear any mode saved by a 0.4.49-0.5.0 build so start.sh
-	# launches without it from now on.
-	_write_foveation_override(false)
 	# Mobile's 10-bit scene buffer needs dithering before tonemapping as well
 	# as at final output; viewport-only debanding leaves halo color steps.
 	RenderingServer.material_set_use_debanding(true)
@@ -185,10 +184,10 @@ func _ready() -> void:
 		xr.connect("pose_recentered", _reference_space_reset)
 	if xr_active:
 		# Godot 4.7.2 recreates its swapchain when this multiplier changes.
-		# Raise Frame's 1728 default to native 2160; preserve higher runtime choices.
+		# Raise Frame's 1728 default to 1.25x native 2160; preserve higher runtime choices.
 		var recommended: Vector2 = xr.get_render_target_size()
-		if recommended.x > 0 and recommended.x < 2160:
-			xr.render_target_size_multiplier *= 2160.0 / recommended.x
+		if recommended.x > 0 and recommended.x < SCENE_TARGET_WIDTH:
+			xr.render_target_size_multiplier *= SCENE_TARGET_WIDTH / recommended.x
 		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 		if xr.has_signal("session_begun"):
 			xr.connect("session_begun", _prefer_refresh_rate)
@@ -493,7 +492,7 @@ func _save() -> void:
 	settings.set_value("ambient", "brightness", ambient_brightness)
 	settings.set_value("scene", "edge_smoothing", antialiasing)
 	settings.set_value("scene", "alpine_layout", alpine_height)
-	settings.set_value("scene", "foveation_owner", foveation)
+	settings.set_value("scene", "foveated", foveation)
 	settings.save(preferences_path)
 
 func _cycle_environment() -> void:
@@ -796,6 +795,10 @@ var antialiasing := AA_MSAA2
 
 func _apply_antialiasing() -> void:
 	var viewport := get_viewport()
+	if _godot_foveation():
+		viewport.msaa_3d = Viewport.MSAA_DISABLED
+		viewport.screen_space_aa = Viewport.SCREEN_SPACE_AA_DISABLED
+		return
 	viewport.msaa_3d = [Viewport.MSAA_4X, Viewport.MSAA_2X, Viewport.MSAA_DISABLED][antialiasing]
 	viewport.screen_space_aa = [Viewport.SCREEN_SPACE_AA_DISABLED, Viewport.SCREEN_SPACE_AA_DISABLED, Viewport.SCREEN_SPACE_AA_FXAA][antialiasing]
 
@@ -805,19 +808,20 @@ func _apply_antialiasing() -> void:
 # OpenXR API layer). With Godot's own XR_FB_foveation also active (0.4.45,
 # 0.4.47) the density map was applied twice and the periphery warped on head
 # turns. Two single-owner modes, chosen here and applied by start.sh at launch:
-# - Eye · Godot: Godot's own density map (VRS_XR) steered by eye gaze
-#   (XR_EXT_eye_gaze_interaction, action eye_gaze_pose). No XR_FB_foveation
-#   swapchain: with it SteamVR's compositor treated frames as foveated and the
-#   periphery still warped (0.4.51). start.sh keeps Valve's layers out.
+# - Eye · Godot: XR_FB_foveation with the runtime's eye-tracked density map
+#   (VRS_XR), no subsampled images, MSAA off (Turnip drops the density map for
+#   multisampled passes). start.sh keeps Valve's layers out.
 # - Eye · SteamVR: Godot's foveation stays off; start.sh sets FDM_DEBUG so
 #   Valve's layer foveates (eye-tracked) by itself.
-# Fail safe: each launch writes Off first and re-arms after 5 s focused.
+# Fail safe: a foveated launch writes "failsafe" first and re-arms after 5 s
+# focused; finding "failsafe" at the next start turns foveation off.
 enum { FOVEATION_OFF, FOVEATION_GODOT, FOVEATION_STEAMVR }
 const FOVEATION_NAMES := ["Off", "Eye · Godot", "Eye · SteamVR"]
 const FOVEATION_LAUNCH_KEYS := ["off", "godot", "steamvr"]
 const FOVEATION_OVERRIDE := "user://xr-foveation.cfg"
 const FOVEATION_LAUNCH := "user://foveation-launch"
-var foveation := FOVEATION_OFF
+const FOVEATION_LEVEL := 1
+var foveation := FOVEATION_GODOT
 
 func _runtime_foveation() -> bool:
 	return int(ProjectSettings.get_setting("xr/openxr/foveation_level", 0)) > 0
@@ -830,30 +834,41 @@ func _launched_foveation() -> int:
 		return FOVEATION_STEAMVR
 	return FOVEATION_OFF
 
+func _godot_foveation() -> bool:
+	return foveation == FOVEATION_GODOT and _launched_foveation() == FOVEATION_GODOT
+
 func _apply_foveation() -> void:
 	var xr := XRServer.find_interface("OpenXR")
 	if not xr_active or xr == null:
 		return
-	var godot := foveation == FOVEATION_GODOT and _launched_foveation() == FOVEATION_GODOT
+	var godot := _godot_foveation()
 	get_viewport().vrs_mode = Viewport.VRS_XR if godot else Viewport.VRS_DISABLED
 	# Full density inside ~22% of the view around the gaze, falling off outside.
 	xr.vrs_min_radius = 22.0
 	xr.vrs_strength = 1.0
 	if xr.is_foveation_supported() and _runtime_foveation():
-		xr.foveation_level = 0
+		xr.foveation_level = FOVEATION_LEVEL if godot else 0
 
-func _write_foveation_override(armed: bool = true) -> void:
+func _write_foveation_launch(key: String) -> void:
 	# start.sh derives user://xr-foveation.cfg from this before the engine starts.
-	var mode := foveation if armed else FOVEATION_OFF
 	var launch := FileAccess.open(FOVEATION_LAUNCH, FileAccess.WRITE)
 	if launch:
-		launch.store_string(FOVEATION_LAUNCH_KEYS[mode] + "\n")
+		launch.store_string(key + "\n")
 		launch.close()
+
+func _write_foveation_override(armed: bool = true) -> void:
+	_write_foveation_launch(FOVEATION_LAUNCH_KEYS[foveation if armed else FOVEATION_OFF])
+
+func _arm_foveation_failsafe() -> void:
+	if FileAccess.get_file_as_string(FOVEATION_LAUNCH).strip_edges() == "failsafe" and foveation != FOVEATION_OFF:
+		foveation = FOVEATION_OFF
+		_save()
+	_write_foveation_launch("failsafe" if _launched_foveation() != FOVEATION_OFF else FOVEATION_LAUNCH_KEYS[FOVEATION_OFF])
 
 var foveation_healthy_seconds := 0.0
 
 func _confirm_foveation(delta: float) -> void:
-	if _launched_foveation() == FOVEATION_OFF or foveation_healthy_seconds < 0.0:
+	if foveation_healthy_seconds < 0.0:
 		return
 	if _placement_session_state() == OpenXRInterface.SESSION_STATE_FOCUSED:
 		foveation_healthy_seconds += delta
@@ -867,13 +882,14 @@ func _gaze_tracking() -> bool:
 	return pose != null and pose.has_tracking_data
 
 func _foveation_pending() -> bool:
-	return foveation != _launched_foveation()
+	return foveation != FOVEATION_OFF and foveation != _launched_foveation()
 
 func _set_foveation(value: int) -> void:
 	if value < 0 or value >= FOVEATION_NAMES.size(): return
 	foveation = value
 	_write_foveation_override()
 	_apply_foveation()
+	_apply_antialiasing()
 	_render_ui.call_deferred("more")
 	_save()
 
@@ -920,6 +936,7 @@ func _effective_ambient_mode() -> int:
 # 72 Hz leaves a 13.9 ms frame for the scenes; 90 Hz (11.1 ms) made SteamVR
 # halve to 45 fps with judder. Applies only when the runtime offers 72 Hz.
 const PREFERRED_REFRESH_HZ := 72.0
+const SCENE_TARGET_WIDTH := 2700.0
 var display_refresh_hz := 0.0
 var display_refresh_available: Array = []
 
@@ -934,6 +951,69 @@ func _prefer_refresh_rate() -> void:
 	display_refresh_available = xr.get_available_display_refresh_rates()
 	display_refresh_hz = float(xr.display_refresh_rate)
 	frame_pacing.refresh_hz = display_refresh_hz if display_refresh_hz > 0.0 else 90.0
+
+const PANEL_REFRESH_HZ := [72.0, 80.0, 90.0, 96.0, 108.0, 120.0, 144.0]
+var refresh_target := 0.0
+var refresh_playing_seconds := 0.0
+var refresh_idle_seconds := 0.0
+var refresh_poll := 0.0
+var content_fps := 0.0
+var fps_anchor := {}
+
+func _measure_content_fps() -> bool:
+	var playing: bool = media_state.get("video", false) and not media_state.get("paused", true) and not media_state.get("seeking", false) and int(media_state.get("ready_state", 0)) >= 3
+	if not playing or not media_state.has("total_frames"):
+		fps_anchor = {}
+		return false
+	var anchor := {"frames": float(media_state.total_frames), "position": float(media_state.get("current", 0.0)), "generation": str(media_state.get("player_generation", "")), "ticks": Time.get_ticks_msec()}
+	if fps_anchor.is_empty() or fps_anchor.generation != anchor.generation:
+		fps_anchor = anchor
+		return true
+	var span: float = anchor.position - fps_anchor.position
+	var wall: float = (anchor.ticks - fps_anchor.ticks) / 1000.0 * float(media_state.get("playback_rate", 1.0))
+	if span < 0.0 or anchor.frames < fps_anchor.frames or absf(span - wall) > 0.4:
+		fps_anchor = anchor
+		return true
+	if span >= 2.0:
+		content_fps = (anchor.frames - fps_anchor.frames) / span
+		fps_anchor = anchor
+	return true
+
+func _cadence_refresh(fps: float) -> float:
+	for rate in PANEL_REFRESH_HZ:
+		var ratio: float = rate / fps
+		if absf(ratio - roundf(ratio)) < 0.03:
+			return rate
+	return PREFERRED_REFRESH_HZ
+
+func _tick_refresh(delta: float) -> void:
+	var xr := XRServer.find_interface("OpenXR")
+	if not xr_active or xr == null or display_refresh_hz <= 0.0:
+		return
+	var playing := _measure_content_fps()
+	refresh_playing_seconds = refresh_playing_seconds + delta if playing else 0.0
+	refresh_idle_seconds = 0.0 if playing else refresh_idle_seconds + delta
+	if not playing:
+		content_fps = 0.0 if refresh_idle_seconds > 2.0 else content_fps
+	var want := refresh_target if refresh_target > 0.0 else PREFERRED_REFRESH_HZ
+	if refresh_playing_seconds > 3.0 and content_fps > 0.0:
+		want = _cadence_refresh(content_fps)
+	elif refresh_idle_seconds > 30.0:
+		want = PREFERRED_REFRESH_HZ
+	if not is_equal_approx(want, refresh_target):
+		refresh_target = want
+		if not is_equal_approx(want, display_refresh_hz):
+			xr.display_refresh_rate = want
+			frame_pacing.note("refresh_request", {"to": want, "content_fps": snappedf(content_fps, 0.01)})
+	refresh_poll -= delta
+	if refresh_poll <= 0.0:
+		refresh_poll = 1.0
+		var actual := float(xr.display_refresh_rate)
+		if actual > 0.0 and not is_equal_approx(actual, display_refresh_hz):
+			frame_pacing.note("refresh_changed", {"from": display_refresh_hz, "to": actual})
+			display_refresh_hz = actual
+			frame_pacing.refresh_hz = actual
+			render_scale_samples.clear()
 
 # Alpine far-limit debug (Environment console): overlay distance and size
 # for panel_host via IPC. Not saved; every launch starts at 600 m, 100%.
@@ -1055,7 +1135,7 @@ func _profile_room() -> void:
 			steps["without environment glow"] = await _profile_sample()
 			world.environment.glow_enabled = true
 		for mode in AA_NAMES.size():
-			if mode == chosen: continue
+			if mode == chosen or _godot_foveation(): continue
 			antialiasing = mode
 			_apply_antialiasing()
 			steps["aa " + AA_NAMES[mode]] = await _profile_sample()
@@ -1070,8 +1150,12 @@ func _profile_room() -> void:
 			foveation = FOVEATION_OFF if chosen_foveation == FOVEATION_GODOT else FOVEATION_GODOT
 			_apply_foveation()
 			steps["foveation " + FOVEATION_NAMES[foveation]] = await _profile_sample()
+			if foveation == FOVEATION_OFF:
+				_apply_antialiasing()
+				steps["foveation Off, " + AA_NAMES[antialiasing]] = await _profile_sample()
 			foveation = chosen_foveation
 			_apply_foveation()
+			_apply_antialiasing()
 		if ambient.visible:
 			# Hiding the node alone measures nothing: the next tick shows it again and the
 			# lights and the room's movie light stay on. Only tick() can hold all of it off.
@@ -1435,7 +1519,7 @@ func _write_report() -> void:
 		controller_status.append({"hand": controller.tracker, "active": controller.get_is_active(),
 			"tracked": controller.get_has_tracking_data(), "profile": tracker.get_tracker_profile() if tracker else ""})
 	var xr := XRServer.find_interface("OpenXR")
-	var report := {"version": "0.5.21", "engine": Engine.get_version_info().string,
+	var report := {"version": "0.5.21-mine.7", "engine": Engine.get_version_info().string,
 			"os": OS.get_name(), "xr_active": xr_active, "frames": Engine.get_frames_drawn(),
 			"session_state": xr.get_session_state() if xr_active else 0,
 			"controllers": controller_status, "input_counts": input_counts, "button_actions": button_actions,
@@ -1445,7 +1529,7 @@ func _write_report() -> void:
 			"quality": {"antialiasing": AA_NAMES[antialiasing], "foveation": FOVEATION_NAMES[foveation], "foveation_runtime_enabled": _runtime_foveation(), "foveation_launched": FOVEATION_NAMES[_launched_foveation()], "gaze_tracking": _gaze_tracking(), "fdm_debug": OS.get_environment("FDM_DEBUG"), "vk_layers": OS.get_environment("VK_INSTANCE_LAYERS"), "foveation_eye_tracked_setting": bool(ProjectSettings.get_setting("xr/openxr/foveation_eye_tracked", false)), "eye_gaze_supported": xr.is_eye_gaze_interaction_supported() if xr_active else false, "foveation_supported": xr.is_foveation_supported() if xr_active else false, "foveation_runtime_level": xr.foveation_level if xr_active and xr.is_foveation_supported() else -1, "ui_texture": [ui_viewport.size.x, ui_viewport.size.y], "ui_logical": [_ui_size().x, _ui_size().y], "ui_composition_native": ui.composition_layer.is_natively_supported() if ui.composition_layer else false, "ui_composition_active": ui.composition_layer.layer_viewport != null if ui.composition_layer else false, "scene_msaa": get_viewport().msaa_3d, "eye_target": [xr.get_render_target_size().x, xr.get_render_target_size().y] if xr_active else [], "scaling_3d": get_viewport().scaling_3d_scale, "vrs_mode": get_viewport().vrs_mode},
 			"service": selected_service, "library_open": library_open, "ui_page": ui.page, "focus_mode": focused_view,
 			"viewing_idle": {"controllers_hidden":viewing_idle.hidden,"timeout_seconds":10,"automatic_focus_entries":automatic_focus_entries},
-			"screen_width": screen_width, "physical_screen_width": _display_screen_width(), "display_refresh_hz": display_refresh_hz, "render_scale": render_scale, "display_refresh_available": display_refresh_available, "dock_visible": dock.visible,
+			"screen_width": screen_width, "physical_screen_width": _display_screen_width(), "display_refresh_hz": display_refresh_hz, "render_scale": render_scale, "display_refresh_available": display_refresh_available, "refresh_target": refresh_target, "content_fps": snappedf(content_fps, 0.01), "dock_visible": dock.visible,
 			"stereo_mode": _effective_stereo_mode(), "stereo_preference": stereo_mode, "stereo_eligible": stereo_controller.allowed and _dark_room(), "fit_picture": fit_picture, "picture_top": picture_top, "picture_fit_reason": picture_fit.reason, "screen_center": [_screen_center().x, _screen_center().y, _screen_center().z],
 			"placed": placed, "placement_pending": placement_pending,
 			"placement_generation": placement_generation, "placement_revision": recenter_request,
@@ -1532,6 +1616,7 @@ func _process(delta: float) -> void:
 	var timing_rid := get_viewport().get_viewport_rid()
 	frame_pacing.record(xr_active and _placement_session_state() in [OpenXRInterface.SESSION_STATE_VISIBLE, OpenXRInterface.SESSION_STATE_FOCUSED], Time.get_ticks_usec(), _scene_gpu_ms(), RenderingServer.viewport_get_measured_render_time_cpu(timing_rid))
 	_govern_render_scale(delta)
+	_tick_refresh(delta)
 	ui.tick_focus_hint(delta)
 	ui.sync_composition()
 	if ambient:

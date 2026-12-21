@@ -48,7 +48,7 @@ What comes from the release:
 
 | Files | What they are |
 |---|---|
-| `app/godot` | The official Godot 4.7.2 Linux ARM64 build (`4.7.2.stable.official.ed1daf0bf`), unchanged. You can also download it from godotengine.org and rename it |
+| `app/godot` | Godot 4.7.2-stable for Linux ARM64 with [godot#124811](https://github.com/godotengine/godot/pull/124811) (by-region subpass dependencies, needed for foveated rendering), built with `scons platform=linuxbsd arch=arm64 target=editor production=yes` and Godot's buildroot SDK (`4.7.2.stable.fdm.ed1daf0bf`). The official build also runs, without foveation |
 | `app/panel_host`, `app/ambient_sampler`, `app/controller_layer`, `app/native-ui/native_ui_renderer` and the `lib*.so` files | Native programs and Godot extensions built on the headset; see [Native helpers](#the-native-helpers) |
 | Everything else under `app/coast`, `app/desert`, `app/lunar`, `app/starship`, `app/ambient-contact`, `app/stereo/model` | Room data: baked light maps, textures, meshes, star data and the 2D-to-3D depth model |
 

@@ -888,6 +888,19 @@ func more() -> void:
 	gap(column, 10)
 	column.add_child(label("Dark Room only · Full-screen video in Focus. Press B to return to 2D." if scene._dark_room() else "Choose Dark Room in Environment to enable 3D.", 21, FAINT, 480))
 	gap(column, 28)
+	column.add_child(label("Foveated rendering", 26, INK, 620))
+	gap(column, 12)
+	var foveation_row := row(column, 12)
+	var foveation_surface := choices(foveation_row)
+	foveation_surface.get_parent().size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	for index in [scene.FOVEATION_OFF, scene.FOVEATION_GODOT]:
+		var option := choice("Off" if index == scene.FOVEATION_OFF else "Eye-tracked", "foveation", float(index), scene._set_foveation.bind(index), 200)
+		option.size_flags_horizontal = Control.SIZE_FILL
+		option.button_pressed = scene.foveation == index
+		foveation_surface.add_child(option)
+	gap(column, 10)
+	column.add_child(label("Applies when Frame Cinema next starts." if scene._foveation_pending() else "Full detail where you look, less GPU work around it.", 21, FAINT, 480))
+	gap(column, 28)
 	var actions := row(column, 14)
 	var fullscreen := button("Exit full screen", scene._media_command.bind("exit_fullscreen"), 300)
 	scene.fullscreen_button = fullscreen
