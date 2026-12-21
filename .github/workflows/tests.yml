@@ -1,0 +1,64 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GODOT_URL: https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip
+      GODOT_SHA256: cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: App tests
+        working-directory: app
+        run: python3 -m unittest discover -p 'test_*.py'
+
+      - name: Page script tests
+        if: ${{ !cancelled() }}
+        working-directory: app
+        run: node test_prime_plex_media.cjs python3
+
+      - name: Release tests
+        if: ${{ !cancelled() }}
+        run: python3 -m unittest discover -s release -p 'test_*.py'
+
+      - name: Screen capture tests
+        if: ${{ !cancelled() }}
+        working-directory: app
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -qq --no-install-recommends xvfb libx11-dev libxrender-dev libxcomposite-dev libgl-dev
+          g++ -std=c++17 -O2 ambient_sampler.cpp -lX11 -lXrender -lXcomposite -lGL -o ambient_sampler
+          g++ -std=c++17 -O2 -pthread test_ambient_worker.cpp -o test_ambient_worker
+          timeout 120 python3 test_ambient_capture.py
+          timeout 60 python3 test_capture.py
+
+      - name: Service library test in Godot
+        if: ${{ !cancelled() }}
+        run: |
+          curl --fail --silent --show-error --location --retry 3 --output "$RUNNER_TEMP/godot.zip" "$GODOT_URL"
+          echo "$GODOT_SHA256  $RUNNER_TEMP/godot.zip" | sha256sum --check
+          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP/godot"
+          godot=("$RUNNER_TEMP/godot/Godot_v4.7.2-stable_linux.x86_64" --headless --xr-mode off --path app)
+          timeout 300 "${godot[@]}" --import
+          timeout 60 "${godot[@]}" --script res://test_service_library.gd | tee "$RUNNER_TEMP/library.log"
+          grep -q '"failures":0.*"service_library_checks"' "$RUNNER_TEMP/library.log"
