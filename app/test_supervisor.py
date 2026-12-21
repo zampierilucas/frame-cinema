@@ -123,18 +123,19 @@ class SupervisorTests(unittest.TestCase):
             session.select('auto')
             stop.assert_not_called()
 
-    def test_pc_disconnect_reopens_local_without_retry_loop(self):
-        session = Session(no_browser=True)
-        session.mode, session.source = 'pc', 'pc'
+    def test_panel_exit_waits_for_an_explicit_reopen(self):
+        session = Session()
+        session.source = 'local'
         session.panel = Mock()
         session.panel.poll.return_value = 1
         session.panel.returncode = 1
-        with patch.object(session, 'stop_panel', side_effect=lambda: (setattr(session, 'panel', None), True)[1]):
+        with patch('supervisor.ProcessGroup') as spawn:
             session.tick()
-            self.assertEqual(session.source, 'local')
-            self.assertEqual(session.mode, 'pc')
+            self.assertIsNone(session.panel)
+            self.assertEqual(session.last_panel_exit, 1)
+            self.assertIn('Choose Reopen', session.reason)
             session.tick()
-            self.assertEqual(session.source, 'local')
+            spawn.assert_not_called()
 
     def test_bad_pc_config_preserves_live_browser(self):
         session = Session()
@@ -147,13 +148,22 @@ class SupervisorTests(unittest.TestCase):
             stop.assert_not_called()
             self.assertEqual(session.source, 'local')
 
-    def test_pc_spawn_error_falls_back_to_local(self):
+    def test_spawn_error_is_reported_without_a_retry_loop(self):
+        session = Session()
+        with patch('supervisor.ProcessGroup', side_effect=OSError('unavailable')) as spawn:
+            session.select('local')
+            self.assertIsNone(session.panel)
+            self.assertEqual(session.reason, 'unavailable')
+            session.tick()
+            spawn.assert_called_once()
+
+    def test_removed_pc_mode_starts_nothing(self):
         session = Session()
         session.config = {'host': '192.168.1.10', 'application': 'Netflix', 'display_capture_acknowledged': True}
-        with patch('supervisor.ProcessGroup', side_effect=[OSError('unavailable'), Mock()]) as spawn:
+        with patch('supervisor.ProcessGroup') as spawn:
             session.select('pc')
-            self.assertEqual(session.source, 'local')
-            self.assertEqual(spawn.call_count, 2)
+            spawn.assert_not_called()
+            self.assertEqual(session.source, '')
 
     def test_explicit_reopen_restarts_same_source(self):
         session = Session()

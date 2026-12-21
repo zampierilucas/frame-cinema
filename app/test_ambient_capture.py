@@ -3,13 +3,21 @@ from pathlib import Path
 import ctypes as C
 import json
 import os
+import shutil
 import statistics
 import subprocess
 import sys
 import tempfile
 import time
+import unittest
 
 root = Path(__file__).resolve().parent
+try:
+    built = subprocess.run([str(root/'ambient_sampler')]).returncode == 2 and subprocess.run([str(root/'test_ambient_worker')]).returncode == 2
+except OSError:
+    built = False
+if not built or not shutil.which('Xvfb'):
+    raise unittest.SkipTest('needs Xvfb, and ambient_sampler and test_ambient_worker built for this machine')
 display_process = None
 if '--display' not in sys.argv:
     reader, writer = os.pipe()

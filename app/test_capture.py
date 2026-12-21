@@ -1,7 +1,10 @@
 """Only the new optional reflection output: actual XRender, synthetic window."""
 from pathlib import Path
-import ctypes as C,json,os,subprocess,tempfile,time
+import ctypes as C,json,os,shutil,subprocess,tempfile,time,unittest
 ROOT=Path(__file__).resolve().parent
+try:built=subprocess.run([str(ROOT/'ambient_sampler')]).returncode==2
+except OSError:built=False
+if not built or not shutil.which('Xvfb'):raise unittest.SkipTest('needs Xvfb and an ambient_sampler built for this machine')
 r,w=os.pipe()
 display=subprocess.Popen(['Xvfb','-displayfd',str(w),'-screen','0','960x540x24','-nolisten','tcp'],pass_fds=(w,),stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
 os.close(w)
@@ -16,32 +19,40 @@ d=x.XOpenDisplay(None);assert d
 window=x.XCreateSimpleWindow(d,x.XDefaultRootWindow(d),0,0,960,540,0,0,0);gc=x.XCreateGC(d,window,0,None);x.XMapWindow(d,window)
 process=None
 try:
-    with tempfile.TemporaryDirectory(prefix='cinema-alpine-check-',dir='/run/user/1000') as temp:
+    with tempfile.TemporaryDirectory(prefix='cinema-alpine-check-',dir=os.environ.get('XDG_RUNTIME_DIR') or f'/run/user/{os.getuid()}') as temp:
         folder=Path(temp);frame=folder/'reflection-frame.bin'
         def control(reflect,stamp=None):
             (folder/'ambient-control.tmp').write_text(f'FCAC1 test {time.time() if stamp is None else stamp:.6f} 1 {reflect}')
             (folder/'ambient-control.tmp').replace(folder/'ambient-control.txt')
+        sequence=0
+        def clock():
+            global sequence
+            sequence+=1
+            (folder/'video-frame.tmp').write_text(f'FCVF1 test synthetic {time.time():.6f} 1:1 {sequence} {sequence} {sequence/30:.6f} {time.time():.6f} 0 0')
+            (folder/'video-frame.tmp').replace(folder/'video-frame.txt')
         def wait(predicate):
             end=time.monotonic()+3
             while time.monotonic()<end:
+                clock()
                 if predicate():return
                 time.sleep(.025)
             raise AssertionError('reflection did not reach expected state')
         x.XSetForeground(d,gc,0xff0000);x.XFillRectangle(d,window,gc,0,0,480,540)
         x.XSetForeground(d,gc,0x0000ff);x.XFillRectangle(d,window,gc,480,0,480,540);x.XSync(d,0)
         control(1)
-        process=subprocess.Popen([str(ROOT/'project/ambient_sampler'),str(window),str(os.getpid())],env=dict(os.environ,FRAME_CINEMA_IPC=temp,FRAME_CINEMA_SESSION='test',FRAME_CINEMA_SOURCE_SESSION='synthetic'))
+        process=subprocess.Popen([str(ROOT/'ambient_sampler'),str(window),str(os.getpid())],env=dict(os.environ,FRAME_CINEMA_IPC=temp,FRAME_CINEMA_SESSION='test',FRAME_CINEMA_SOURCE_SESSION='synthetic'))
         wait(frame.exists)
         header,pixels=frame.read_bytes().split(b'\n',1);packet=json.loads(header)
         assert packet['session']=='test' and packet['source']=='synthetic' and packet['viewport']==[960,540] and packet['window']==window
-        chain,w,h=0,64,36
+        W,H=packet['size'];assert (W,H) in ((192,108),(64,36))
+        chain,w,h=0,W,H
         while True:
             chain+=w*h*4
             if w==1 and h==1:break
             w,h=max(1,w//2),max(1,h//2)
         assert packet['mipmaps'] and len(pixels)==chain and 0<=time.time()-packet['updated']<.25
-        assert pixels[(18*64+5)*4:(18*64+5)*4+4]==bytes([255,0,0,255])
-        assert pixels[(18*64+58)*4:(18*64+58)*4+4]==bytes([0,0,255,255])
+        assert pixels[(H//2*W+W//12)*4:(H//2*W+W//12)*4+4]==bytes([255,0,0,255])
+        assert pixels[(H//2*W+W*11//12)*4:(H//2*W+W*11//12)*4+4]==bytes([0,0,255,255])
         control(0);wait(lambda:not frame.exists())
         assert json.loads((folder/'ambient-status.json').read_text())['available']
         control(1);wait(frame.exists)
