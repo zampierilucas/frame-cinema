@@ -15,6 +15,26 @@ from media_control import OPERATIONS, operation, state, supported_url
 import jellyfin_server
 
 
+class MediaLog:
+    def __init__(self):
+        self.forward = None
+
+    def attach(self, browser, session):
+        browser.request('Media.enable', session=session)
+        current = getattr(browser, 'event_handler', None)
+        if current != self.event:
+            self.forward = current
+            browser.event_handler = self.event
+
+    def event(self, value):
+        method = value.get('method', '')
+        if method.startswith('Media.') and method != 'Media.playersCreated':
+            print(time.strftime('%H:%M:%S'), 'media', method[6:], json.dumps(value.get('params', {}), separators=(',', ':'))[:2000],
+                  file=sys.stderr, flush=True)
+        if self.forward:
+            self.forward(value)
+
+
 def dispatch(browser, session, command):
     if not isinstance(command, dict) or type(command.get('id')) is not int or command['id'] <= 0:
         return {'id': 0, 'ok': False, 'reason': 'invalid'}
@@ -86,6 +106,7 @@ def run(arguments):
     capture = developer_hooks()
     if any(argument.startswith('--app=' + jellyfin_server.CONNECT_PAGE.as_uri()) for argument in arguments):
         jellyfin_server.stage_connect_page()
+    media_log = MediaLog() if os.environ.get('FRAME_CINEMA_BROWSER') else None
     session = None
     connect_target = None
     last_poll = 0.0
@@ -106,7 +127,8 @@ def run(arguments):
                     connect_target = pages[0]['targetId'] if jellyfin_server.connect_page(pages[0].get('url', '')) else None
                     keep_page_focused(browser, session)
                     if clock: clock.attach(browser, session)
-                if clock: browser.pump_events()
+                    if media_log: media_log.attach(browser, session)
+                if clock or media_log: browser.pump_events()
                 scroll.poll(browser, session)
                 if capture and not scroll.busy():
                     capture_pending(browser, session, runtime)

@@ -22,7 +22,8 @@ def main():
                     ('www.disneyplus.com','/play/test',True),('www.disneyplus.com','/video/test',True),
                     ('play.hbomax.com','/',False),('play.hbomax.com','/video/watch/test',True),
                     ('play.hbomax.com','/player/test',True),('play.hbomax.com','/watch/test',True),
-                    ('play.hbomax.com','/watchlist',False),('play.max.com','/video/watch/test',True)]:
+                    ('play.hbomax.com','/watchlist',False),('play.max.com','/video/watch/test',True),
+                    ('www.youtube.com','/',False),('www.youtube.com','/watch',True)]:
                 # Shadow location only within this synthetic evaluation. Production
                 # still reads its real location and the real service allowlist.
                 script='const location='+json.dumps({'hostname':host,'pathname':path})+';'+PREFIX.replace('DOMAINS',json.dumps(HOSTS))+STATE

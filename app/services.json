@@ -35,11 +35,22 @@
     "color": "e5a00d"
   },
   {
+    "id": "youtube",
+    "name": "YouTube",
+    "url": "https://www.youtube.com/",
+    "profile": "frame-cinema-youtube",
+    "browser": "chromium",
+    "force_extensions": ["ddkjiahejlhfcafbddmgiahcphecmpfh"],
+    "load_extensions": ["no-av1"],
+    "color": "ff0000"
+  },
+  {
     "id": "jellyfin",
     "name": "Jellyfin",
     "url": "jellyfin_connect.html",
     "server": "user",
     "profile": "frame-cinema-jellyfin",
+    "browser": "chromium",
     "color": "aa5cc3"
   }
 ]

@@ -20,6 +20,7 @@ function fixture(options = {}) {
     seeking:false, videoWidth:1920, videoHeight:1080,
     seekable:{length: options.live ? 0 : 1, start:()=>0, end:()=>120},
     getBoundingClientRect:()=>({...bounds, x:bounds.left, y:bounds.top}),
+    getVideoPlaybackQuality:()=>({droppedVideoFrames:0, totalVideoFrames:0}),
     checkVisibility:()=>!options.hidden, addEventListener:()=>{},
     play:async function(){this.paused=false;}, pause:function(){this.paused=true;}
   };
@@ -138,6 +139,26 @@ async function stateCase(options, expected, expectedControl = expected) {
   const live = fixture({url:'https://app.plex.tv/desktop/',plexFull:true,live:true});
   assert.equal((await live.run(scripts.commands.forward_10)).reason,'not_seekable');
   checks+=4;
+  for (const [url, expected] of [['https://www.youtube.com/watch?v=fixture',true],
+      ['https://m.youtube.com/watch?v=fixture',true], ['https://www.youtube.com/',false],
+      ['https://www.youtube.com/results?search_query=fixture',false], ['https://www.youtube.com/shorts/fixture',false],
+      ['https://youtube.com.evil.test/watch?v=fixture',false], ['http://www.youtube.com/watch?v=fixture',false]]) {
+    await stateCase({url, bounds:{left:24,top:80,width:854,height:480}}, expected);
+  }
+  await stateCase({url:'https://www.youtube.com/watch?v=fixture', editing:true}, true, false);
+  for (const [url, browsing] of [['https://www.youtube.com/watch?v=fixture','https://www.youtube.com/']]) {
+    const page = fixture({url, paused:true});
+    assert.equal((await page.run(scripts.commands.toggle_play)).ok,true);
+    assert.equal(page.video.paused,false);
+    assert.equal((await page.run(scripts.commands.forward_10)).ok,true);
+    assert.equal(page.video.currentTime,40);
+    assert.equal((await page.run(scripts.commands.back_10)).ok,true);
+    assert.equal(page.video.currentTime,30);
+    const preview = fixture({url:browsing});
+    assert.equal((await preview.run(scripts.commands.toggle_play)).reason,'no_video');
+    assert.equal(preview.video.paused,false);
+    checks+=2;
+  }
   const sensitive = await stateCase({url:'https://app.plex.tv/desktop/?token=private-fixture#!/server/private-id',
     plexFull:true},true);
   assert(!JSON.stringify(sensitive.state).includes('private'));

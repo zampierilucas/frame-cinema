@@ -1,9 +1,9 @@
 # Getting started
 
-Frame Cinema plays Netflix, HBO Max, Disney+, Prime Video, Plex and Jellyfin in
-a VR cinema on Steam Frame. Choose the Moon, Coast, Desert, Observation Deck or
-Dark Room. The app and browser run on the headset; Plex and Jellyfin libraries
-also need a reachable media server.
+Frame Cinema plays Netflix, HBO Max, Disney+, Prime Video, Plex, YouTube and
+Jellyfin in a VR cinema on Steam Frame. Choose the Moon, Coast, Desert,
+Observation Deck or Dark Room. The app and browser run on the headset; Plex
+and Jellyfin libraries also need a reachable media server.
 
 You'll need your own service accounts and any required subscriptions.
 Availability and picture quality depend on the provider, subscription, region

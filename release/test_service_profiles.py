@@ -20,10 +20,10 @@ spec.loader.exec_module(catalog)
 
 
 class ServiceProfilesTests(unittest.TestCase):
-    def test_six_fixed_destinations_have_distinct_contained_profiles(self):
+    def test_seven_fixed_destinations_have_distinct_contained_profiles(self):
         services = json.loads((PROJECT / 'services.json').read_text())
-        self.assertEqual({'netflix', 'hbomax', 'disneyplus', 'primevideo', 'plex', 'jellyfin'}, set(catalog.SERVICES))
-        self.assertEqual(6, len({item['profile'] for item in services}))
+        self.assertEqual({'netflix', 'hbomax', 'disneyplus', 'primevideo', 'plex', 'youtube', 'jellyfin'}, set(catalog.SERVICES))
+        self.assertEqual(7, len({item['profile'] for item in services}))
         for item in services:
             with self.subTest(service=item['id']):
                 self.assertEqual(item, catalog.service(item['id']))
@@ -36,6 +36,9 @@ class ServiceProfilesTests(unittest.TestCase):
                 self.assertTrue(item['profile'].startswith('frame-cinema'))
         self.assertEqual('https://www.primevideo.com/', catalog.service('primevideo')['url'])
         self.assertEqual('https://app.plex.tv/desktop/', catalog.service('plex')['url'])
+        self.assertEqual('https://www.youtube.com/', catalog.service('youtube')['url'])
+        self.assertEqual('frame-cinema-youtube', catalog.service('youtube')['profile'])
+        self.assertEqual('frame-cinema-jellyfin', catalog.service('jellyfin')['profile'])
         with patch('jellyfin_server.load', return_value=None):
             self.assertTrue(catalog.destination('jellyfin').startswith('file://'))
             self.assertTrue(catalog.destination('jellyfin').endswith('/jellyfin_connect.html'))

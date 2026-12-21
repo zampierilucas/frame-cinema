@@ -53,6 +53,7 @@ Chrome profile folders:
 - Disney+: `frame-cinema-disneyplus`
 - Prime Video: `frame-cinema-primevideo`
 - Plex: `frame-cinema-plex`
+- YouTube: `frame-cinema-youtube`
 - Jellyfin: `frame-cinema-jellyfin`
 
 ## Remove your data

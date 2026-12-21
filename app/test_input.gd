@@ -38,7 +38,7 @@ func run() -> void:
 	scene.preferences_path = test_root.path_join("input-test-settings-%d.cfg" % Time.get_ticks_usec())
 	root.add_child(scene)
 	scene.set_process(false)
-	check(scene.library_open and scene.services.size() == 6, "launch opens native library with six services")
+	check(scene.library_open and scene.services.size() == 7, "launch opens native library with seven services")
 	check(scene.ui_viewport.size.x == 3200 and scene._ui_size().x == 1600, "UI doubles texture density without doubling logical hit targets")
 	check(scene.get_viewport().msaa_3d == Viewport.MSAA_2X, "scene enables two-sample edge antialiasing")
 	scene.library_open = false

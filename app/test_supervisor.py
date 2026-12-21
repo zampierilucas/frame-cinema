@@ -1,3 +1,4 @@
+import json
 import sys
 import unittest
 import tempfile
@@ -7,6 +8,8 @@ from unittest.mock import Mock, patch
 if sys.platform == 'linux':
     from supervisor import Session, panel_command
     import jellyfin_server
+    import service_catalog
+    from service_catalog import chrome_policy
 
 
 @unittest.skipUnless(sys.platform == 'linux', 'Native Frame supervisor uses Linux process groups')
@@ -26,18 +29,20 @@ class SupervisorTests(unittest.TestCase):
             panel_command('pc', {'host': '192.168.1.10', 'application': 'Desktop',
                                  'display_capture_acknowledged': True})
 
-    def test_six_services_have_isolated_profiles_and_fixed_destinations(self):
-        names = ['netflix', 'hbomax', 'disneyplus', 'primevideo', 'plex', 'jellyfin']
+    def test_seven_services_have_isolated_profiles_and_fixed_destinations(self):
+        names = ['netflix', 'hbomax', 'disneyplus', 'primevideo', 'plex', 'youtube', 'jellyfin']
         with patch('jellyfin_server.load', return_value=None):
             commands = [panel_command('local', {}, name) for name in names]
         profiles = [next(part for part in command if part.startswith('--user-data-dir=')) for command in commands]
-        self.assertEqual(len(set(profiles)), 6)
+        self.assertEqual(len(set(profiles)), 7)
         self.assertTrue(profiles[0].endswith('/frame-cinema'))
         self.assertIn('--app=https://www.disneyplus.com/', commands[2])
         self.assertIn('--app=https://www.primevideo.com/', commands[3])
         self.assertIn('--app=https://app.plex.tv/desktop/', commands[4])
-        self.assertTrue(profiles[5].endswith('/frame-cinema-jellyfin'))
-        self.assertIn('--app=' + jellyfin_server.CONNECT_PAGE.as_uri(), commands[5])
+        self.assertIn('--app=https://www.youtube.com/', commands[5])
+        self.assertTrue(profiles[5].endswith('/frame-cinema-youtube'))
+        self.assertTrue(profiles[6].endswith('/frame-cinema-jellyfin'))
+        self.assertIn('--app=' + jellyfin_server.CONNECT_PAGE.as_uri(), commands[6])
         self.assertTrue(all('--kiosk' in command for command in commands))
         with self.assertRaises(ValueError):
             panel_command('local', {}, '../../foreign-profile')
@@ -46,6 +51,32 @@ class SupervisorTests(unittest.TestCase):
         with patch('jellyfin_server.load', return_value='http://192.168.1.20:8096'):
             command = panel_command('local', {}, 'jellyfin')
         self.assertIn('--app=' + jellyfin_server.CONNECT_PAGE.as_uri() + '#server=http%3A%2F%2F192.168.1.20%3A8096', command)
+
+    def test_hardware_decode_browser_only_when_installed_and_requested(self):
+        with tempfile.TemporaryDirectory() as temp:
+            binary = Path(temp).resolve() / 'chrome'
+            vulkan = '--use-vulkan'
+            with patch.object(service_catalog, 'CHROMIUM', binary):
+                self.assertEqual('', service_catalog.browser('youtube'))
+                self.assertNotIn(vulkan, panel_command('local', {}, 'youtube'))
+                binary.write_bytes(b'')
+                self.assertEqual(str(binary), service_catalog.browser('youtube'))
+                self.assertEqual(str(binary), service_catalog.browser('jellyfin'))
+                self.assertEqual('', service_catalog.browser('netflix'))
+                youtube = panel_command('local', {}, 'youtube')
+                self.assertIn(vulkan, youtube)
+                self.assertIn('--load-extension=' + str(service_catalog.EXTENSIONS / 'no-av1'), youtube)
+                jellyfin = panel_command('local', {}, 'jellyfin')
+                self.assertIn(vulkan, jellyfin)
+                self.assertFalse(any(part.startswith('--load-extension=') for part in jellyfin))
+                self.assertNotIn(vulkan, panel_command('local', {}, 'netflix'))
+
+    def test_only_youtube_gets_a_forced_extension_policy(self):
+        policy = json.loads(chrome_policy('youtube'))
+        self.assertEqual(['ddkjiahejlhfcafbddmgiahcphecmpfh;https://clients2.google.com/service/update2/crx'],
+                         policy['ExtensionInstallForcelist'])
+        for name in ['netflix', 'hbomax', 'disneyplus', 'primevideo', 'plex', 'jellyfin']:
+            self.assertEqual({'CommandLineFlagSecurityWarningsEnabled': False}, json.loads(chrome_policy(name)))
 
     def test_switching_service_replaces_panel_and_preserves_selected_service(self):
         session = Session()

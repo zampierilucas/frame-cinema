@@ -29,6 +29,16 @@ class ServiceOrigins(unittest.TestCase):
             with self.subTest(url=url):
                 self.assertFalse(supported_url(url))
 
+    def test_only_https_youtube_pages_are_media_pages(self, _):
+        for url in ('https://www.youtube.com/', 'https://www.youtube.com/watch?v=example',
+                    'https://m.youtube.com/watch?v=example'):
+            with self.subTest(url=url):
+                self.assertTrue(supported_url(url))
+        for url in ('http://www.youtube.com/', 'https://youtube.com.evil.test/watch?v=example',
+                    'https://accounts.google.com/'):
+            with self.subTest(url=url):
+                self.assertFalse(supported_url(url))
+
 
 class JellyfinOrigins(unittest.TestCase):
     SERVER = 'http://192.168.1.20:8096'

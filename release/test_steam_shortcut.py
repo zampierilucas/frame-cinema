@@ -191,7 +191,7 @@ class DesktopAndDataTest(SteamShortcutTest):
 
     def test_user_data_folders_are_only_ours(self):
         names = [p.name for p in install.user_data_folders()]
-        self.assertEqual(names, ['FrameCinema', 'frame-cinema', 'frame-cinema-hbomax', 'frame-cinema-disneyplus', 'frame-cinema-primevideo', 'frame-cinema-plex', 'frame-cinema-jellyfin', 'frame-cinema-control'])
+        self.assertEqual(names, ['FrameCinema', 'frame-cinema', 'frame-cinema-hbomax', 'frame-cinema-disneyplus', 'frame-cinema-primevideo', 'frame-cinema-plex', 'frame-cinema-youtube', 'frame-cinema-jellyfin', 'frame-cinema-control'])
         for folder in install.user_data_folders():
             self.assertTrue(str(folder).startswith(str(self.home)))
 

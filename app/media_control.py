@@ -5,7 +5,7 @@ from urllib.parse import urlparse
 import jellyfin_server
 
 HOSTS = ('netflix.com', 'hbomax.com', 'max.com', 'disneyplus.com', 'primevideo.com',
-         'amazon.com', 'amazon.co.uk', 'amazon.de', 'amazon.co.jp', 'app.plex.tv')
+         'amazon.com', 'amazon.co.uk', 'amazon.de', 'amazon.co.jp', 'app.plex.tv', 'youtube.com')
 AMAZON_HOSTS = ('amazon.com', 'amazon.co.uk', 'amazon.de', 'amazon.co.jp')
 
 
@@ -106,12 +106,14 @@ if(plex && v){
  }
 }
 const plexPlayer=plex && !!v && (fullscreenVideo || (plexFullPlayer && fillsViewport));
+const youtube=matchesDomain(location.hostname,'youtube.com');
+const youtubePlayer=youtube && location.pathname==='/watch' && !!v;
 // Jellyfin Web plays on its #/video route (10.9 and later; #!/video in 10.8,
 // #!/videoosd.html before). Background theme videos and trailers on other
 // routes are not title playback, so require the route and a full-page video.
 const jellyfinRoute=/^#!?\/(?:video|videoosd\.html)(?:[/?]|$)/.test(location.hash);
 const jellyfinPlayer=jellyfin && !!v && (fullscreenVideo || (jellyfinRoute && fillsViewport));
-const titlePlayer=netflixPlayer || disneyPlayer || hboPlayer || primePlayer || plexPlayer || jellyfinPlayer;
+const titlePlayer=netflixPlayer || disneyPlayer || hboPlayer || primePlayer || plexPlayer || youtubePlayer || jellyfinPlayer;
 const playerAllowed=titlePlayer;
 const editing=(()=>{
  let focused=document.activeElement;
@@ -199,7 +201,8 @@ return {page_ready:document.readyState!=='loading', video:!!v, title_player:!!v 
  can_control:!!v && playerAllowed && !editing,
  can_seek:!!v && v.seekable.length>0 && playerAllowed && !editing,
  width:v?v.videoWidth:0, height:v?v.videoHeight:0,
- ready_state:v?v.readyState:0, ended:v?v.ended:false};
+ ready_state:v?v.readyState:0, ended:v?v.ended:false,
+ dropped_frames:v?v.getVideoPlaybackQuality().droppedVideoFrames:0, total_frames:v?v.getVideoPlaybackQuality().totalVideoFrames:0};
 '''
 
 OPERATIONS = {

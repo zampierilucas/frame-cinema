@@ -25,14 +25,16 @@ var focus_notice_panel: PanelContainer
 var focus_hint_age := 0.0
 var room_description: Label
 var glass: ColorRect
+const ROOMS_PER_PAGE := 5
+var room_page := 0
 const FOCUS_HINT_HOLD := 0.15
 const FOCUS_HINT_FADE := 0.6
 const UI_MESH_LAYER := 1 << 18
 const WINDOW_RADIUS := 52.0
 # Fallback colours when bundled provider artwork is unavailable.
 const CARD_HUES := {"netflix": Color(0.07, 0.07, 0.08), "hbomax": Color(0.30, 0.20, 0.86), "disneyplus": Color(0.04, 0.16, 0.50),
-	"primevideo": Color(0.02, 0.26, 0.42), "plex": Color(0.26, 0.19, 0.04),
-	"jellyfin": Color(0.22, 0.10, 0.32)}
+	"primevideo": Color(0.02, 0.26, 0.42), "plex": Color(0.26, 0.19, 0.04), "youtube": Color(0.62, 0.02, 0.02),
+	"jellyfin": Color(0.42, 0.22, 0.52)}
 
 func icon(kind: String) -> Texture2D:
 	if icons.has(kind):
@@ -420,9 +422,9 @@ func service_card(entry: Dictionary, width: float, height: float) -> Button:
 	card.mouse_exited.connect(update_highlight)
 	card.focus_entered.connect(update_highlight)
 	card.focus_exited.connect(update_highlight)
-	# Six tiles are narrower than the original three. Keep a readable name
+	# Seven tiles are narrower than the original three. Keep a readable name
 	# centred above the open button when no provider-logo asset is available.
-	var name_width := width - 48.0
+	var name_width := width - 32.0
 	var name_size := 46
 	while name_size > 28 and face(700, name_size, -1).get_string_size(str(entry.name), HORIZONTAL_ALIGNMENT_LEFT, -1, name_size).x > name_width:
 		name_size -= 1
@@ -432,7 +434,7 @@ func service_card(entry: Dictionary, width: float, height: float) -> Button:
 	name.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	name.clip_text = true
 	name.size = Vector2(name_width, height * 0.46)
-	name.position = Vector2(24, (height - name.size.y) * 0.5 - 8)
+	name.position = Vector2(16, (height - name.size.y) * 0.5 - 8)
 	name.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.35))
 	name.add_theme_constant_override("shadow_offset_y", 2)
 	name.add_theme_constant_override("shadow_outline_size", 8)

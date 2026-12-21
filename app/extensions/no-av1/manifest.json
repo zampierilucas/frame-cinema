@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Frame Cinema VP9",
+  "version": "1",
+  "content_scripts": [
+    {
+      "matches": ["https://*.youtube.com/*", "https://youtube.com/*"],
+      "js": ["no-av1.js"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "world": "MAIN"
+    }
+  ]
+}

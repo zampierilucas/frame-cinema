@@ -10,7 +10,7 @@ import sys
 import subprocess
 import time
 import uuid
-from service_catalog import destination, service
+from service_catalog import browser, browser_arguments, chrome_policy, destination, service
 from process_group import ProcessGroup
 from exit_record import event as exit_event
 
@@ -90,7 +90,8 @@ def panel_command(source, config, service_id='netflix'):
     selected = service(service_id)
     if source != 'local':
         raise ValueError('Choose a local streaming service')
-    base = ['gamescope', '--backend', 'openvr', '-w', '1920', '-h', '1080',
+    width, height = ('3840', '2160') if browser(service_id) else ('1920', '1080')
+    base = ['gamescope', '--backend', 'openvr', '-w', width, '-h', height,
             '--virtual-connector-strategy', 'SingleApplication',
             '--vr-overlay-key', 'frame-lab.cinema.video',
             '--vr-overlay-explicit-name', 'Frame Cinema - ' + selected['name'],
@@ -98,7 +99,8 @@ def panel_command(source, config, service_id='netflix'):
             '--vr-overlay-enable-click-stabilization', '--']
     if source == 'local':
         profile = Path.home() / '.var/app/com.google.Chrome/config' / selected['profile']
-        child = [sys.executable, str(ROOT / 'browser_bridge.py'), '--no-first-run',
+        extra = browser_arguments(service_id)
+        child = [sys.executable, str(ROOT / 'browser_bridge.py'), *extra, '--no-first-run',
                  '--no-default-browser-check', f'--user-data-dir={profile}',
                  '--ozone-platform=x11', '--start-maximized', '--force-renderer-accessibility',
                  '--kiosk', '--app=' + destination(service_id)]
@@ -191,6 +193,8 @@ class Session:
             self.source_session = uuid.uuid4().hex
             env['FRAME_CINEMA_SOURCE_SESSION'] = self.source_session
             env['FRAME_CINEMA_BROWSER_PIPE'] = '1'
+            env['FRAME_CINEMA_CHROME_POLICY'] = chrome_policy(self.service_id)
+            env['FRAME_CINEMA_BROWSER'] = browser(self.service_id)
             if PREVIEW:
                 env.update(FRAME_CINEMA_SYSTEM_POINTER='1', FRAME_CINEMA_SCENE_OWNER='1')
             env['FRAME_CINEMA_LEASE_DIAGNOSTICS'] = '1'

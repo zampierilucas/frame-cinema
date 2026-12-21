@@ -38,12 +38,23 @@ class BrowserPipe:
         self.writer = os.open(self.incoming, os.O_RDWR | os.O_NONBLOCK)
         self.reader = os.open(self.outgoing, os.O_RDWR | os.O_NONBLOCK)
         # Open the inherited descriptors INSIDE Flatpak, which otherwise closes them.
-        script = 'exec 3<"$1"; exec 4>"$2"; shift 2; exec /app/bin/chrome "$@"'
+        script = ('exec 3<"$1"; exec 4>"$2"; policy="$3"; browser="$4"; shift 4; '
+                  'dir=/etc/opt/chrome/policies/managed; '
+                  'if [ -n "$browser" ]; then dir=/etc/chromium/policies/managed; fi; '
+                  'if [ -n "$policy" ]; then mkdir -p "$dir" && printf %s "$policy" > "$dir/frame-cinema.json"; fi; '
+                  'if [ -n "$browser" ]; then export ZYPAK_EXPOSE_WIDEVINE_PATH="${browser%/*}"; '
+                  'exec /app/bin/zypak-wrapper.sh "$browser" "$@"; fi; '
+                  'exec /app/bin/chrome "$@"')
+        policy = os.environ.get('FRAME_CINEMA_CHROME_POLICY', '')
+        browser = os.environ.get('FRAME_CINEMA_BROWSER', '')
+        readable = [f'--filesystem={path}:ro' for argument in arguments if argument.startswith('--load-extension=')
+                    for path in argument.split('=', 1)[1].split(',')]
         self.process = subprocess.Popen([
-            'flatpak', 'run', '--arch=aarch64', '--env=ACCESSIBILITY_ENABLED=1', '--env=NO_AT_BRIDGE=0',
+            'flatpak', 'run', '--arch=aarch64', '--env=ACCESSIBILITY_ENABLED=1', '--env=NO_AT_BRIDGE=0', *readable,
             '--command=sh', 'com.google.Chrome', '-c', script, 'cinema-browser',
-            str(self.incoming), str(self.outgoing), '--remote-debugging-pipe', *arguments],
-            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            str(self.incoming), str(self.outgoing), policy, browser, '--remote-debugging-pipe',
+            '--disable-blink-features=AutomationControlled', *arguments],
+            stdout=subprocess.DEVNULL)
 
     def begin_request(self, method, params=None, session=None, timeout=4,
                       max_response_bytes=4 * 1024 * 1024):

@@ -255,8 +255,8 @@ def user_data_folders():
     data_home = Path(os.environ.get('XDG_DATA_HOME') or Path.home() / '.local/share')
     chrome = Path.home() / '.var/app/com.google.Chrome/config'
     names = ('frame-cinema', 'frame-cinema-hbomax', 'frame-cinema-disneyplus',
-             'frame-cinema-primevideo', 'frame-cinema-plex', 'frame-cinema-jellyfin',
-             'frame-cinema-control')
+             'frame-cinema-primevideo', 'frame-cinema-plex', 'frame-cinema-youtube',
+             'frame-cinema-jellyfin', 'frame-cinema-control')
     return [data_home / 'FrameCinema'] + [chrome / name for name in names]
 
 
