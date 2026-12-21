@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "revision": "open-air-cinema-v1",
+  "name": "Open-Air Cinema",
+  "license": "CC0-1.0",
+  "verified": "2026-11-22",
+  "sources": [
+    "https://polyhaven.com/a/kloppenheim_02_puresky",
+    "https://polyhaven.com/a/leafy_grass",
+    "https://polyhaven.com/a/ash_veneer"
+  ],
+  "triangles": 98766,
+  "draw_calls": 7,
+  "texture_bytes": 73054006,
+  "files": {
+    "grass-albedo.res": {
+      "bytes": 5592801,
+      "sha256": "361587b8462816d4ccbe04873cdbbee811f332952146245577995f7589838ee5"
+    },
+    "grass-normal.res": {
+      "bytes": 5592806,
+      "sha256": "f7f8ae1c66d580e880feef8f137ec0aba1fc6204f6605930253af1ef8d591a3a"
+    },
+    "lawn-lighting.res": {
+      "bytes": 5592802,
+      "sha256": "94c01551ed6407e6f31f935367dd58659e285760097d1f50d6b433247876aba8"
+    },
+    "openair.bin": {
+      "bytes": 3247656,
+      "sha256": "416a3ebd2ce88872661192d207406925db134ce8613b0be2a6159c5fa9eaa151"
+    },
+    "openair.json": {
+      "bytes": 10644,
+      "sha256": "53092353c0df286946f9018296ec4f9af035ca0ce76f05fe477d8aed1171d082"
+    },
+    "openair_canvas.gdshader": {
+      "bytes": 964,
+      "sha256": "f2909c5541bc4957c5a7d27872bcfdf8ccc4a2af46d36f391e246a2906dce536"
+    },
+    "openair_common.gdshaderinc": {
+      "bytes": 1510,
+      "sha256": "f6ac9f0bc8f71e77eca930f7585032151fe485a7a980fa7dda83c979923ba623"
+    },
+    "openair_foliage.gdshader": {
+      "bytes": 982,
+      "sha256": "d6e04749f785cb90b43f4bac5e1fe909557be51e6c89a193869c9af7d31f6944"
+    },
+    "openair_lawn.gdshader": {
+      "bytes": 1192,
+      "sha256": "537ef21ede34412bd4dfb9678c06c2807c173cb54f5be38bec6ce262794ae203"
+    },
+    "openair_masking.gdshader": {
+      "bytes": 380,
+      "sha256": "af7a54c7c2ea4f4de14fd8a450d4e2cda9390b120b284d1ef4aea073c0a427d5"
+    },
+    "openair_room.gd": {
+      "bytes": 13269,
+      "sha256": "d97bbb87ee9f338067678d336ba828b802b62d1b7db1db88f7f828dcd74a961b"
+    },
+    "openair_sky.gdshader": {
+      "bytes": 897,
+      "sha256": "97df251f1c5c9fa22585e663ee66dc7f1a82f74c31423e74431dcbcb269a1d84"
+    },
+    "openair_structure.gdshader": {
+      "bytes": 516,
+      "sha256": "476f8c00e24789535ab3155e678d1675b50cc45b65acf200010f95ba931a7288"
+    },
+    "openair_wood.gdshader": {
+      "bytes": 970,
+      "sha256": "07ad02b3953569be3e344fb9fb902df1c0b726a54c4377eb8aacbe7a41e8faab"
+    },
+    "props-lighting.res": {
+      "bytes": 5592802,
+      "sha256": "a57e8887814fe89741076e40317d3e314f4c92d94ce942c70d2ca7f523880524"
+    },
+    "sky-cap.res": {
+      "bytes": 3146146,
+      "sha256": "96a588146e3f1fd4bd4639629acfe3e54d3060f896c821a01d5f83798bc0d392"
+    },
+    "sky.res": {
+      "bytes": 44739650,
+      "sha256": "3ddd7e631a52b986b50fc77b51e4d3cde1a727850e443b07651d566fe09b3f38"
+    },
+    "wood-albedo.res": {
+      "bytes": 1398497,
+      "sha256": "5b0fa4b5bb0f53525e27ac7ea1e40c7ee7ad9b3c6733e0aed7a712e3d554f1f3"
+    },
+    "wood-normal.res": {
+      "bytes": 1398502,
+      "sha256": "125b3c0483f561a46bddda230d18cc6eb0e00a25f34cebac9ddcd596166875b6"
+    }
+  }
+}

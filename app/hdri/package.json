@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "revision": "hdri-night-proxy-v2",
+  "license": "CC0-1.0",
+  "sources": [
+    "https://polyhaven.com/a/qwantani_night",
+    "https://polyhaven.com/a/rogland_clear_night",
+    "https://polyhaven.com/a/kloppenheim_02",
+    "https://polyhaven.com/a/withered_grass",
+    "https://polyhaven.com/a/gravelly_sand"
+  ],
+  "source_files": {
+    "qwantani_night-sky.res": "qwantani_night_8k.exr (md5 1c95d9cde2b7aa1e8b4cbaa67afedd7e)",
+    "rogland_clear_night-sky.res": "rogland_clear_night_8k.exr (md5 eef2cbee90ca38be87549be88357d61f)",
+    "kloppenheim_02-sky.res": "kloppenheim_02_8k.exr (md5 e44d0ff88a97edbd0ad39bc481bf8640)",
+    "withered_grass-albedo.res": "withered_grass_diff_2k.png (md5 38a66a21db92da34acdd78a1e6c70b3a), withered_grass_nor_gl_2k.png (md5 791991d1cad93f304e090d514ddc4186), withered_grass_ao_2k.png (md5 dad7c2aecf307c33fe396b9bedff4c56), withered_grass_disp_2k.png (md5 a6d219647337243e13f4ec72ea24c53e)",
+    "withered_grass-normal.res": "withered_grass_diff_2k.png (md5 38a66a21db92da34acdd78a1e6c70b3a), withered_grass_nor_gl_2k.png (md5 791991d1cad93f304e090d514ddc4186), withered_grass_ao_2k.png (md5 dad7c2aecf307c33fe396b9bedff4c56), withered_grass_disp_2k.png (md5 a6d219647337243e13f4ec72ea24c53e)",
+    "gravelly_sand-albedo.res": "gravelly_sand_diff_2k.png (md5 04c2a2847fd23667bb937d50a5daf33a), gravelly_sand_nor_gl_2k.png (md5 0091a0b375a08bfe1dea9007fc040b8e), gravelly_sand_ao_2k.png (md5 3670cf79b15275247cbc2b70ffb78149), gravelly_sand_disp_2k.png (md5 8e7c90a376ba8903e4c80dcaec142fa0)",
+    "gravelly_sand-normal.res": "gravelly_sand_diff_2k.png (md5 04c2a2847fd23667bb937d50a5daf33a), gravelly_sand_nor_gl_2k.png (md5 0091a0b375a08bfe1dea9007fc040b8e), gravelly_sand_ao_2k.png (md5 3670cf79b15275247cbc2b70ffb78149), gravelly_sand_disp_2k.png (md5 8e7c90a376ba8903e4c80dcaec142fa0)"
+  },
+  "texture_bytes_per_room": {
+    "qwantani_night": 55925252,
+    "rogland_night": 55925252,
+    "kloppenheim_night": 55925252
+  },
+  "files": {
+    "qwantani_night.json": {
+      "bytes": 15747,
+      "sha256": "fcacbcf78a08e8599678cf0de332dac8ef5a4b2d7e25c14c81c8b6a037794f3c"
+    },
+    "rogland_night.json": {
+      "bytes": 15178,
+      "sha256": "c9a969ad710e6c865108bd738f32190e9a9ce3ce615add9be856d19ea47ff016"
+    },
+    "kloppenheim_night.json": {
+      "bytes": 15550,
+      "sha256": "2fc62935c5c9c3cae88106fe248f332146e154b733195c8836321ad74bd4b349"
+    },
+    "qwantani_night-sky.res": {
+      "bytes": 44739650,
+      "sha256": "acbde9e4bc76c0ac53770cf974f9c6f4e85212a18743c044eb4ca598f8826c8f"
+    },
+    "rogland_clear_night-sky.res": {
+      "bytes": 44739650,
+      "sha256": "0410a3b1e8a6ad74a1f09cbe46a064af4800a9c6fac4ac0e4a018d0b1fe1509f"
+    },
+    "kloppenheim_02-sky.res": {
+      "bytes": 44739650,
+      "sha256": "8d69d9ea9e9a037002234371d2d33acfc5f6f9b979b529db3b4984525f16140a"
+    },
+    "withered_grass-albedo.res": {
+      "bytes": 5592801,
+      "sha256": "9697a25ab41a80f788b44c4d4623626ea9ec1cef42854faaaddb6e6ec403e6ac"
+    },
+    "withered_grass-normal.res": {
+      "bytes": 5592801,
+      "sha256": "8259b321ba883a8a0357d2abbb64be3f7ea9f035742dfed807237e43dd67ffc7"
+    },
+    "gravelly_sand-albedo.res": {
+      "bytes": 5592801,
+      "sha256": "814b37ea2d4eba46919f77f1b00b8d5913dbe30252c94a1cc7a0b2764577ed24"
+    },
+    "gravelly_sand-normal.res": {
+      "bytes": 5592801,
+      "sha256": "641c6c06c618d3ec9dfb5def4f7555d2d439f268ca1f5da47baf9d4af60d0d88"
+    },
+    "hdri_room.gd": {
+      "bytes": 6654,
+      "sha256": "496d9df3fc58a89f2c8bfb3fa3419caa12e58548872ca1b494d1cfc6d0c5da2f"
+    },
+    "hdri_sky.gdshader": {
+      "bytes": 1392,
+      "sha256": "71b72c904eb7a6b9bcd5a3aa159ac955a3e3e4a3978dc5b9b7672ae59b3abde5"
+    },
+    "hdri_proxy.gdshader": {
+      "bytes": 2518,
+      "sha256": "e15bb19b7274c27a87852bf35064b17df11ed66b3d3db75b770d284268cc42af"
+    }
+  }
+}

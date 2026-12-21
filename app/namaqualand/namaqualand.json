@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "source_room": "desert",
+  "exposure": 1.0,
+  "sky_gain": 0.18,
+  "sky_balance": [
+    0.8899,
+    1.0112,
+    1.2134
+  ],
+  "sky": {
+    "file": "sky.res",
+    "yaw_degrees": 90.0,
+    "north_pole": [
+      0.236143,
+      0.276598,
+      0.277867
+    ],
+    "south_pole": [
+      0.104193,
+      0.080642,
+      0.0476
+    ]
+  },
+  "night": {
+    "tint": [
+      0.8425,
+      1.0274,
+      1.1918
+    ],
+    "scale": 0.2,
+    "reference": 0.13,
+    "gamma": 0.75,
+    "saturation": 0.3,
+    "dome": 0.6,
+    "glow_yaw": 138.0,
+    "glow_elevation": 25.0,
+    "glow_weight": 0.3
+  },
+  "sand_albedo": [
+    0.4499,
+    0.3599,
+    0.245
+  ],
+  "distant_sand": [
+    0.1541,
+    0.1139,
+    0.1151
+  ],
+  "haze": {
+    "level": 0.55,
+    "density": 0.0032
+  },
+  "parts": [
+    {
+      "name": "west-alcove",
+      "kind": "rock"
+    },
+    {
+      "name": "east-shoulder",
+      "kind": "rock"
+    },
+    {
+      "name": "rear-shelter",
+      "kind": "rock"
+    },
+    {
+      "name": "left-talus",
+      "kind": "rock",
+      "radiance_tint": [
+        0.78,
+        0.75,
+        0.72
+      ]
+    },
+    {
+      "name": "rear-talus",
+      "kind": "rock",
+      "radiance_tint": [
+        0.78,
+        0.75,
+        0.72
+      ]
+    },
+    {
+      "name": "sheltered-sand",
+      "kind": "floor"
+    },
+    {
+      "name": "desert-dunes",
+      "kind": "dunes",
+      "near": "sheltered-sand"
+    }
+  ]
+}

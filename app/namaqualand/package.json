@@ -1,0 +1,181 @@
+{
+  "schema": 1,
+  "revision": "namaqualand-night-20261122-v1",
+  "license": "CC0-1.0",
+  "verified": "2026-11-22",
+  "sources": [
+    "https://polyhaven.com/a/rogland_clear_night",
+    "https://polyhaven.com/a/namaqualand_cliff_01",
+    "https://polyhaven.com/a/namaqualand_cliff_02",
+    "https://polyhaven.com/a/namaqualand_boulder_05",
+    "https://polyhaven.com/a/sand_02",
+    "https://polyhaven.com/a/aerial_beach_01",
+    "https://polyhaven.com/a/qwantani_dusk_2_puresky"
+  ],
+  "shared_room": "desert",
+  "triangles": 360150,
+  "draw_calls": 8,
+  "texture_bytes": 241871968,
+  "files": {
+    "namaqualand.json": {
+      "bytes": 1428,
+      "sha256": "3efc476fcfefb589a10f4595a5ecd0de097ce6ec5453ac861ca11e72d4f3ff11"
+    },
+    "sky.res": {
+      "bytes": 44739650,
+      "sha256": "af3a5ca239fc62488a5c35ef6128db2a82b83fbc9fe7a12e9b1d435c3fd99c9b"
+    },
+    "namaqualand_room.gd": {
+      "bytes": 7349,
+      "sha256": "91491dd235c295ad7fdedc5bfcc53fc349a73ed71a2a7541fa709db828708a0e"
+    },
+    "namaqualand_rock.gdshader": {
+      "bytes": 1357,
+      "sha256": "23fe82b98893e28af83a77780e627011db15dc86043fb535fe4ab48bd48e4cf4"
+    },
+    "namaqualand_floor.gdshader": {
+      "bytes": 1874,
+      "sha256": "188f0a817695cdfb5d2bd9e32f257c40f178e22fb8fdbc1a0d6b5657cec43892"
+    },
+    "namaqualand_dunes.gdshader": {
+      "bytes": 1364,
+      "sha256": "be6273f062161a53924f015118b49e0eddb795c8c5a1b8b170ee4d80aca8c503"
+    },
+    "namaqualand_sky.gdshader": {
+      "bytes": 955,
+      "sha256": "c3cbdf9653864b6866c10ddcb895c016d0f00422edb515e7582ccef4d2045fbb"
+    },
+    "namaqualand_night.gdshaderinc": {
+      "bytes": 834,
+      "sha256": "6b490fc1cf5c2fbce67d059eb982c67434fdc28986053c32e9a291e1e06a3ecb"
+    }
+  },
+  "shared_files": {
+    "desert.json": {
+      "bytes": 51520,
+      "sha256": "e133bf09872e39311d7f98fb920cee8de206332ffcde59081e83993f9b80d75d"
+    },
+    "desert_room.gd": {
+      "bytes": 9337,
+      "sha256": "06361803523a0868f554f9b856604bbb12ca2271fdbfc4559c2b221b532379de"
+    },
+    "west-alcove.bin": {
+      "bytes": 1931388,
+      "sha256": "f85e15551fed7c6ac20f952ef46adfc9b9f24fa9d072e9806ee5028c29c2d021"
+    },
+    "west-alcove-lighting.res": {
+      "bytes": 22370018,
+      "sha256": "834023c1aeccb8a116ec91af9a51a367551ef502b723fc9000442f34cc50673b"
+    },
+    "east-shoulder.bin": {
+      "bytes": 1300620,
+      "sha256": "01a7fabc7fde363f127485944c6285b6b34df3bc24711f8e7558225654b53780"
+    },
+    "east-shoulder-lighting.res": {
+      "bytes": 5592802,
+      "sha256": "c19eb33e0f706d7f8221d40e860f5e0d40456d3be9fd6479af1ba1792c99e6b8"
+    },
+    "rear-shelter.bin": {
+      "bytes": 2804892,
+      "sha256": "5562b667853320e662622d34603e405f4d016891375af3b54947b05ea2ba09a8"
+    },
+    "rear-shelter-lighting.res": {
+      "bytes": 22370018,
+      "sha256": "aad4b2a97ee7015d6e15c561e773722c536fbe9f9b1524f179682f851ba2e754"
+    },
+    "left-talus.bin": {
+      "bytes": 575244,
+      "sha256": "18715a066fe9a375775212c78967adf6a823875ddd113ea8762975f04ff4f310"
+    },
+    "left-talus-lighting.res": {
+      "bytes": 5592802,
+      "sha256": "4ed246993056e0b1f81e301a3807ad9e72b1ddb7bdd091231a9fccae64118c1d"
+    },
+    "rear-talus.bin": {
+      "bytes": 314364,
+      "sha256": "1c3f54f0bfbcc123b07477c0249fb7f35b302e3175835a82841e8d0b5a445625"
+    },
+    "rear-talus-lighting.res": {
+      "bytes": 1398498,
+      "sha256": "7d23124f9c25d5dec232791edc0412cbc1a377e9e2390ba6bf39b96bbd9d62d8"
+    },
+    "sheltered-sand.bin": {
+      "bytes": 1858620,
+      "sha256": "b1a36cd3c8cb258b148c50a946f05c96d5406eca3f69f6251e0055778ffb73d9"
+    },
+    "sheltered-sand-lighting.res": {
+      "bytes": 22370018,
+      "sha256": "f25d82b76458aa3c2eb34630f209eeea65ed58dcd6c9db7e32b7105221562190"
+    },
+    "desert-dunes.bin": {
+      "bytes": 4820868,
+      "sha256": "5063c0f50e8162ab913e2083f695523837b28ef69f68ce9211d533ac20ebf179"
+    },
+    "desert-dunes-lighting.res": {
+      "bytes": 5592802,
+      "sha256": "777589b8bd5a797df4381e59722c5c84dff613b13227c73de108056157ea4b61"
+    },
+    "namaqualand_cliff_01-albedo.res": {
+      "bytes": 22370018,
+      "sha256": "8b84d54107aa9f99a5ea8777399b1ee42381c6616c5b2f09f0f577ca9273e80d"
+    },
+    "namaqualand_cliff_01-normal.res": {
+      "bytes": 22370017,
+      "sha256": "4f84da0df2ca276be0ec0d091be88e16d8d7718393297e5626794dc6607a5bc3"
+    },
+    "namaqualand_cliff_02-albedo.res": {
+      "bytes": 5592802,
+      "sha256": "fed471ed54a1e9b8d2708f1498ccbded0ddcf59e0d14457b15ad8a3d4307ed9e"
+    },
+    "namaqualand_cliff_02-normal.res": {
+      "bytes": 5592801,
+      "sha256": "005efd84e285f9848d814480735a99d04ca113444c0517c96376eff8cb274fd2"
+    },
+    "namaqualand_boulder_05-albedo.res": {
+      "bytes": 5592802,
+      "sha256": "54bbfcae6e3493d2f987e6e162649ab21e6bf41be1274388961e343a3a92f8c7"
+    },
+    "namaqualand_boulder_05-normal.res": {
+      "bytes": 5592801,
+      "sha256": "d83df2d1361b83006d290904de89d1153ee5a992cfb5e62b192088e0433cb5a4"
+    },
+    "sand-grain.res": {
+      "bytes": 22370017,
+      "sha256": "be9e077758353cba98af48b1868644832700f29900712547e5a78ab2270e504c"
+    },
+    "ripple-detail.res": {
+      "bytes": 22370017,
+      "sha256": "1781bfed6bbc3f9383e6a0b5eb829bda6fab735c89e5d06a9d05eb015ac7a970"
+    }
+  },
+  "sky": {
+    "source": "https://polyhaven.com/a/rogland_clear_night",
+    "download": "https://dl.polyhaven.org/file/ph-assets/HDRIs/exr/8k/rogland_clear_night_8k.exr",
+    "author": "Greg Zaal",
+    "license": "CC0",
+    "collection": "namaqualand",
+    "source_bytes": 388882198,
+    "source_md5": "eef2cbee90ca38be87549be88357d61f",
+    "source_sha256": "d53af705f07b0fd85eea4ce1995761a5d9e7598185f90b0be05d10d46d6ec968",
+    "size": [
+      8192,
+      4096
+    ],
+    "format": "BPTC RGBFU (BC6H) with mipmaps",
+    "yaw_degrees": 90,
+    "tool": "rooms/namaqualand/pack_sky.gd"
+  },
+  "night_lighting": "Desert's dusk bakes, converted at runtime by namaqualand_night.gdshaderinc; no re-bake",
+  "removed_from_desert": [
+    "far-mesa",
+    "eastern-mesa",
+    "contact-talus",
+    "sand drift",
+    "sheltered-sand-albedo.res",
+    "sheltered-sand-normal.res",
+    "desert-dunes-albedo.res",
+    "desert-dunes-normal.res",
+    "sand-contact.res",
+    "sky.res"
+  ]
+}

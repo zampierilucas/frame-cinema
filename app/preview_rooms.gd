@@ -29,6 +29,8 @@ func run() -> void:
 	eye.current = true
 	var reports := []
 	for index in range(room.IDS.size()):
+		if room.IDS[index].is_empty():
+			continue
 		room.configure(environment.environment, index, 0.55)
 		for shot in ["front", "side", "back", "lean", "focus", "recenter"]:
 			room.transform = Transform3D.IDENTITY

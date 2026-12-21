@@ -112,7 +112,11 @@ func setup(prefix: String, world: Environment) -> void:
 	var sky_texture := texture_file(prefix + "sky.res")
 	for material in materials:
 		material.set_shader_parameter("atmosphere_sky", sky_texture)
-	var poles := pole_colors(prefix + "sky.res")
+	var poles: Array[Vector3] = []
+	for pole in metadata.get("sky_poles", []):
+		poles.append(Vector3(pole[0], pole[1], pole[2]))
+	if poles.size() != 2:
+		poles = pole_colors(prefix + "sky.res")
 	sky_material = ShaderMaterial.new()
 	sky_material.shader = load(prefix + "desert_sky.gdshader")
 	sky_material.set_shader_parameter("panorama", sky_texture)

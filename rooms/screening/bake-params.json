@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "bake": {
+    "sconce_up": 9.0,
+    "sconce_down": 7.5,
+    "step": 3.0,
+    "curtain": 6.0,
+    "sconce_glass_emit": 0.2,
+    "sconce_inner_emit": 0.35,
+    "step_led_emit": 1.0
+  },
+  "layers": {
+    "velvet": {
+      "source": "https://polyhaven.com/a/velour_velvet",
+      "albedo": "velour_velvet/velour_velvet_diff_2k.exr",
+      "normal": "velour_velvet/velour_velvet_nor_gl_2k.exr",
+      "ao": "velour_velvet/velour_velvet_ao_2k.exr",
+      "albedo_space": "linear",
+      "tile_m": [0.2842, 0.2735]
+    },
+    "wood": {
+      "source": "https://polyhaven.com/a/dark_paneled_wood",
+      "albedo": "dark_paneled_wood/dark_paneled_wood_diff_2k.exr",
+      "normal": "dark_paneled_wood/dark_paneled_wood_nor_gl_2k.exr",
+      "ao": "dark_paneled_wood/dark_paneled_wood_ao_2k.exr",
+      "albedo_space": "linear",
+      "tile_m": [2.8, 2.8]
+    },
+    "carpet": {
+      "source": "https://ambientcg.com/view?id=Carpet012",
+      "albedo": "carpet012/maps/Carpet012_2K-PNG_Color.png",
+      "normal": "carpet012/maps/Carpet012_2K-PNG_NormalGL.png",
+      "ao": "carpet012/maps/Carpet012_2K-PNG_AmbientOcclusion.png",
+      "albedo_space": "srgb",
+      "tile_m": [0.6, 0.6]
+    }
+  },
+  "materials": {
+    "black_matte": {"id": 0, "tint": [0.018, 0.017, 0.018]},
+    "velvet_black": {"id": 1, "layer": "velvet", "desaturate": 1.0, "tint": [0.068, 0.066, 0.07], "ao": 1.0, "relief": 0.0, "sheen": 1.2},
+    "velvet_red": {"id": 2, "layer": "velvet", "tint": [0.45, 0.28, 0.24], "ao": 1.0, "relief": 0.6, "sheen": 0.8},
+    "wood_panel": {"id": 3, "layer": "wood", "tint": [0.8, 0.8, 0.8], "ao": 1.0, "relief": 1.0},
+    "wood_trim": {"id": 4, "tint": [0.05, 0.028, 0.018]},
+    "carpet": {"id": 5, "layer": "carpet", "tint": [1.0, 1.0, 1.0], "ao": 1.0, "relief": 0.8},
+    "carpet_black": {"id": 6, "layer": "carpet", "desaturate": 1.0, "tint": [0.5, 0.5, 0.5], "ao": 1.0, "relief": 0.0},
+    "screen": {"id": 7, "tint": [0.3, 0.3, 0.3]},
+    "bronze": {"id": 8, "tint": [0.07, 0.045, 0.025]},
+    "sconce_glass": {"id": 9, "tint": [0.5, 0.42, 0.33], "emission": [1.0, 0.52, 0.22]},
+    "sconce_inner": {"id": 10, "tint": [0.5, 0.42, 0.33], "emission": [1.0, 0.55, 0.25]},
+    "step_led": {"id": 11, "tint": [0.4, 0.35, 0.3], "emission": [1.0, 0.55, 0.25]},
+    "velvet_curtain": {"id": 12, "layer": "velvet", "tint": [0.144, 0.09, 0.08], "ao": 1.0, "relief": 0.0, "sheen": 1.0}
+  },
+  "runtime": {
+    "movie_gain": 6.0,
+    "movie_limit": 1.0,
+    "masking_irradiance": [0.010, 0.0075, 0.006],
+    "field_bleed": 1.5,
+    "bleed_falloff": 5.0
+  }
+}

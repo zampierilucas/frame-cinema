@@ -37,7 +37,6 @@ func run() -> void:
 	var room: Node3D = load("res://cinema_rooms.gd").new()
 	views[0].add_child(room)
 	room.configure(environment.environment, 0, 0.55)
-	room.prewarm()
 	var reports := []
 	for index in 3:
 		room.configure(environment.environment, index, 0.55)

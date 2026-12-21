@@ -161,7 +161,7 @@ func _layout(width: float, spread: float) -> void:
 			light.omni_range = float(profile.get("omni_range", 8.0))
 			light.omni_attenuation = float(profile.get("omni_attenuation", 1.4))
 			light.visible = not _room_spills(contents)
-		var path := "res://ambient-contact/room%d-contact.res" % room
+		var path := "res://ambient-contact/room%d-contact.res" % int(profile.get("contact_room", room))
 		if not contact_cache.has(room) and ResourceLoader.exists(path):
 			var loaded := load(path)
 			if loaded is Texture2D: contact_cache[room] = loaded
@@ -361,7 +361,7 @@ func tick(delta: float) -> void:
 	var enabled: bool = mode > 0 and not host.library_open and not host.source_pending and not host.browser_keyboard and (host.preview or (_scene_visible() and host.panel_fresh and host.panel_aligned))
 	# Observation Deck profiling (cinema.gd _profile_room): keep the glow, the room's movie
 	# light and the floor's movie field live on a mid-grey palette in Cinema mode.
-	var profiling: bool = host.get("profiling") == true and host.get("environment_index") == 8
+	var profiling: bool = host.get("profiling") == true and host.get("environment_index") in [8, 13]
 	if profiling:
 		mode = 2
 		enabled = true

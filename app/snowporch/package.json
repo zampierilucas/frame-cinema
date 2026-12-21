@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "revision": "snow-porch-v1",
+  "name": "Snow Porch",
+  "license": "CC0-1.0",
+  "verified": "2026-11-22",
+  "sources": [
+    "https://polyhaven.com/a/snow_02",
+    "https://polyhaven.com/a/wood_floor_deck",
+    "https://polyhaven.com/a/kloppenheim_02_puresky"
+  ],
+  "triangles": 200215,
+  "draw_calls": 3,
+  "texture_bytes": 81442614,
+  "files": {
+    "deck-albedo.res": {
+      "bytes": 5592801,
+      "sha256": "bf264702e83708b502d9319f9a16ea495c4818ddb3c57d15fef0ac5acf606aa9"
+    },
+    "deck-normal.res": {
+      "bytes": 5592806,
+      "sha256": "71e94ff279ff92c15fe4c53c398491515dfb576896ec4b8892c3f3d7dba40296"
+    },
+    "porch-lighting.res": {
+      "bytes": 5592802,
+      "sha256": "798fbd66606ec1e5649f67d433df2cd8bcd9330ae47513c0e52c92850da922e3"
+    },
+    "porch.bin": {
+      "bytes": 172016,
+      "sha256": "8050c2423c700c04124ea7937f796c615e788187844639a9322fdc61e9d6e3c1"
+    },
+    "sky-cap.res": {
+      "bytes": 3146146,
+      "sha256": "6f5e933db527b56de870dabe0d7c97fbc4e2f0d0d2e78e55cf6a02ec4ce5b612"
+    },
+    "sky.res": {
+      "bytes": 44739650,
+      "sha256": "68469320e3b3d1f4845cd7bba74573d346e8488712a8805fcdff7f138464d069"
+    },
+    "snow-albedo.res": {
+      "bytes": 5592801,
+      "sha256": "bd6506311b4497ddea752135c41c37eb18c9a929892f610e1b9c9a4baaeb2ec4"
+    },
+    "snow-lighting.res": {
+      "bytes": 5592802,
+      "sha256": "db975185d01a7ee1d0bec7ce1787a38cde008c0335fe6d402500413bf343b2f2"
+    },
+    "snow-normal.res": {
+      "bytes": 5592806,
+      "sha256": "c250dab90cd227b412494146f9dd66ed5cc5f8028b5dd57ee9853f83a1140419"
+    },
+    "snow.bin": {
+      "bytes": 6406364,
+      "sha256": "91e5e81ca967c9e298717a09ae08df1d8b51ae1f4c428071c725c43587e40e6e"
+    },
+    "snowporch.json": {
+      "bytes": 1821,
+      "sha256": "9dfaafb5b1e59a0224d24ddfce1238c96512d0de6933c35145e6fcac96e1ca5e"
+    },
+    "snowporch_common.gdshaderinc": {
+      "bytes": 922,
+      "sha256": "b40cb6fa2b394349587494e43a3b553dc51bd5a96bf9948dabf076a3cfacb08b"
+    },
+    "snowporch_room.gd": {
+      "bytes": 8787,
+      "sha256": "70866ad2b322048395a0f5b113fdccf721f001772eb9d7d24e475716e98af5c7"
+    },
+    "snowporch_sky.gdshader": {
+      "bytes": 179,
+      "sha256": "6c2e59cfc5b120dc7e03ee8ab078def38c79f24d827b7160a63417ca912645b2"
+    },
+    "snowporch_snow.gdshader": {
+      "bytes": 1664,
+      "sha256": "8eed2d6b4cfe8ebbe22e4cd72eca9618860b9b42d6ee0fdde67690919636d7e2"
+    },
+    "snowporch_surface.gdshaderinc": {
+      "bytes": 1471,
+      "sha256": "bc98ba5fd705582862861a9e92dec4b4a328a0d028bdefeeaeb9218c457c47fc"
+    },
+    "snowporch_wood.gdshader": {
+      "bytes": 994,
+      "sha256": "d73032ca0925a34688cccebd8a65ce1e22db83e8f7ecbbc7fa2d07dbb054fc93"
+    }
+  }
+}

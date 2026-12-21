@@ -1,0 +1,131 @@
+{
+  "schema": 1,
+  "revision": "engawa-garden-v1",
+  "name": "Engawa Garden",
+  "license": "CC0-1.0",
+  "verified": "2026-11-22",
+  "sources": [
+    "https://polyhaven.com/a/tatami_mat",
+    "https://polyhaven.com/a/hinoki_planks",
+    "https://polyhaven.com/a/japanese_cedar_planks",
+    "https://polyhaven.com/a/gravel_floor",
+    "https://polyhaven.com/a/clay_plaster",
+    "https://polyhaven.com/a/rock_moss_set_01",
+    "https://polyhaven.com/a/wooden_lantern_01",
+    "https://polyhaven.com/a/kloppenheim_07_puresky",
+    "https://ambientcg.com/view?id=Moss002"
+  ],
+  "triangles": 49352,
+  "draw_calls": 11,
+  "texture_bytes": 206140636,
+  "files": {
+    "cedar-albedo.res": {
+      "bytes": 5592801,
+      "sha256": "e56e17a2bedf3917db7d14308f70923d3d6cb6d9a532b0efcbfe46b2de7bf2ae"
+    },
+    "cedar-normal.res": {
+      "bytes": 5592806,
+      "sha256": "403c4ed682059399bfbf521a9a91efb37c734229daf721bad1b22ca0a153de69"
+    },
+    "engawa.bin": {
+      "bytes": 2533432,
+      "sha256": "c268c1439900d9ade2616420fb24d57f29265b02faf9a9fa530a890f78f51a1b"
+    },
+    "engawa.json": {
+      "bytes": 7654,
+      "sha256": "8ee6af0ac466b03a76160a194d895be8ab0226ce6af5b100cc6b3c60d734a564"
+    },
+    "engawa_common.gdshaderinc": {
+      "bytes": 1967,
+      "sha256": "67dbac38a621c81f9bdbf11de2fdba88607f2c897e0caca714ff68076203d5d0"
+    },
+    "engawa_flat.gdshader": {
+      "bytes": 395,
+      "sha256": "40f2a04e1eaa4e2415c0500b737ebc0c9bae2ff6fd4f5eea3c03aa11eccf08af"
+    },
+    "engawa_glow.gdshader": {
+      "bytes": 350,
+      "sha256": "c5b277a98277f74de87ecedc42b7d315405b91364e73448f78c936758b5ad712"
+    },
+    "engawa_gravel.gdshader": {
+      "bytes": 1901,
+      "sha256": "05a6645f500add47393ac4fd9d2c4ce8e8c9702995ae40796499c87367d36f9a"
+    },
+    "engawa_room.gd": {
+      "bytes": 10417,
+      "sha256": "2ac05598e264e4056ef1180c712d11201b46a43b8e1b6d6c58020e741b520224"
+    },
+    "engawa_sky.gdshader": {
+      "bytes": 906,
+      "sha256": "622ee87b50a126eeeb89a87edccea07f0642b5943876aec44af2a0ca65ae3960"
+    },
+    "engawa_surface.gdshader": {
+      "bytes": 658,
+      "sha256": "8efa990df569f996f40a2a348c61079c4640f1a8669fb667917b4b00abc9dec4"
+    },
+    "gravel-albedo.res": {
+      "bytes": 5592801,
+      "sha256": "a40e605858e768ef16730134cc59b83502a6d31cd304b821404aa074c60067a1"
+    },
+    "gravel-normal.res": {
+      "bytes": 5592806,
+      "sha256": "29a1fd94d0be9baa93af435b230e2f9e0fb756f77639dfb395b59fa47be656d1"
+    },
+    "hinoki-albedo.res": {
+      "bytes": 22370017,
+      "sha256": "529dbdde4636290e66cc616344c6534caadf31faea5281b3c9e276eeb82c953f"
+    },
+    "hinoki-normal.res": {
+      "bytes": 22370022,
+      "sha256": "1df894d342ab0e9daf175279bdba8fec8270e66411f951e70731971d97e96cc6"
+    },
+    "lantern-albedo.res": {
+      "bytes": 1398497,
+      "sha256": "22bddc52ee0e63f080487110ad3e1669eedb61836ddf770d88e3bace443f1329"
+    },
+    "lantern-normal.res": {
+      "bytes": 1398502,
+      "sha256": "b095359e599cf299c6f6b78394ef23a38c2c602abb1b5942358bd4fb442b282d"
+    },
+    "lighting.res": {
+      "bytes": 5592802,
+      "sha256": "ca194de7d6233b7ebee58930a373d41a1b488c7ee68570f347efab91a4fb3903"
+    },
+    "moss-albedo.res": {
+      "bytes": 5592801,
+      "sha256": "6c3516021be77367a4ad402b1ab865452b33add7501689e9489f4b4055b19625"
+    },
+    "moss-normal.res": {
+      "bytes": 5592806,
+      "sha256": "c358819d8db6de88e50b517d36e35efa7082395d61b54cf3465afc8e2b55b0f3"
+    },
+    "plaster-albedo.res": {
+      "bytes": 5592801,
+      "sha256": "16d6afa61d23565c537d0bd93cb863ef0b3bc5429616cf3963dc183f7302e3bd"
+    },
+    "plaster-normal.res": {
+      "bytes": 5592806,
+      "sha256": "f2ac4dda0af8b0cab3792ef3e3df47f98db20f1f9ecf7687a6ba3afb78af0a8f"
+    },
+    "rock-albedo.res": {
+      "bytes": 15030433,
+      "sha256": "2890803776f434e60e1342112628c5923e10da664138bc73281494d0df883591"
+    },
+    "rock-normal.res": {
+      "bytes": 3758246,
+      "sha256": "38171f4f9336c60253a482b69733225617baba014f3ea96b07914683ea96b173"
+    },
+    "sky.res": {
+      "bytes": 44739650,
+      "sha256": "b650a421336266e92558c732b2acbb34b0c283874bf4c0cf5beb91a90faf6a33"
+    },
+    "tatami-albedo.res": {
+      "bytes": 22370017,
+      "sha256": "1970bc2c3fd4fca178cf7d0e079cbb7940ff32c50ee19df8096013edfd40be85"
+    },
+    "tatami-normal.res": {
+      "bytes": 22370022,
+      "sha256": "5beb2b97d62d10e6b07902d3331fb09b26ac3e1c5d333c6e96a29852f069cc09"
+    }
+  }
+}

@@ -214,7 +214,6 @@ func _ready() -> void:
 	seat.add_child(room)
 	_build_dock()
 	_load_environment()
-	room.prewarm()
 	ambient = preload("res://cinema_ambient.gd").new()
 	ambient.host = self
 	seat.add_child(ambient)

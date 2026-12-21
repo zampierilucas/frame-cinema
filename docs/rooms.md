@@ -11,6 +11,7 @@ surroundings and respond to the screen's light.
 | Dark Room | Dark Room | Drawn in code | 5 |
 | Desert | Desert Alcove | `app/desert/` | 6 |
 | Observation Deck | Observation Deck | `app/starship/` | 8 |
+| Namaqualand Night | Namaqualand Night | `app/namaqualand/` | 14 |
 
 Room indices are stored in user preferences. Keep them stable and do not reuse
 the retired indices 0–2 or 7.

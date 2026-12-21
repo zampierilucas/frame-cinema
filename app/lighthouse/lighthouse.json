@@ -1,0 +1,576 @@
+{
+  "schema": 1,
+  "revision": "lighthouse-v1",
+  "tuning": {
+    "exposure": 0.12,
+    "interior_gain": 1.5,
+    "tint": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "sky_curve": 0.35,
+    "emitter_curve": 1.0,
+    "agx_contrast": 1.25,
+    "water_f0": 0.02,
+    "water_body": [
+      0.002,
+      0.003,
+      0.004
+    ],
+    "reflection_blur": 8.0,
+    "reflection_clamp": 4.0,
+    "glitter_gain": 0.3,
+    "glitter_sigma2": 0.004,
+    "swell_slope": 0.015,
+    "movie_gain": 3.0,
+    "movie_limit": 1.0
+  },
+  "room": {
+    "radius": 3.0,
+    "wall": 0.32,
+    "ceiling": 3.6,
+    "sill": 0.75,
+    "lintel": 3.25,
+    "windows": [
+      [
+        -36.0,
+        36.0
+      ],
+      [
+        52.0,
+        94.0
+      ],
+      [
+        110.0,
+        150.0
+      ],
+      [
+        -94.0,
+        -52.0
+      ],
+      [
+        -150.0,
+        -110.0
+      ]
+    ],
+    "door": {
+      "azimuth": 180.0,
+      "width": 0.86,
+      "height": 2.02,
+      "recess": 0.12
+    },
+    "sea_level": -28.0,
+    "column_degrees": 2.0
+  },
+  "screen_bake": {
+    "center": [
+      0.0,
+      2.1,
+      -4.5
+    ],
+    "width": 4.2
+  },
+  "layers": {
+    "shell": [
+      "floor",
+      "plaster",
+      "ceiling",
+      "door"
+    ],
+    "props": [
+      "radio",
+      "radio_accessories",
+      "crate",
+      "stool",
+      "lifebuoy",
+      "clock",
+      "sconce"
+    ]
+  },
+  "layer_albedo": {
+    "floor": [
+      0.0874,
+      0.03224,
+      0.00341
+    ],
+    "plaster": [
+      0.38528,
+      0.35303,
+      0.33966
+    ],
+    "ceiling": [
+      0.18575,
+      0.06926,
+      0.02092
+    ],
+    "door": [
+      0.07558,
+      0.01957,
+      0.00456
+    ],
+    "radio": [
+      0.07707,
+      0.07422,
+      0.0498
+    ],
+    "radio_accessories": [
+      0.1129,
+      0.11673,
+      0.09144
+    ],
+    "crate": [
+      0.04744,
+      0.01609,
+      0.00629
+    ],
+    "stool": [
+      0.08401,
+      0.05716,
+      0.03268
+    ],
+    "lifebuoy": [
+      0.21749,
+      0.06113,
+      0.05447
+    ],
+    "clock": [
+      0.18297,
+      0.05227,
+      0.03008
+    ],
+    "sconce": [
+      0.1439,
+      0.13319,
+      0.13137
+    ]
+  },
+  "materials": [
+    {
+      "id": 0,
+      "name": "floor",
+      "part": "shell",
+      "layer": 0,
+      "tile_m": [
+        2.03,
+        2.03
+      ],
+      "tint": [
+        1.5,
+        1.5,
+        1.5
+      ],
+      "relief": 0.8,
+      "emission": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": 1,
+      "name": "wall",
+      "part": "shell",
+      "layer": 1,
+      "tile_m": [
+        2.0944,
+        2.0944
+      ],
+      "tint": [
+        0.62,
+        0.61,
+        0.58
+      ],
+      "relief": 0.7,
+      "emission": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": 2,
+      "name": "ceiling",
+      "part": "shell",
+      "layer": 2,
+      "tile_m": [
+        1.5,
+        1.5
+      ],
+      "tint": [
+        0.8,
+        0.8,
+        0.8
+      ],
+      "relief": 0.7,
+      "emission": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": 3,
+      "name": "door",
+      "part": "shell",
+      "layer": 3,
+      "tile_m": [
+        2.0,
+        2.0
+      ],
+      "tint": [
+        1.4,
+        1.4,
+        1.4
+      ],
+      "relief": 0.8,
+      "emission": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": 4,
+      "name": "sill",
+      "part": "shell",
+      "layer": 1,
+      "tile_m": [
+        2.0,
+        2.0
+      ],
+      "tint": [
+        0.52,
+        0.51,
+        0.49
+      ],
+      "relief": 0.7,
+      "emission": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": 5,
+      "name": "radio",
+      "part": "props",
+      "layer": 0,
+      "tile_m": [
+        1.0,
+        1.0
+      ],
+      "tint": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "relief": 0.6,
+      "emission": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": 6,
+      "name": "radio_accessories",
+      "part": "props",
+      "layer": 1,
+      "tile_m": [
+        1.0,
+        1.0
+      ],
+      "tint": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "relief": 0.6,
+      "emission": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": 7,
+      "name": "radio_dial",
+      "part": "props",
+      "layer": 0,
+      "tile_m": [
+        1.0,
+        1.0
+      ],
+      "tint": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "relief": 0.0,
+      "emission": [
+        30.0,
+        16.8,
+        6.6
+      ]
+    },
+    {
+      "id": 8,
+      "name": "crate",
+      "part": "props",
+      "layer": 2,
+      "tile_m": [
+        1.0,
+        1.0
+      ],
+      "tint": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "relief": 0.7,
+      "emission": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": 9,
+      "name": "stool",
+      "part": "props",
+      "layer": 3,
+      "tile_m": [
+        1.0,
+        1.0
+      ],
+      "tint": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "relief": 0.6,
+      "emission": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": 10,
+      "name": "lifebuoy",
+      "part": "props",
+      "layer": 4,
+      "tile_m": [
+        1.0,
+        1.0
+      ],
+      "tint": [
+        0.9,
+        0.9,
+        0.9
+      ],
+      "relief": 0.6,
+      "emission": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": 11,
+      "name": "clock",
+      "part": "props",
+      "layer": 5,
+      "tile_m": [
+        1.0,
+        1.0
+      ],
+      "tint": [
+        0.9,
+        0.9,
+        0.9
+      ],
+      "relief": 0.6,
+      "emission": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": 12,
+      "name": "sconce",
+      "part": "props",
+      "layer": 6,
+      "tile_m": [
+        1.0,
+        1.0
+      ],
+      "tint": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "relief": 0.6,
+      "emission": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": 13,
+      "name": "sconce_glass",
+      "part": "props",
+      "layer": 6,
+      "tile_m": [
+        1.0,
+        1.0
+      ],
+      "tint": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "relief": 0.0,
+      "emission": [
+        40.0,
+        24.0,
+        11.200000000000001
+      ]
+    }
+  ],
+  "parts": {
+    "shell": {
+      "lightmap": 2048,
+      "lighting_mean": [
+        0.10470999777317047,
+        0.10439000278711319,
+        0.11643999814987183
+      ],
+      "coverage": 0.6434,
+      "screen_map": 1024,
+      "screen_mean": [
+        0.010850000195205212,
+        0.013880000449717045,
+        0.01071999967098236
+      ],
+      "vertices": 3213,
+      "triangles": 4748,
+      "aabb": [
+        [
+          -3.319999933242798,
+          0.0,
+          -3.319999933242798
+        ],
+        [
+          3.319999933242798,
+          3.5999999046325684,
+          3.1196000576019287
+        ]
+      ]
+    },
+    "props": {
+      "lightmap": 1024,
+      "lighting_mean": [
+        0.4500899910926819,
+        0.2848599851131439,
+        0.16066999733448029
+      ],
+      "coverage": 0.345,
+      "screen_map": 512,
+      "screen_mean": [
+        0.002090000081807375,
+        0.005179999861866236,
+        0.0035800000187009573
+      ],
+      "vertices": 58970,
+      "triangles": 44181,
+      "aabb": [
+        [
+          -2.964200019836426,
+          -9.999999747378752e-05,
+          -1.4249999523162842
+        ],
+        [
+          2.987600088119507,
+          2.12719988822937,
+          2.8162999153137207
+        ]
+      ]
+    }
+  },
+  "props": {
+    "crate": {
+      "source_triangles": 22986,
+      "triangles": 8043
+    },
+    "radio": {
+      "source_triangles": 42350,
+      "triangles": 16932
+    },
+    "stool": {
+      "source_triangles": 6532,
+      "triangles": 3918
+    },
+    "lifebuoy": {
+      "source_triangles": 10728,
+      "triangles": 5363
+    },
+    "clock": {
+      "source_triangles": 15864,
+      "triangles": 6965
+    },
+    "sconce": {
+      "source_triangles": 4936,
+      "triangles": 2960
+    }
+  },
+  "glow": {
+    "dial": [
+      -2.4480414390563965,
+      0.5146864056587219,
+      -0.8182982802391052
+    ],
+    "sconce": [
+      1.0687593221664429,
+      2.0319948196411133,
+      2.644625663757324
+    ]
+  },
+  "bake": {
+    "blender": "5.2.2 LTS",
+    "samples": 256,
+    "screen_samples": 96
+  },
+  "sky": {
+    "source_width": 8192,
+    "roll_columns": 896,
+    "moon_azimuth": 75.0,
+    "moon_elevation": 17.03,
+    "moon_peak": 117240.8,
+    "moon_irradiance": [
+      1.462202,
+      1.575624,
+      1.821665
+    ],
+    "moon_disc_pixels": 76,
+    "bake_width": 2048,
+    "bake_mean": [
+      0.19742,
+      0.23233,
+      0.29703
+    ]
+  },
+  "cap": {
+    "degrees": 30.0,
+    "size": 1536,
+    "roll_columns": 896,
+    "mean": [
+      0.07722,
+      0.10135,
+      0.14713
+    ]
+  }
+}

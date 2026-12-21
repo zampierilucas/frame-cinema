@@ -1,0 +1,169 @@
+{
+  "schema": 1,
+  "revision": "lighthouse-v1",
+  "name": "Lighthouse",
+  "license": "CC0-1.0",
+  "verified": "2026-11-22",
+  "sources": [
+    "https://polyhaven.com/a/kloppenheim_02_puresky",
+    "https://polyhaven.com/a/vintage_radio_transceiver",
+    "https://polyhaven.com/a/wooden_military_crate",
+    "https://polyhaven.com/a/metal_stool_02",
+    "https://polyhaven.com/a/lifebuoy",
+    "https://polyhaven.com/a/vintage_telephone_wall_clock",
+    "https://polyhaven.com/a/industrial_caged_sconce",
+    "https://polyhaven.com/a/old_wooden_floor_02",
+    "https://polyhaven.com/a/painted_plaster_wall",
+    "https://polyhaven.com/a/roof_planks",
+    "https://polyhaven.com/a/rough_pine_door"
+  ],
+  "triangles": 50849,
+  "draw_calls": 4,
+  "texture_bytes": 120946937,
+  "files": {
+    "layer-ceiling-albedo.res": {
+      "bytes": 5592801,
+      "sha256": "68e6119725e605201dce7b3ae275632c639dbf817f5d680bc57157aeaccaef38"
+    },
+    "layer-ceiling-normal.res": {
+      "bytes": 5592806,
+      "sha256": "dfa36d3ba19c699aab9b5cd5d8617b4a440f7095ff8f1229202fd89cddac250b"
+    },
+    "layer-clock-albedo.res": {
+      "bytes": 1398497,
+      "sha256": "130d5a36a2fd2172cfa6891c6f1c3b35c434a4b17ec4cfd980300f7a99782a56"
+    },
+    "layer-clock-normal.res": {
+      "bytes": 1398502,
+      "sha256": "a70d77f8729490bfc9c22a6aaf72537a01d633facb108ad06a95948e075218be"
+    },
+    "layer-crate-albedo.res": {
+      "bytes": 1398497,
+      "sha256": "62d659e87635b515291b3ccf3f896e9bff5f326d7c4d5906fec189df111bb205"
+    },
+    "layer-crate-normal.res": {
+      "bytes": 1398502,
+      "sha256": "a1b0f9a3d4bbfe432d852f668884dbb7946f11910eaf4384069a856cfce4e937"
+    },
+    "layer-door-albedo.res": {
+      "bytes": 5592801,
+      "sha256": "c90cf48a0af68bba79b9a2d0e3a23de5e5bc82496606bcc8602211b16dc03b3c"
+    },
+    "layer-door-normal.res": {
+      "bytes": 5592806,
+      "sha256": "7e8b36fc02574fd92e2711d270a2b53b51629c8bb29adc020bbd02e6dc8ca250"
+    },
+    "layer-floor-albedo.res": {
+      "bytes": 5592801,
+      "sha256": "43fda996492a6b35b7a5f249d2dcf1a6bed16ff05dfbd4d715e2efb7759a603c"
+    },
+    "layer-floor-normal.res": {
+      "bytes": 5592806,
+      "sha256": "26ca2b53553279075f88395bc062ce29a0347dd75b3969695a31570e815a7b81"
+    },
+    "layer-lifebuoy-albedo.res": {
+      "bytes": 1398497,
+      "sha256": "04f74dd456c32c5dae2caa857c05548f051ab0089031414cd7105b66f8efb5a7"
+    },
+    "layer-lifebuoy-normal.res": {
+      "bytes": 1398502,
+      "sha256": "e23a896bbc6beb5d1aa78258d412c79cafb46ec51284b28d7e121e46c46bfb12"
+    },
+    "layer-plaster-albedo.res": {
+      "bytes": 5592801,
+      "sha256": "79cac20534970af7e0e8a553ae59a55e9054be4684ae01dc17f0863c9bb5dd58"
+    },
+    "layer-plaster-normal.res": {
+      "bytes": 5592806,
+      "sha256": "4b3351c5396a51d139a264efbdaeaaf3f7fd59cbb13dbc7d045909ba8ba6c108"
+    },
+    "layer-radio-albedo.res": {
+      "bytes": 1398497,
+      "sha256": "a4969177eccb919f325d84f58410b8a8f25b80412ec592a95bcf556058326651"
+    },
+    "layer-radio-normal.res": {
+      "bytes": 1398502,
+      "sha256": "8c3719041059dd4b41e4baff8cdd5b50dd909dfb30b49f4a296d18119880e984"
+    },
+    "layer-radio_accessories-albedo.res": {
+      "bytes": 1398497,
+      "sha256": "fe47949df8806e887bd824004d51d8ed74f280018d68ca80c8ab74f6142df227"
+    },
+    "layer-radio_accessories-normal.res": {
+      "bytes": 1398502,
+      "sha256": "adc8d7a7543fd88c7b4c7b98bc66fe2b11665af8c091f3df86920d75cbc20996"
+    },
+    "layer-sconce-albedo.res": {
+      "bytes": 1398497,
+      "sha256": "633e697fd00f4fcbb3a99b4065812b4db4fa812c17dce59e62c4a3e0b555d1ca"
+    },
+    "layer-sconce-normal.res": {
+      "bytes": 1398502,
+      "sha256": "802161dd46788fae0fe549a2e5c3f287d21b2eb67d83901cb885f2c149fedaa8"
+    },
+    "layer-stool-albedo.res": {
+      "bytes": 1398497,
+      "sha256": "870f29cf9cd6ef442d09c3da39dc0d0c208b6a2629495f01022a8202e8fa59d8"
+    },
+    "layer-stool-normal.res": {
+      "bytes": 1398502,
+      "sha256": "623c4ed2c6512d829ec2a7b5678a4f74e8d71e7a4c5590fb1b2c1f34b08d34ff"
+    },
+    "lighthouse.json": {
+      "bytes": 8899,
+      "sha256": "d88762c3fc050ba6815e7c629acc534d4dc5dd8a216ce1111cd03b62b5a4e29c"
+    },
+    "lighthouse_common.gdshaderinc": {
+      "bytes": 2013,
+      "sha256": "5619dee536510df528fcba9d7fe89b01a31d0441a548136248e07f06ebddc305"
+    },
+    "lighthouse_interior.gdshader": {
+      "bytes": 2287,
+      "sha256": "153202c694a7630a5c4b36c99504361db946f8df8031dbcf4499b189f2c2b5e2"
+    },
+    "lighthouse_room.gd": {
+      "bytes": 12441,
+      "sha256": "45ca4aee3a27458a7da3d676be57544e1684c7778d27090e75302e7cab3510b2"
+    },
+    "lighthouse_sea.gdshader": {
+      "bytes": 1378,
+      "sha256": "ec23e8fb2bdff32cded9224a9ce061d34d6e55ff4391d95b165774eda7eddd48"
+    },
+    "lighthouse_sky.gdshader": {
+      "bytes": 448,
+      "sha256": "213560a5b5f3be65867b001ce9f5a91f0657db1fb55ae7c1b91e79a37e804a10"
+    },
+    "props-lighting.res": {
+      "bytes": 1398498,
+      "sha256": "b5c85a298451ee435c06cdf48942ff509fe4e681c65f768550c1494670544352"
+    },
+    "props-screen.res": {
+      "bytes": 349922,
+      "sha256": "07dfcd4295c84cde692a691b11d64186afd26d3772255572d1eeb6adaa7bf32d"
+    },
+    "props.bin": {
+      "bytes": 3124864,
+      "sha256": "b186796f14a07efe0fa6b620e397b9f30f08f13a641de40678891b2165ace484"
+    },
+    "shell-lighting.res": {
+      "bytes": 5592802,
+      "sha256": "7c8bf253fc597ce9acd982ab891a22c8c26d218ceac83a5b6f1dabc29802c205"
+    },
+    "shell-screen.res": {
+      "bytes": 1398498,
+      "sha256": "1bae96f58a01c35ae222dbd6c6bf44b641ace429b6df2db2b315a11dff557151"
+    },
+    "shell.bin": {
+      "bytes": 198360,
+      "sha256": "e0f682ac879b3bf41189d11e3dbb75c44199c211a6a4f43d01a8b78d6d490c89"
+    },
+    "sky-cap.res": {
+      "bytes": 3146146,
+      "sha256": "5f30e99498c0674623f85d1319ab9f5dc7b1aa716583d2fc02666d4428557ecf"
+    },
+    "sky.res": {
+      "bytes": 44739650,
+      "sha256": "21d9b4f1296c2d8fdafde05f1c82a02806db656a37d307b6db46b89e4a077bc1"
+    }
+  }
+}

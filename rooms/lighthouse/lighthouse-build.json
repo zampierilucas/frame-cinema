@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "room": {
+    "radius": 3.0,
+    "wall": 0.32,
+    "ceiling": 3.6,
+    "sill": 0.75,
+    "lintel": 3.25,
+    "windows": [[-36.0, 36.0], [52.0, 94.0], [110.0, 150.0], [-94.0, -52.0], [-150.0, -110.0]],
+    "door": {"azimuth": 180.0, "width": 0.86, "height": 2.02, "recess": 0.12},
+    "sea_level": -28.0,
+    "column_degrees": 2.0
+  },
+  "moon_azimuth": 75.0,
+  "shell_layers": [
+    {"name": "floor", "source": "https://polyhaven.com/a/old_wooden_floor_02", "albedo": "old_wooden_floor_02/old_wooden_floor_02_diff_2k.exr", "ao": "old_wooden_floor_02/old_wooden_floor_02_ao_2k.exr", "normal": "old_wooden_floor_02/old_wooden_floor_02_nor_gl_2k.exr", "size": 2048, "tile_m": 2.03},
+    {"name": "plaster", "source": "https://polyhaven.com/a/painted_plaster_wall", "albedo": "painted_plaster_wall/painted_plaster_wall_diff_2k.exr", "ao": "painted_plaster_wall/painted_plaster_wall_ao_2k.exr", "normal": "painted_plaster_wall/painted_plaster_wall_nor_gl_2k.exr", "size": 2048, "tile_m": 2.0},
+    {"name": "ceiling", "source": "https://polyhaven.com/a/roof_planks", "albedo": "roof_planks/roof_planks_diff_2k.exr", "ao": "roof_planks/roof_planks_ao_2k.exr", "normal": "roof_planks/roof_planks_nor_gl_2k.exr", "size": 2048, "tile_m": 1.5},
+    {"name": "door", "source": "https://polyhaven.com/a/rough_pine_door", "albedo": "rough_pine_door/rough_pine_door_diff_2k.exr", "ao": "rough_pine_door/rough_pine_door_ao_2k.exr", "normal": "rough_pine_door/rough_pine_door_nor_gl_2k.exr", "size": 2048, "tile_m": 2.0}
+  ],
+  "prop_layers": [
+    {"name": "radio", "source": "https://polyhaven.com/a/vintage_radio_transceiver", "albedo": "vintage_radio_transceiver/vintage_radio_transceiver_diff_2k.exr", "ao": "vintage_radio_transceiver/vintage_radio_transceiver_ao_2k.exr", "normal": "vintage_radio_transceiver/vintage_radio_transceiver_nor_gl_2k.exr", "size": 1024},
+    {"name": "radio_accessories", "source": "https://polyhaven.com/a/vintage_radio_transceiver", "albedo": "vintage_radio_transceiver/vintage_radio_transceiver_accessories_diff_2k.exr", "ao": "vintage_radio_transceiver/vintage_radio_transceiver_accessories_ao_2k.exr", "normal": "vintage_radio_transceiver/vintage_radio_transceiver_accessories_nor_gl_2k.exr", "size": 1024},
+    {"name": "crate", "source": "https://polyhaven.com/a/wooden_military_crate", "albedo": "wooden_military_crate/wooden_military_crate_diff_2k.exr", "ao": "wooden_military_crate/wooden_military_crate_ao_2k.exr", "normal": "wooden_military_crate/wooden_military_crate_nor_gl_2k.exr", "size": 1024},
+    {"name": "stool", "source": "https://polyhaven.com/a/metal_stool_02", "albedo": "metal_stool_02/metal_stool_02_diff_2k.exr", "ao": "metal_stool_02/metal_stool_02_ao_2k.exr", "normal": "metal_stool_02/metal_stool_02_nor_gl_2k.exr", "size": 1024},
+    {"name": "lifebuoy", "source": "https://polyhaven.com/a/lifebuoy", "albedo": "lifebuoy/lifebuoy_diff_2k.exr", "ao": "lifebuoy/lifebuoy_ao_2k.exr", "normal": "lifebuoy/lifebuoy_nor_gl_2k.exr", "size": 1024},
+    {"name": "clock", "source": "https://polyhaven.com/a/vintage_telephone_wall_clock", "albedo": "vintage_telephone_wall_clock/vintage_telephone_wall_clock_diff_2k.exr", "ao": "vintage_telephone_wall_clock/vintage_telephone_wall_clock_ao_2k.exr", "normal": "vintage_telephone_wall_clock/vintage_telephone_wall_clock_nor_gl_2k.exr", "size": 1024},
+    {"name": "sconce", "source": "https://polyhaven.com/a/industrial_caged_sconce", "albedo": "industrial_caged_sconce/industrial_caged_sconce_diff_2k.exr", "ao": "industrial_caged_sconce/industrial_caged_sconce_ao_2k.exr", "normal": "industrial_caged_sconce/industrial_caged_sconce_nor_gl_2k.exr", "size": 1024}
+  ],
+  "materials": [
+    {"id": 0, "name": "floor", "part": "shell", "layer": 0, "tint": [1.5, 1.5, 1.5], "relief": 0.8},
+    {"id": 1, "name": "wall", "part": "shell", "layer": 1, "tint": [0.62, 0.61, 0.58], "relief": 0.7},
+    {"id": 2, "name": "ceiling", "part": "shell", "layer": 2, "tint": [0.8, 0.8, 0.8], "relief": 0.7},
+    {"id": 3, "name": "door", "part": "shell", "layer": 3, "tint": [1.4, 1.4, 1.4], "relief": 0.8},
+    {"id": 4, "name": "sill", "part": "shell", "layer": 1, "tint": [0.52, 0.51, 0.49], "relief": 0.7},
+    {"id": 5, "name": "radio", "part": "props", "layer": 0, "tint": [1.0, 1.0, 1.0], "relief": 0.6},
+    {"id": 6, "name": "radio_accessories", "part": "props", "layer": 1, "tint": [1.0, 1.0, 1.0], "relief": 0.6},
+    {"id": 7, "name": "radio_dial", "part": "props", "layer": 0, "tint": [1.0, 1.0, 1.0], "relief": 0.0, "emission": [1.0, 0.56, 0.22], "emission_strength": 4.0, "glow": 30.0},
+    {"id": 8, "name": "crate", "part": "props", "layer": 2, "tint": [1.0, 1.0, 1.0], "relief": 0.7},
+    {"id": 9, "name": "stool", "part": "props", "layer": 3, "tint": [1.0, 1.0, 1.0], "relief": 0.6},
+    {"id": 10, "name": "lifebuoy", "part": "props", "layer": 4, "tint": [0.9, 0.9, 0.9], "relief": 0.6},
+    {"id": 11, "name": "clock", "part": "props", "layer": 5, "tint": [0.9, 0.9, 0.9], "relief": 0.6},
+    {"id": 12, "name": "sconce", "part": "props", "layer": 6, "tint": [1.0, 1.0, 1.0], "relief": 0.6},
+    {"id": 13, "name": "sconce_glass", "part": "props", "layer": 6, "tint": [1.0, 1.0, 1.0], "relief": 0.0, "emission": [1.0, 0.6, 0.28], "emission_strength": 6.0, "glow": 40.0}
+  ],
+  "props": [
+    {"name": "crate", "gltf": "wooden_military_crate/wooden_military_crate_2k.gltf", "objects": ["wooden_military_crate", "wooden_military_crate_lid", "wooden_military_crate_latch"], "material": 8, "decimate": 0.35, "azimuth": -73.0, "radius": 2.66, "height": 0.0, "yaw": 0.0},
+    {"name": "radio", "gltf": "vintage_radio_transceiver/vintage_radio_transceiver_2k.gltf", "objects": ["*"], "material": 5, "material_by_slot": {"vintage_radio_transceiver_accessories": 6}, "material_by_object": {"vintage_radio_transceiver_dial": 7}, "decimate": 0.4, "azimuth": -71.0, "radius": 2.7, "height": 0.465, "yaw": 6.0},
+    {"name": "stool", "gltf": "metal_stool_02/metal_stool_02_2k.gltf", "objects": ["metal_stool_02"], "material": 9, "decimate": 0.6, "azimuth": -64.0, "radius": 2.02, "height": 0.0, "yaw": 27.0},
+    {"name": "lifebuoy", "gltf": "lifebuoy/lifebuoy_2k.gltf", "objects": ["lifebuoy"], "material": 10, "decimate": 0.5, "azimuth": 102.0, "radius": 2.92, "height": 1.47, "yaw": 0.0},
+    {"name": "clock", "gltf": "vintage_telephone_wall_clock/vintage_telephone_wall_clock_2k.gltf", "objects": ["vintage_telephone_wall_clock"], "material": 11, "drop_slots": ["vintage_telephone_wall_clock_glass"], "decimate": 0.45, "azimuth": -102.0, "radius": 2.995, "height": 1.5, "yaw": 0.0},
+    {"name": "sconce", "gltf": "industrial_caged_sconce/industrial_caged_sconce_2k.gltf", "objects": ["industrial_caged_sconce_a"], "recentre": true, "material": 12, "emissive_map": "industrial_caged_sconce/industrial_caged_sconce_emissive_2k.exr", "emissive_material": 13, "decimate": 0.6, "azimuth": 158.0, "radius": 2.995, "height": 1.85, "yaw": 0.0}
+  ],
+  "bake": {
+    "dial_light": {"watts": 1.5, "radius": 0.03, "color": [1.0, 0.56, 0.22], "ahead": 0.05},
+    "sconce_light": {"watts": 7.0, "radius": 0.04, "color": [1.0, 0.6, 0.28]},
+    "emission_scale": 1.0,
+    "sea_roughness": 0.12,
+    "screen": {"center": [0.0, 2.1, -4.5], "width": 4.2}
+  }
+}

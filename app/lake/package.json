@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "revision": "still-lake-v1",
+  "name": "Still Lake",
+  "license": "CC0-1.0",
+  "verified": "2026-11-22",
+  "sources": [
+    "https://polyhaven.com/a/modular_wooden_pier",
+    "https://polyhaven.com/a/qwantani_night_puresky"
+  ],
+  "triangles": 66820,
+  "draw_calls": 5,
+  "texture_bytes": 138764372,
+  "files": {
+    "lake.json": {
+      "bytes": 6203,
+      "sha256": "8670ae0180baeb58fcb4b3cc005b19a0c4e441e0fae9fa30067acaa86d5df2c2"
+    },
+    "lake_common.gdshaderinc": {
+      "bytes": 1505,
+      "sha256": "71008a777250502f332ae04d26baa7893e52f61ec9e0e35c92bd160cef09ad24"
+    },
+    "lake_pier.gdshader": {
+      "bytes": 2232,
+      "sha256": "f2e34831fd85ba4ca532a6e23fb23b016a4a236799cf338e2c5dce092c6d9155"
+    },
+    "lake_room.gd": {
+      "bytes": 16093,
+      "sha256": "7261d1a028e830d287ba3fc7007eadfcaf60e46873c89b079bfb4983f91e4b4a"
+    },
+    "lake_shore.gdshader": {
+      "bytes": 175,
+      "sha256": "6dcecbc3d8a6d1215ed1b0e03cf8b30babd166d7b94c5eb202b5d03b268864c5"
+    },
+    "lake_sky.gdshader": {
+      "bytes": 410,
+      "sha256": "fedce1880c50e8a0d0532f352dff2109a33bee5e753c2ac7ccad6a126a6afe57"
+    },
+    "lake_water.gdshader": {
+      "bytes": 3659,
+      "sha256": "a47a2221e43a5801fc3be6857ecdb0708ab46eda29c158a2746377cb36c59efe"
+    },
+    "pier-lighting.res": {
+      "bytes": 1398498,
+      "sha256": "cfb1f931010d03a09a37eaf104713eabfc69c7630aa07739869d2d6f09d06ec2"
+    },
+    "pier.bin": {
+      "bytes": 2461752,
+      "sha256": "35a87ece3445c615365e69fef5fdaa1aa9c07034fc42e44c9686e2d580653607"
+    },
+    "planks-albedo.res": {
+      "bytes": 22370017,
+      "sha256": "a1360d9985c21708b16a779c03c4c9bbb4c0a72f2a28a3e53de44b89e3568bce"
+    },
+    "planks-normal.res": {
+      "bytes": 22370022,
+      "sha256": "a1fccb10d289b6c3045435f1eb87baab490a723b23413109d339d3dda821134b"
+    },
+    "poles-albedo.res": {
+      "bytes": 22370017,
+      "sha256": "b0ff66c3c69b78319d6080bb3abe3433d231bffaf94cf5a825b829c6edfabb75"
+    },
+    "poles-normal.res": {
+      "bytes": 22370022,
+      "sha256": "4abf740bcf54af8365581334ac25ab8943a4aa037c974269c43534407d7791ac"
+    },
+    "sky-cap.res": {
+      "bytes": 3146146,
+      "sha256": "0e445edc42c32b4cb40024f8403b9ba64b54ae350f426ab5f3db1cea53b518a7"
+    },
+    "sky.res": {
+      "bytes": 44739650,
+      "sha256": "7247db2a74e0c664ff83945f21ee7edbe8d02bcf9298f325ed28061a8217285c"
+    }
+  }
+}

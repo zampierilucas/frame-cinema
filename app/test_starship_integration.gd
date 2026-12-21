@@ -249,9 +249,7 @@ func run() -> void:
 	app.ambient.advance(0.1, 0, 0.5)
 
 	app._set_environment(Rooms.DARK_ROOM)
-	check(not ship.is_visible_in_tree() and app.room.contents.is_visible_in_tree(), "Changing rooms must hide ship geometry and child lights")
-	check(not ship.city_node.is_visible_in_tree(), "Changing rooms must hide the city mesh")
-	check(not ship.object_node.is_visible_in_tree(), "Changing rooms must hide the objects")
+	check(not is_instance_valid(ship) and app.room.contents.is_visible_in_tree(), "Changing rooms must free ship geometry, city, objects and child lights")
 	# Dark Room keeps the app's own ambient: visible lights at range 8, attenuation 1.4, haze and
 	# full halo spread, re-applied even though the screen width did not change.
 	app.ambient.target.fill(Color(0.35, 0.35, 0.35))
@@ -263,7 +261,8 @@ func run() -> void:
 	check(is_equal_approx(float(app.ambient.material.get_shader_parameter("spread")), app.ambient.RESPONSE[2].z * 0.65), "Dark Room must restore the full halo spread at the same screen width")
 	app.ambient.advance(0.1, 0, 0.5)
 	app._set_environment(Rooms.STARSHIP)
-	check(app.room.contents == ship and ship.is_visible_in_tree(), "Returning to the ship must reuse its cached geometry")
+	ship = app.room.contents
+	check(ship != null and ship.has_method("set_light") and ship.get("city_node") != null and ship.is_visible_in_tree(), "Returning to the ship must rebuild it")
 	app.ambient.target.fill(Color(0.35, 0.35, 0.35))
 	app.ambient.advance(0.1, 2, 0.5)
 	for light in app.ambient.lights:
@@ -279,26 +278,40 @@ func run() -> void:
 	app.ui = preload("res://cinema_ui.gd").new()
 	app.ui.build(app)
 	app.ui.show_page("room")
-	await process_frame
-	await process_frame
-	var cards: Array[Button] = []
-	var ship_card: Button
-	for node in app.ui_viewport.find_children("*", "Button", true, false):
-		check(Rect2(Vector2.ZERO, app._ui_size()).encloses(node.get_global_rect()), "Room control falls outside the menu: " + node.text)
-		if node.has_meta("room_id"):
-			cards.append(node)
-			if node.get_meta("room_id") == Rooms.STARSHIP: ship_card = node
-	check(cards.size() == Rooms.available_indices().size(), "Room menu must include every available room")
-	check(ship_card != null and ship_card.accessibility_name == "Observation Deck", "Ship menu target is missing or unnamed")
-	for i in cards.size():
-		for j in range(i + 1, cards.size()):
-			check(not cards[i].get_global_rect().intersects(cards[j].get_global_rect()), "Room menu hit targets overlap")
-		for caption in cards[i].get_children():
-			if caption is Label:
-				check(Rect2(Vector2.ZERO, cards[i].size).encloses(caption.get_rect()), "Room caption overflows its card: " + caption.text)
-	if ship_card:
+	var listed := 0
+	var ship_page := -1
+	var pages := ceili(float(Rooms.available_indices().size()) / app.ui.ROOMS_PER_PAGE)
+	for room_page in pages:
+		app.ui.room_page = room_page
+		app.ui.show_page("room")
+		await process_frame
+		await process_frame
+		var cards: Array[Button] = []
+		for node in app.ui_viewport.find_children("*", "Button", true, false):
+			check(Rect2(Vector2.ZERO, app._ui_size()).encloses(node.get_global_rect()), "Room control falls outside the menu: " + node.text)
+			if node.has_meta("room_id"):
+				cards.append(node)
+				if node.get_meta("room_id") == Rooms.STARSHIP:
+					ship_page = room_page
+					check(node.accessibility_name == "Observation Deck", "Ship menu target is unnamed")
+		listed += cards.size()
+		check(cards.size() <= app.ui.ROOMS_PER_PAGE, "Room page holds too many cards")
+		for i in cards.size():
+			for j in range(i + 1, cards.size()):
+				check(not cards[i].get_global_rect().intersects(cards[j].get_global_rect()), "Room menu hit targets overlap")
+			for caption in cards[i].get_children():
+				if caption is Label:
+					check(Rect2(Vector2.ZERO, cards[i].size).encloses(caption.get_rect()), "Room caption overflows its card: " + caption.text)
+	check(listed == Rooms.available_indices().size(), "Room menu must include every available room")
+	check(ship_page >= 0, "Ship menu target is missing")
+	if ship_page >= 0:
 		app._set_environment(Rooms.DARK_ROOM)
-		ship_card.pressed.emit()
+		app.ui.room_page = ship_page
+		app.ui.show_page("room")
+		await process_frame
+		for node in app.ui_viewport.find_children("*", "Button", true, false):
+			if node.has_meta("room_id") and node.get_meta("room_id") == Rooms.STARSHIP:
+				node.pressed.emit()
 		check(app.environment_index == Rooms.STARSHIP, "Ship card must activate the actual room")
 	var output := OS.get_environment("FRAME_CINEMA_STARSHIP_TEST_OUT")
 	if not output.is_empty():

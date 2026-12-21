@@ -1,0 +1,598 @@
+{
+  "schema": 1,
+  "revision": "open-air-cinema-v1",
+  "tuning": {
+    "exposure": 0.16,
+    "tint": [
+      0.85,
+      0.95,
+      1.12
+    ],
+    "sky_gain": 0.85,
+    "sky_curve": 0.35,
+    "agx_contrast": 1.25,
+    "lawn_tint": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "lawn_tile": 2.0,
+    "lawn_relief": 0.7,
+    "key_share": 0.5,
+    "wood_tint": [
+      0.8,
+      0.68,
+      0.56
+    ],
+    "structure_albedo": [
+      0.028,
+      0.028,
+      0.03
+    ],
+    "leaf_scale": 1.6,
+    "leaf_contrast": 0.45,
+    "masking_albedo": [
+      0.012,
+      0.012,
+      0.013
+    ],
+    "screen_albedo": [
+      0.55,
+      0.55,
+      0.55
+    ],
+    "spill_gain": 0.6,
+    "movie_reach": 4e-05,
+    "movie_energy": 1.0,
+    "halo_spread": 0.3
+  },
+  "sky": {
+    "source_width": 8192,
+    "roll_columns": 2032,
+    "roll_turns": 0.248046875,
+    "moon_direction": [
+      0.78424,
+      0.29212,
+      0.54739
+    ],
+    "moon_azimuth_deg": 124.91,
+    "moon_elevation_deg": 16.98,
+    "upper_mean": [
+      0.309109,
+      0.360934,
+      0.453539
+    ],
+    "ambient": {
+      "+x": [
+        0.527858,
+        0.592658,
+        0.706599
+      ],
+      "-x": [
+        0.070366,
+        0.089134,
+        0.121701
+      ],
+      "+y": [
+        0.272028,
+        0.319875,
+        0.408814
+      ],
+      "-y": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "+z": [
+        0.388049,
+        0.439485,
+        0.530935
+      ],
+      "-z": [
+        0.073251,
+        0.090186,
+        0.119756
+      ]
+    }
+  },
+  "cap": {
+    "degrees": 30.0,
+    "size": 1536,
+    "roll_columns": 2032,
+    "mean": [
+      0.07734,
+      0.10161,
+      0.14753
+    ]
+  },
+  "scene": {
+    "lawn_y": 0.3,
+    "lawn_radius": 27.0,
+    "lawn_extent": 27.0,
+    "lawn_map": 2048,
+    "props_map": 2048,
+    "samples": 512,
+    "foliage_samples": 128,
+    "blender": "5.2.2 LTS",
+    "seed": 11,
+    "moon_gap_deg": [
+      98.0,
+      152.0
+    ],
+    "frame": {
+      "inner_half_width": 2.76,
+      "inner_bottom": 0.54,
+      "inner_top": 3.66,
+      "side": 0.22,
+      "top": 0.26,
+      "bottom": 0.17,
+      "front_z": -4.53,
+      "back_z": -4.6,
+      "post_x": 3.06,
+      "post_size": 0.12,
+      "post_top": 4.08
+    },
+    "chairs": [
+      {
+        "x": 1.55,
+        "z": 0.05,
+        "yaw_deg": 14.35,
+        "palette": 0
+      },
+      {
+        "x": -1.62,
+        "z": 0.22,
+        "yaw_deg": -18.95,
+        "palette": 1
+      },
+      {
+        "x": -0.92,
+        "z": 2.25,
+        "yaw_deg": -6.54,
+        "palette": 2
+      },
+      {
+        "x": 1.08,
+        "z": 2.12,
+        "yaw_deg": 3.61,
+        "palette": 0
+      },
+      {
+        "x": -3.25,
+        "z": 1.05,
+        "yaw_deg": -34.58,
+        "palette": 2
+      }
+    ],
+    "trees": 64,
+    "lawn_bake": {
+      "mean": [
+        0.16155000030994415,
+        0.1925099939107895,
+        0.24806000292301178
+      ],
+      "coverage": 0.7141
+    },
+    "props_bake": {
+      "mean": [
+        0.18278999626636505,
+        0.20327000319957733,
+        0.23765000700950623
+      ],
+      "coverage": 0.7669
+    },
+    "foliage_mean": [
+      0.005900000222027302,
+      0.009530000388622284,
+      0.006060000043362379
+    ],
+    "export": {
+      "lawn": {
+        "vertices": 2177,
+        "triangles": 4224
+      },
+      "wood": {
+        "vertices": 960,
+        "triangles": 480
+      },
+      "canvas": {
+        "vertices": 1267,
+        "triangles": 1920
+      },
+      "structure": {
+        "vertices": 504,
+        "triangles": 252
+      },
+      "foliage": {
+        "vertices": 47626,
+        "triangles": 91880
+      }
+    },
+    "tree_list": [
+      {
+        "x": -12.6,
+        "z": -6.4,
+        "height": 13.5,
+        "kind": "feature"
+      },
+      {
+        "x": -10.4,
+        "z": 10.6,
+        "height": 12.0,
+        "kind": "feature"
+      },
+      {
+        "x": 49.07,
+        "z": 30.85,
+        "height": 8.36,
+        "kind": "deciduous"
+      },
+      {
+        "x": -35.12,
+        "z": 5.09,
+        "height": 14.25,
+        "kind": "conifer"
+      },
+      {
+        "x": 45.47,
+        "z": 2.33,
+        "height": 15.0,
+        "kind": "deciduous"
+      },
+      {
+        "x": -19.3,
+        "z": 19.03,
+        "height": 10.77,
+        "kind": "deciduous"
+      },
+      {
+        "x": 23.8,
+        "z": -2.75,
+        "height": 7.98,
+        "kind": "deciduous"
+      },
+      {
+        "x": 0.39,
+        "z": 29.07,
+        "height": 12.15,
+        "kind": "deciduous"
+      },
+      {
+        "x": 41.81,
+        "z": 26.56,
+        "height": 9.2,
+        "kind": "deciduous"
+      },
+      {
+        "x": 18.64,
+        "z": 38.58,
+        "height": 8.17,
+        "kind": "deciduous"
+      },
+      {
+        "x": 37.67,
+        "z": -10.34,
+        "height": 11.6,
+        "kind": "conifer"
+      },
+      {
+        "x": -30.19,
+        "z": -27.29,
+        "height": 10.71,
+        "kind": "deciduous"
+      },
+      {
+        "x": -14.02,
+        "z": -29.38,
+        "height": 13.34,
+        "kind": "deciduous"
+      },
+      {
+        "x": 29.62,
+        "z": -17.24,
+        "height": 8.36,
+        "kind": "deciduous"
+      },
+      {
+        "x": -27.67,
+        "z": -8.76,
+        "height": 7.25,
+        "kind": "deciduous"
+      },
+      {
+        "x": 48.83,
+        "z": 21.95,
+        "height": 7.43,
+        "kind": "deciduous"
+      },
+      {
+        "x": 16.76,
+        "z": -35.26,
+        "height": 7.41,
+        "kind": "conifer"
+      },
+      {
+        "x": 31.57,
+        "z": -32.67,
+        "height": 8.81,
+        "kind": "deciduous"
+      },
+      {
+        "x": -15.68,
+        "z": 30.56,
+        "height": 13.03,
+        "kind": "deciduous"
+      },
+      {
+        "x": -29.26,
+        "z": 23.45,
+        "height": 11.36,
+        "kind": "deciduous"
+      },
+      {
+        "x": 7.0,
+        "z": 43.27,
+        "height": 9.24,
+        "kind": "deciduous"
+      },
+      {
+        "x": -20.59,
+        "z": -11.53,
+        "height": 7.04,
+        "kind": "conifer"
+      },
+      {
+        "x": 34.5,
+        "z": -0.41,
+        "height": 7.39,
+        "kind": "conifer"
+      },
+      {
+        "x": -39.87,
+        "z": 21.88,
+        "height": 11.35,
+        "kind": "deciduous"
+      },
+      {
+        "x": 21.45,
+        "z": -26.7,
+        "height": 11.08,
+        "kind": "deciduous"
+      },
+      {
+        "x": 1.62,
+        "z": -37.12,
+        "height": 10.77,
+        "kind": "conifer"
+      },
+      {
+        "x": 12.63,
+        "z": 29.59,
+        "height": 12.8,
+        "kind": "conifer"
+      },
+      {
+        "x": 52.49,
+        "z": 12.79,
+        "height": 8.5,
+        "kind": "deciduous"
+      },
+      {
+        "x": 37.59,
+        "z": 33.18,
+        "height": 9.29,
+        "kind": "deciduous"
+      },
+      {
+        "x": 30.54,
+        "z": -6.07,
+        "height": 7.65,
+        "kind": "deciduous"
+      },
+      {
+        "x": 17.48,
+        "z": -18.12,
+        "height": 8.45,
+        "kind": "conifer"
+      },
+      {
+        "x": 23.96,
+        "z": 42.79,
+        "height": 7.56,
+        "kind": "deciduous"
+      },
+      {
+        "x": -10.57,
+        "z": 42.68,
+        "height": 12.11,
+        "kind": "deciduous"
+      },
+      {
+        "x": 9.24,
+        "z": -43.93,
+        "height": 8.96,
+        "kind": "deciduous"
+      },
+      {
+        "x": 8.36,
+        "z": -29.66,
+        "height": 10.46,
+        "kind": "deciduous"
+      },
+      {
+        "x": -31.05,
+        "z": 14.57,
+        "height": 8.27,
+        "kind": "deciduous"
+      },
+      {
+        "x": -23.37,
+        "z": -36.39,
+        "height": 13.18,
+        "kind": "deciduous"
+      },
+      {
+        "x": 35.41,
+        "z": 44.05,
+        "height": 10.3,
+        "kind": "deciduous"
+      },
+      {
+        "x": -6.07,
+        "z": -44.36,
+        "height": 8.54,
+        "kind": "conifer"
+      },
+      {
+        "x": -36.06,
+        "z": -12.41,
+        "height": 12.78,
+        "kind": "deciduous"
+      },
+      {
+        "x": -18.39,
+        "z": -21.14,
+        "height": 8.22,
+        "kind": "deciduous"
+      },
+      {
+        "x": -24.78,
+        "z": -17.48,
+        "height": 7.07,
+        "kind": "deciduous"
+      },
+      {
+        "x": -24.04,
+        "z": -2.21,
+        "height": 8.87,
+        "kind": "deciduous"
+      },
+      {
+        "x": -7.14,
+        "z": -36.36,
+        "height": 9.89,
+        "kind": "conifer"
+      },
+      {
+        "x": -45.45,
+        "z": 5.85,
+        "height": 9.92,
+        "kind": "deciduous"
+      },
+      {
+        "x": 39.18,
+        "z": -19.25,
+        "height": 8.33,
+        "kind": "deciduous"
+      },
+      {
+        "x": -45.05,
+        "z": -5.39,
+        "height": 9.63,
+        "kind": "conifer"
+      },
+      {
+        "x": -26.07,
+        "z": 33.49,
+        "height": 11.77,
+        "kind": "deciduous"
+      },
+      {
+        "x": -23.5,
+        "z": 10.51,
+        "height": 11.17,
+        "kind": "conifer"
+      },
+      {
+        "x": 17.01,
+        "z": -42.41,
+        "height": 9.17,
+        "kind": "conifer"
+      },
+      {
+        "x": 23.99,
+        "z": -12.13,
+        "height": 8.97,
+        "kind": "deciduous"
+      },
+      {
+        "x": 1.3,
+        "z": 38.41,
+        "height": 8.0,
+        "kind": "deciduous"
+      },
+      {
+        "x": -2.54,
+        "z": -28.56,
+        "height": 10.11,
+        "kind": "deciduous"
+      },
+      {
+        "x": -36.97,
+        "z": -21.82,
+        "height": 7.8,
+        "kind": "conifer"
+      },
+      {
+        "x": 28.14,
+        "z": 49.26,
+        "height": 10.34,
+        "kind": "conifer"
+      },
+      {
+        "x": -13.65,
+        "z": -42.85,
+        "height": 9.51,
+        "kind": "deciduous"
+      },
+      {
+        "x": -10.73,
+        "z": 21.68,
+        "height": 9.06,
+        "kind": "deciduous"
+      },
+      {
+        "x": 33.96,
+        "z": -24.84,
+        "height": 7.95,
+        "kind": "conifer"
+      },
+      {
+        "x": 29.43,
+        "z": 3.46,
+        "height": 7.7,
+        "kind": "deciduous"
+      },
+      {
+        "x": -1.37,
+        "z": 44.6,
+        "height": 7.32,
+        "kind": "conifer"
+      },
+      {
+        "x": 54.59,
+        "z": 19.51,
+        "height": 7.15,
+        "kind": "deciduous"
+      },
+      {
+        "x": 29.5,
+        "z": 38.21,
+        "height": 9.0,
+        "kind": "deciduous"
+      },
+      {
+        "x": 24.4,
+        "z": -35.62,
+        "height": 9.25,
+        "kind": "conifer"
+      },
+      {
+        "x": -10.17,
+        "z": -20.96,
+        "height": 8.05,
+        "kind": "conifer"
+      }
+    ]
+  }
+}

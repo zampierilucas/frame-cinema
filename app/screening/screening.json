@@ -1,0 +1,767 @@
+{
+  "schema": 1,
+  "name": "Screening Room",
+  "revision": "2026-11-22-v1",
+  "source_eye_height_m": 1.65,
+  "source_sha256": "eb88d4c421aaa774039005efbc14e2f476122bc2391bb7fb1dd3aefe76d2ece9",
+  "blender": "5.2.2 LTS",
+  "device": "CPU",
+  "samples": 256,
+  "screen_samples": 128,
+  "quick": false,
+  "parts": [
+    {
+      "vertices": 1364,
+      "triangles": 1102,
+      "removed_zero_area_triangles": 0,
+      "material_ids": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "bounds": [
+        [
+          -3.4200000762939453,
+          -0.12800000607967377,
+          -2.684999942779541
+        ],
+        [
+          3.4200000762939453,
+          2.759999990463257,
+          4.99500036239624
+        ]
+      ],
+      "name": "fixtures",
+      "resolution": 512,
+      "screen_resolution": 128,
+      "uv_coverage": 0.2926,
+      "surface_m2": 2.25,
+      "texels_per_m": 184.7,
+      "uv_pack_margin": 0.00781,
+      "members": 41,
+      "uv_seconds": 5.0
+    },
+    {
+      "vertices": 9226,
+      "triangles": 10734,
+      "removed_zero_area_triangles": 0,
+      "material_ids": [
+        0,
+        2,
+        4
+      ],
+      "bounds": [
+        [
+          -2.490000009536743,
+          -0.24000000953674316,
+          -3.120000123977661
+        ],
+        [
+          2.490000009536743,
+          2.254418134689331,
+          3.7599897384643555
+        ]
+      ],
+      "name": "seats",
+      "resolution": 2048,
+      "screen_resolution": 1024,
+      "uv_coverage": 0.5767,
+      "surface_m2": 112.77,
+      "texels_per_m": 146.5,
+      "uv_pack_margin": 0.00391,
+      "members": 95,
+      "uv_seconds": 2.9
+    },
+    {
+      "vertices": 2328,
+      "triangles": 1608,
+      "removed_zero_area_triangles": 0,
+      "material_ids": [
+        0,
+        1,
+        3,
+        4,
+        5,
+        6,
+        7,
+        12
+      ],
+      "bounds": [
+        [
+          -3.5,
+          -0.24000000953674316,
+          -4.599999904632568
+        ],
+        [
+          3.5,
+          4.300000190734863,
+          5.0
+        ]
+      ],
+      "name": "shell",
+      "resolution": 2048,
+      "screen_resolution": 512,
+      "uv_coverage": 0.5072,
+      "surface_m2": 303.75,
+      "texels_per_m": 83.7,
+      "uv_pack_margin": 0.00391,
+      "members": 71,
+      "uv_seconds": 5.9
+    }
+  ],
+  "layers": [
+    {
+      "name": "velvet",
+      "tile_m": [
+        0.2842,
+        0.2735
+      ],
+      "source": "https://polyhaven.com/a/velour_velvet",
+      "size": 2048,
+      "mean_albedo": [
+        0.69353,
+        0.17644,
+        0.27719
+      ],
+      "mean_ao": 0.89132
+    },
+    {
+      "name": "wood",
+      "tile_m": [
+        2.8,
+        2.8
+      ],
+      "source": "https://polyhaven.com/a/dark_paneled_wood",
+      "size": 2048,
+      "mean_albedo": [
+        0.16359,
+        0.08351,
+        0.06883
+      ],
+      "mean_ao": 0.92622
+    },
+    {
+      "name": "carpet",
+      "tile_m": [
+        0.6,
+        0.6
+      ],
+      "source": "https://ambientcg.com/view?id=Carpet012",
+      "size": 2048,
+      "mean_albedo": [
+        0.04735,
+        0.05645,
+        0.07926
+      ],
+      "mean_ao": 0.61895
+    }
+  ],
+  "materials": [
+    {
+      "name": "black_matte",
+      "id": 0,
+      "layer": -1,
+      "tile_m": [
+        1.0,
+        1.0
+      ],
+      "tint": [
+        0.018,
+        0.017,
+        0.018
+      ],
+      "desaturate": 0.0,
+      "ao": 0.0,
+      "relief": 0.0,
+      "sheen": 0.0,
+      "emission": [
+        0,
+        0,
+        0
+      ],
+      "bake_colour": [
+        0.018,
+        0.017,
+        0.018
+      ]
+    },
+    {
+      "name": "velvet_black",
+      "id": 1,
+      "layer": 0,
+      "tile_m": [
+        0.2842,
+        0.2735
+      ],
+      "tint": [
+        0.068,
+        0.066,
+        0.07
+      ],
+      "desaturate": 1.0,
+      "ao": 1.0,
+      "relief": 0.0,
+      "sheen": 1.2,
+      "emission": [
+        0,
+        0,
+        0
+      ],
+      "bake_colour": [
+        0.01997,
+        0.01938,
+        0.02056
+      ]
+    },
+    {
+      "name": "velvet_red",
+      "id": 2,
+      "layer": 0,
+      "tile_m": [
+        0.2842,
+        0.2735
+      ],
+      "tint": [
+        0.45,
+        0.28,
+        0.24
+      ],
+      "desaturate": 0.0,
+      "ao": 1.0,
+      "relief": 0.6,
+      "sheen": 0.8,
+      "emission": [
+        0,
+        0,
+        0
+      ],
+      "bake_colour": [
+        0.31209,
+        0.0494,
+        0.06653
+      ]
+    },
+    {
+      "name": "wood_panel",
+      "id": 3,
+      "layer": 1,
+      "tile_m": [
+        2.8,
+        2.8
+      ],
+      "tint": [
+        0.8,
+        0.8,
+        0.8
+      ],
+      "desaturate": 0.0,
+      "ao": 1.0,
+      "relief": 1.0,
+      "sheen": 0.0,
+      "emission": [
+        0,
+        0,
+        0
+      ],
+      "bake_colour": [
+        0.13087,
+        0.06681,
+        0.05506
+      ]
+    },
+    {
+      "name": "wood_trim",
+      "id": 4,
+      "layer": -1,
+      "tile_m": [
+        1.0,
+        1.0
+      ],
+      "tint": [
+        0.05,
+        0.028,
+        0.018
+      ],
+      "desaturate": 0.0,
+      "ao": 0.0,
+      "relief": 0.0,
+      "sheen": 0.0,
+      "emission": [
+        0,
+        0,
+        0
+      ],
+      "bake_colour": [
+        0.05,
+        0.028,
+        0.018
+      ]
+    },
+    {
+      "name": "carpet",
+      "id": 5,
+      "layer": 2,
+      "tile_m": [
+        0.6,
+        0.6
+      ],
+      "tint": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "desaturate": 0.0,
+      "ao": 1.0,
+      "relief": 0.8,
+      "sheen": 0.0,
+      "emission": [
+        0,
+        0,
+        0
+      ],
+      "bake_colour": [
+        0.04735,
+        0.05645,
+        0.07926
+      ]
+    },
+    {
+      "name": "carpet_black",
+      "id": 6,
+      "layer": 2,
+      "tile_m": [
+        0.6,
+        0.6
+      ],
+      "tint": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "desaturate": 1.0,
+      "ao": 1.0,
+      "relief": 0.0,
+      "sheen": 0.0,
+      "emission": [
+        0,
+        0,
+        0
+      ],
+      "bake_colour": [
+        0.02808,
+        0.02808,
+        0.02808
+      ]
+    },
+    {
+      "name": "screen",
+      "id": 7,
+      "layer": -1,
+      "tile_m": [
+        1.0,
+        1.0
+      ],
+      "tint": [
+        0.3,
+        0.3,
+        0.3
+      ],
+      "desaturate": 0.0,
+      "ao": 0.0,
+      "relief": 0.0,
+      "sheen": 0.0,
+      "emission": [
+        0,
+        0,
+        0
+      ],
+      "bake_colour": [
+        0.3,
+        0.3,
+        0.3
+      ]
+    },
+    {
+      "name": "bronze",
+      "id": 8,
+      "layer": -1,
+      "tile_m": [
+        1.0,
+        1.0
+      ],
+      "tint": [
+        0.07,
+        0.045,
+        0.025
+      ],
+      "desaturate": 0.0,
+      "ao": 0.0,
+      "relief": 0.0,
+      "sheen": 0.0,
+      "emission": [
+        0,
+        0,
+        0
+      ],
+      "bake_colour": [
+        0.07,
+        0.045,
+        0.025
+      ]
+    },
+    {
+      "name": "sconce_glass",
+      "id": 9,
+      "layer": -1,
+      "tile_m": [
+        1.0,
+        1.0
+      ],
+      "tint": [
+        0.5,
+        0.42,
+        0.33
+      ],
+      "desaturate": 0.0,
+      "ao": 0.0,
+      "relief": 0.0,
+      "sheen": 0.0,
+      "emission": [
+        0.2,
+        0.104,
+        0.044
+      ],
+      "bake_colour": [
+        0.5,
+        0.42,
+        0.33
+      ]
+    },
+    {
+      "name": "sconce_inner",
+      "id": 10,
+      "layer": -1,
+      "tile_m": [
+        1.0,
+        1.0
+      ],
+      "tint": [
+        0.5,
+        0.42,
+        0.33
+      ],
+      "desaturate": 0.0,
+      "ao": 0.0,
+      "relief": 0.0,
+      "sheen": 0.0,
+      "emission": [
+        0.35,
+        0.1925,
+        0.0875
+      ],
+      "bake_colour": [
+        0.5,
+        0.42,
+        0.33
+      ]
+    },
+    {
+      "name": "step_led",
+      "id": 11,
+      "layer": -1,
+      "tile_m": [
+        1.0,
+        1.0
+      ],
+      "tint": [
+        0.4,
+        0.35,
+        0.3
+      ],
+      "desaturate": 0.0,
+      "ao": 0.0,
+      "relief": 0.0,
+      "sheen": 0.0,
+      "emission": [
+        1.0,
+        0.55,
+        0.25
+      ],
+      "bake_colour": [
+        0.4,
+        0.35,
+        0.3
+      ]
+    },
+    {
+      "name": "velvet_curtain",
+      "id": 12,
+      "layer": 0,
+      "tile_m": [
+        0.2842,
+        0.2735
+      ],
+      "tint": [
+        0.144,
+        0.09,
+        0.08
+      ],
+      "desaturate": 0.0,
+      "ao": 1.0,
+      "relief": 0.0,
+      "sheen": 1.0,
+      "emission": [
+        0,
+        0,
+        0
+      ],
+      "bake_colour": [
+        0.09987,
+        0.01588,
+        0.02218
+      ]
+    }
+  ],
+  "sconces": [
+    {
+      "name": "Sconce -1 2.6",
+      "c": [
+        -3.3575,
+        2.55,
+        -2.6
+      ],
+      "n": [
+        1.0,
+        0.0,
+        -0.0
+      ],
+      "u": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "size": [
+        0.17,
+        0.3
+      ]
+    },
+    {
+      "name": "Sconce -1 0.0",
+      "c": [
+        -3.3575,
+        2.55,
+        -0.0
+      ],
+      "n": [
+        1.0,
+        0.0,
+        -0.0
+      ],
+      "u": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "size": [
+        0.17,
+        0.3
+      ]
+    },
+    {
+      "name": "Sconce -1 -2.6",
+      "c": [
+        -3.3575,
+        2.55,
+        2.6
+      ],
+      "n": [
+        1.0,
+        0.0,
+        -0.0
+      ],
+      "u": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "size": [
+        0.17,
+        0.3
+      ]
+    },
+    {
+      "name": "Sconce 1 2.6",
+      "c": [
+        3.3575,
+        2.55,
+        -2.6
+      ],
+      "n": [
+        -1.0,
+        0.0,
+        -0.0
+      ],
+      "u": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "size": [
+        0.17,
+        0.3
+      ]
+    },
+    {
+      "name": "Sconce 1 0.0",
+      "c": [
+        3.3575,
+        2.55,
+        -0.0
+      ],
+      "n": [
+        -1.0,
+        0.0,
+        -0.0
+      ],
+      "u": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "size": [
+        0.17,
+        0.3
+      ]
+    },
+    {
+      "name": "Sconce 1 -2.6",
+      "c": [
+        3.3575,
+        2.55,
+        2.6
+      ],
+      "n": [
+        -1.0,
+        0.0,
+        -0.0
+      ],
+      "u": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "size": [
+        0.17,
+        0.3
+      ]
+    },
+    {
+      "name": "Back sconce -1.2",
+      "c": [
+        -1.2,
+        2.55,
+        4.8575
+      ],
+      "n": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "u": [
+        -1.0,
+        0.0,
+        -0.0
+      ],
+      "size": [
+        0.17,
+        0.3
+      ]
+    },
+    {
+      "name": "Back sconce 1.2",
+      "c": [
+        1.2,
+        2.55,
+        4.8575
+      ],
+      "n": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "u": [
+        -1.0,
+        0.0,
+        -0.0
+      ],
+      "size": [
+        0.17,
+        0.3
+      ]
+    }
+  ],
+  "screen_bake": {
+    "width_m": 4.2,
+    "center": [
+      0.0,
+      2.1,
+      -4.5
+    ],
+    "channels": "r, g, b = irradiance from the left, middle and right thirds at unit radiance"
+  },
+  "runtime": {
+    "movie_gain": 6.0,
+    "movie_limit": 1.0,
+    "masking_irradiance": [
+      0.01,
+      0.0075,
+      0.006
+    ],
+    "field_bleed": 1.5,
+    "bleed_falloff": 5.0
+  },
+  "bake_params": {
+    "sconce_up": 9.0,
+    "sconce_down": 7.5,
+    "step": 3.0,
+    "curtain": 6.0,
+    "sconce_glass_emit": 0.2,
+    "sconce_inner_emit": 0.35,
+    "step_led_emit": 1.0,
+    "params_file": "bake-params.json",
+    "relit_from": null,
+    "interior": "build_interior.py"
+  },
+  "layer_means": {
+    "velvet": [
+      0.69353,
+      0.17644,
+      0.27719
+    ],
+    "velvet:ao": 0.89132,
+    "wood": [
+      0.16359,
+      0.08351,
+      0.06883
+    ],
+    "wood:ao": 0.92622,
+    "carpet": [
+      0.04735,
+      0.05645,
+      0.07926
+    ],
+    "carpet:ao": 0.61895
+  },
+  "triangles": 13444,
+  "vertices": 12918,
+  "timings": {
+    "fixtures-lighting": 2.8,
+    "seats-lighting": 87.5,
+    "shell-lighting": 76.5,
+    "fixtures-screen": 0.1,
+    "seats-screen": 10.3,
+    "shell-screen": 2.4,
+    "total": 196.7
+  }
+}

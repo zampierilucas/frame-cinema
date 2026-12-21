@@ -1,0 +1,20 @@
+{
+  "revision": "lighthouse-v1",
+  "tuning": {
+    "exposure": 0.12,
+    "interior_gain": 1.5,
+    "tint": [1.0, 1.0, 1.0],
+    "sky_curve": 0.35,
+    "emitter_curve": 1.0,
+    "agx_contrast": 1.25,
+    "water_f0": 0.02,
+    "water_body": [0.002, 0.003, 0.004],
+    "reflection_blur": 8.0,
+    "reflection_clamp": 4.0,
+    "glitter_gain": 0.3,
+    "glitter_sigma2": 0.004,
+    "swell_slope": 0.015,
+    "movie_gain": 3.0,
+    "movie_limit": 1.0
+  }
+}

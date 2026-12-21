@@ -13,7 +13,7 @@ are under the MIT License in `LICENSE`, except the files listed under
 
 | Part | Used for | Terms |
 |---|---|---|
-| [Godot Engine](https://godotengine.org) 4.7.2 (`app/godot`, the official Linux ARM64 build) | The engine that runs the rooms and menus | MIT, Copyright (c) 2014-present Godot Engine contributors, (c) 2007-2014 Juan Linietsky, Ariel Manzur. Text: `release/licenses/GODOT-LICENSE.txt`. The licenses of the libraries inside the engine: `release/licenses/GODOT-COPYRIGHT.txt` |
+| [Godot Engine](https://godotengine.org) 4.7.2 (`app/godot`, a Linux ARM64 build of 4.7.2-stable with [godot#124811](https://github.com/godotengine/godot/pull/124811) applied) | The engine that runs the rooms and menus | MIT, Copyright (c) 2014-present Godot Engine contributors, (c) 2007-2014 Juan Linietsky, Ariel Manzur. Text: `release/licenses/GODOT-LICENSE.txt`. The licenses of the libraries inside the engine: `release/licenses/GODOT-COPYRIGHT.txt` |
 | [godot-cpp](https://github.com/godotengine/godot-cpp) | Compiled into the four Godot extensions | MIT, Copyright (c) 2017-present Godot Engine contributors. `release/licenses/GODOT-CPP-LICENSE.md` |
 | [OpenVR SDK](https://github.com/ValveSoftware/openvr) header (`app/openvr.h`) | `panel_host` and the menu helper talk to SteamVR | BSD 3-Clause, Copyright (c) 2015, Valve Corporation. `release/licenses/OPENVR-LICENSE.txt` |
 | [ncnn](https://github.com/Tencent/ncnn) | Runs the depth model for the 2D-to-3D mode | BSD 3-Clause, Copyright (C) 2017 Tencent. `app/stereo/NCNN-LICENSE.txt` |
@@ -33,7 +33,19 @@ below for attribution and reference.
 | Moon | The Earth in the sky | NASA imagery, public domain (see the Earth row below) |
 | Coast | Cliffs, rocks, shoreline, sky | Poly Haven: coastal_cliff_04, coast_land_rocks_02, coast_line_02, coast_rocks_03, rocks_ground_06, qwantani_dusk_2_puresky, all CC0. Water, foam and light made by Frame Cinema |
 | Desert | Cliffs, boulders, sand, sky | Poly Haven: namaqualand_cliff_01, namaqualand_cliff_02, namaqualand_boulder_05, sand_02, qwantani_dusk_2_puresky, aerial_beach_01, all CC0 |
+| Qwantani Night | Sky, land and ground around the seat | Poly Haven: [qwantani_night](https://polyhaven.com/a/qwantani_night) by Greg Zaal (photography) and Jarod Guest (processing), and [withered_grass](https://polyhaven.com/a/withered_grass) by Charlotte Baglioni, both CC0. The terrain the sky is projected on is made by Frame Cinema |
+| Rogland Night | Sky, land and ground around the seat | Poly Haven: [rogland_clear_night](https://polyhaven.com/a/rogland_clear_night) by Greg Zaal, and [gravelly_sand](https://polyhaven.com/a/gravelly_sand) by Dario Barresi, both CC0. The terrain the sky is projected on is made by Frame Cinema |
+| Kloppenheim Night | Sky, land and ground around the seat | Poly Haven: [kloppenheim_02](https://polyhaven.com/a/kloppenheim_02) by Greg Zaal, and [withered_grass](https://polyhaven.com/a/withered_grass) by Charlotte Baglioni, both CC0. The terrain the sky is projected on is made by Frame Cinema |
+| Still Lake | Pier, wood, night sky | Poly Haven: modular_wooden_pier, qwantani_night_puresky, all CC0. Water, shore hills and light made by Frame Cinema |
+| Namaqualand Night | Cliffs, boulders, sand and their baked light (shared with Desert), night sky | Poly Haven: namaqualand_cliff_01, namaqualand_cliff_02, namaqualand_boulder_05, sand_02, aerial_beach_01, qwantani_dusk_2_puresky (Desert's lighting, relit for night by Frame Cinema), rogland_clear_night, all CC0 |
+| Snow Porch | Deck, snow, night sky | Poly Haven: wood_floor_deck, snow_02, kloppenheim_02_puresky, all CC0. Hut, terrain, mountains and light made by Frame Cinema |
+| Engawa Garden | Tatami, wood, plaster, gravel, rocks, lantern, moss, night sky | Poly Haven: tatami_mat, hinoki_planks, japanese_cedar_planks, gravel_floor, clay_plaster, rock_moss_set_01, wooden_lantern_01, kloppenheim_07_puresky, all CC0. ambientCG: Moss002, CC0. House, garden and light made by Frame Cinema with `rooms/engawa/build_engawa.py` and Blender's Cycles |
+| Lighthouse | Radio, crate, stool, lifebuoy, wall clock, sconce, floor, walls, ceiling, door, night sky | Poly Haven: vintage_radio_transceiver, wooden_military_crate, metal_stool_02, lifebuoy, vintage_telephone_wall_clock, industrial_caged_sconce (Project Lighthouse collection), old_wooden_floor_02, painted_plaster_wall, roof_planks, rough_pine_door, kloppenheim_02_puresky, all CC0. Room shell, sea and light made by Frame Cinema |
+| Open-Air Cinema | Night sky, lawn grass, deck-chair wood | Poly Haven: kloppenheim_02_puresky (Greg Zaal, sky edits by Jarod Guest), leafy_grass (Charlotte Baglioni), ash_veneer (Jenelle van Heerden), all CC0. Lawn, chairs, screen, hedge, trees and light made by Frame Cinema with `rooms/openair/build_openair.py` and Blender's Cycles |
 | Observation Deck | Cabin, seating, deck, lamps and light | Made for Frame Cinema: modelled by `rooms/observation-deck/build_interior.py` and lit in Blender's Cycles. No outside models, textures or photos |
+| Screening Room | Hall, seats, curtains, lamps and light | Made for Frame Cinema: modelled by `rooms/screening/build_interior.py` and lit in Blender's Cycles |
+| Screening Room | Velvet, wall panels | Poly Haven: [Velour Velvet](https://polyhaven.com/a/velour_velvet) by colormass and Rico Cilliers, [Dark Paneled Wood](https://polyhaven.com/a/dark_paneled_wood) by Dimitrios Savva, both CC0 |
+| Screening Room | Carpet | [Carpet 012](https://ambientcg.com/view?id=Carpet012) from ambientCG.com, licensed under the [Creative Commons CC0 1.0 Universal License](https://docs.ambientcg.com/license/) |
 | Observation Deck, Moon | The Earth: surface, night lights, clouds | NASA, public domain. Blue Marble Next Generation (December 2004), produced by Reto Stöckli, NASA Earth Observatory. Black Marble 2016 (3 km and 500 m), NASA Earth Observatory images by Joshua Stevens, using Suomi NPP VIIRS data from Miguel Román, NASA GSFC. Blue Marble cloud maps (cloud.W and cloud.E), image by Reto Stöckli, render by Robert Simmon, from MODIS data. Resampled by Frame Cinema's scripts. Used under the [NASA Images and Media Usage Guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/); NASA does not endorse this app |
 | Observation Deck | The Milky Way, and the stars fainter than about magnitude 6.5 | See the next section |
 | Observation Deck | The brightest stars: position, brightness and colour | The Bright Star Catalogue, 5th Revised Ed. (Preliminary Version), D. Hoffleit and W. H. Warren Jr., Astronomical Data Center, NSSDC/ADC (1991), catalogue V/50 at CDS. Facts from a catalogue; credited with thanks |
@@ -89,7 +101,8 @@ the headset and are not redistributed.
 
 ## Trademarks
 
-Netflix, HBO Max, Disney+, Prime Video, Plex and Jellyfin are trademarks of their owners.
+Netflix, HBO Max, Disney+, Prime Video, Plex, YouTube and Jellyfin are
+trademarks of their owners.
 Their names identify the services opened by the app. Steam and
 Steam Frame are trademarks of Valve Corporation. Frame Cinema is an independent
 app and is not affiliated with, endorsed by or sponsored by any of them, by NASA

@@ -52,6 +52,7 @@ func icon(kind: String) -> Texture2D:
 		"skip_back": '<path d="M9.2 4.1A8.4 8.4 0 1 1 4.1 9.4"/><path d="M9.8 1.5 6.7 4.2l3.2 2.3"/><path d="M9.4 10.5l1.4-1v6.4" stroke-width="1.5"/><ellipse cx="14.6" cy="12.7" rx="1.9" ry="3.2" stroke-width="1.5"/>',
 		"skip_forward": '<path d="M14.8 4.1A8.4 8.4 0 1 0 19.9 9.4"/><path d="M14.2 1.5l3.1 2.7-3.2 2.3"/><path d="M8.4 10.5l1.4-1v6.4" stroke-width="1.5"/><ellipse cx="13.6" cy="12.7" rx="1.9" ry="3.2" stroke-width="1.5"/>',
 		"chevron": '<path d="M9.5 5.5 16 12l-6.5 6.5"/>',
+		"previous": '<path d="M14.5 5.5 8 12l6.5 6.5"/>',
 		"check": '<path d="m6 12.5 4 4 8-9"/>',
 		"done": '<path d="M6 6l12 12M18 6 6 18"/>',
 	}
@@ -254,6 +255,8 @@ func build(owner_scene: Node3D) -> void:
 	show_page("library")
 
 func show_page(next: String) -> void:
+	if next == "room" and page != "room":
+		room_page = maxi(scene.room.available_indices().find(scene.environment_index), 0) / ROOMS_PER_PAGE
 	page = next
 	focus_hint_age = 0.0
 	focus_notice_panel = null
@@ -268,7 +271,7 @@ func show_page(next: String) -> void:
 	scene.fullscreen_button = null
 	scene.ambient_button = null
 	scene.ambient_brightness_button = null
-	var height := 112 if page == "focus" else (650 if page == "library" else (620 if page == "room" else (620 if page == "more" else 186)))
+	var height := 112 if page == "focus" else (650 if page == "library" else (650 if page == "room" else (760 if page == "more" else 186)))
 	var width := 400 if page == "focus" else 1600
 	scene.ui_viewport.size_2d_override = Vector2i(width, height)
 	scene.ui_viewport.size_2d_override_stretch = true
@@ -685,9 +688,13 @@ func room() -> void:
 	gap(column, 16)
 	var places := row(column, 16)
 	var options: Array[int] = scene.room.available_indices()
-	var card_width := (1488.0 - 16.0 * (options.size() - 1)) / options.size()
-	var card_height := 132.0
-	for index in options:
+	var pages := ceili(float(options.size()) / ROOMS_PER_PAGE)
+	room_page = clampi(room_page, 0, pages - 1)
+	var arrow := 56.0
+	var card_width := (1488.0 - 2.0 * (arrow + 16.0) - 16.0 * (ROOMS_PER_PAGE - 1)) / ROOMS_PER_PAGE
+	var card_height := 154.0
+	places.add_child(room_arrow("previous", -1, room_page > 0, arrow))
+	for index in options.slice(room_page * ROOMS_PER_PAGE, (room_page + 1) * ROOMS_PER_PAGE):
 		var selected: bool = index == scene.environment_index
 		var card := button("", scene._set_environment.bind(index), card_width, Color.TRANSPARENT)
 		card.custom_minimum_size.y = card_height
@@ -752,7 +759,22 @@ func room() -> void:
 		card.mouse_exited.connect(func():
 			stroke.border_color = resting
 			outline.queue_redraw())
-	gap(column, 20)
+	spacer(places)
+	places.add_child(room_arrow("chevron", 1, room_page < pages - 1, arrow))
+	gap(column, 12)
+	var dots := HBoxContainer.new()
+	dots.alignment = BoxContainer.ALIGNMENT_CENTER
+	dots.add_theme_constant_override("separation", 10)
+	dots.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for index in pages:
+		var dot := Panel.new()
+		dot.custom_minimum_size = Vector2(22 if index == room_page else 8, 8)
+		dot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		dot.add_theme_stylebox_override("panel", box(Color(1, 1, 1, 0.9 if index == room_page else 0.25), 4, 0))
+		dots.add_child(dot)
+	dots.visible = pages > 1
+	column.add_child(dots)
+	gap(column, 8)
 	var settings := row(column, 12)
 	setting_label(settings, "Screen", 176)
 	var sizes := choices(settings)
@@ -813,6 +835,18 @@ func room() -> void:
 	scene.status_label = label("", 21, INK, 520)
 	scene.status_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	column.add_child(scene.status_label)
+
+func room_arrow(symbol: String, step: int, enabled: bool, size: float) -> Button:
+	var node := button("Next rooms" if step > 0 else "Previous rooms", func():
+		room_page += step
+		scene._render_ui.call_deferred("room"), size)
+	node.icon = icon(symbol)
+	icon_only(node, size, 30)
+	node.add_theme_stylebox_override("normal", box(Color(1, 1, 1, 0.08), int(size / 2), 0))
+	node.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	node.disabled = not enabled
+	node.accessibility_name = node.text
+	return node
 
 func room_hint() -> String:
 	if scene._alpine_room(): return "Screen glow is off in Alpine. Room light adjusts the scenery."

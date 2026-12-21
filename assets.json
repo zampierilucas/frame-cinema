@@ -233,8 +233,8 @@
    "sha256": "6d1fbe601fc1b5ab7fef29cee4b9ec35cc28d9d91fb0f8d58b58561e3bfecddd"
   },
   "app/coast/sky.res": {
-   "bytes": 11185218,
-   "sha256": "297a8561ff3bb54a9ce53babd28ef509367a018a7f682f07734d0742635368a3"
+   "bytes": 44739650,
+   "sha256": "18808a1fe6591451be47775b0d56f9584cb0882a8196b08c28e083c8a3a731e4"
   },
   "app/coast/water/contact-foam.bin": {
    "bytes": 16777216,
@@ -382,8 +382,8 @@
    "sha256": "b1a36cd3c8cb258b148c50a946f05c96d5406eca3f69f6251e0055778ffb73d9"
   },
   "app/desert/sky.res": {
-   "bytes": 11185218,
-   "sha256": "6fc2c6a17282104e6e1a7084cf72f63d9ef040d734a352f7e7dcf56edaf336f9"
+   "bytes": 44739650,
+   "sha256": "2afcdb24307759e5c2875150737c19e7a86f68253b2334a2c60aa82c7e4c55cf"
   },
   "app/desert/west-alcove-lighting.res": {
    "bytes": 22370018,

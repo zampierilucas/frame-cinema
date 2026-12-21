@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "revision": "2026-11-22-v1",
+  "name": "Screening Room",
+  "status": "development; not run on the headset yet",
+  "geometry": "authored metre-scale 3D; no panorama",
+  "triangles": 13444,
+  "static_meshes": 4,
+  "source": "rooms/screening/build_interior.py",
+  "lighting": "Cycles CPU bake of lamp light and screen light only; tiling albedo and normal maps at real scale",
+  "sources": [
+    {
+      "asset": "Velour Velvet",
+      "url": "https://polyhaven.com/a/velour_velvet",
+      "authors": "colormass (photography), Rico Cilliers (processing)",
+      "license": "CC0",
+      "maps": "diff, nor_gl, ao (2K EXR)",
+      "used_for": "seats, drapes, masking, ceiling"
+    },
+    {
+      "asset": "Dark Paneled Wood",
+      "url": "https://polyhaven.com/a/dark_paneled_wood",
+      "authors": "Dimitrios Savva",
+      "license": "CC0",
+      "maps": "diff, nor_gl, ao (2K EXR)",
+      "used_for": "wall panels"
+    },
+    {
+      "asset": "Carpet 012",
+      "url": "https://ambientcg.com/view?id=Carpet012",
+      "authors": "ambientCG",
+      "license": "CC0 1.0 (https://docs.ambientcg.com/license/)",
+      "maps": "Color, NormalGL, AmbientOcclusion (2K PNG)",
+      "used_for": "floor and stage carpet"
+    }
+  ],
+  "files": {
+    "fixtures-lighting.res": {
+      "bytes": 349922,
+      "sha256": "8292e2b8de967dd2e27b09714dcd22a9705f8e80b836b76c45e5193e5e70a043"
+    },
+    "fixtures-screen.res": {
+      "bytes": 22242,
+      "sha256": "3679e567aaebde1ee475d780e43c1c55db718f05b4cebee3e559f2d52333ef50"
+    },
+    "fixtures.bin": {
+      "bytes": 95076,
+      "sha256": "50a24b0126b80ecb70a4d089321976d23732bcd7d40fad12b12d1bd6f2bde6c6"
+    },
+    "layer-carpet-albedo.res": {
+      "bytes": 5592801,
+      "sha256": "41b85d923638bf86065ff878efe7949767a2133877b3b5d7eacf4ef726545c1d"
+    },
+    "layer-carpet-normal.res": {
+      "bytes": 5592806,
+      "sha256": "4df3acc8a7de3f5898104c88eff1b8c9470693a652fbd6cea89b886d2a8488f2"
+    },
+    "layer-velvet-albedo.res": {
+      "bytes": 5592801,
+      "sha256": "3515f290ac4bfadeff82aa9a7e362a100498f9bf3c20b5eb3cc3fd65af8c712d"
+    },
+    "layer-velvet-normal.res": {
+      "bytes": 5592806,
+      "sha256": "1edb76e301122d509314907ce6e33b73302f1691785a450682d22fb2da2ddc71"
+    },
+    "layer-wood-albedo.res": {
+      "bytes": 5592801,
+      "sha256": "aabfb2417bd7184fa7ac2b1ca6c5a13020e474c3ce86cf4aaf13b22b041e19f7"
+    },
+    "layer-wood-normal.res": {
+      "bytes": 5592806,
+      "sha256": "f029353732b2747ddde6ed6b032738e9fec62256bcbbe8593382fc768a594f72"
+    },
+    "masking.gdshader": {
+      "bytes": 1271,
+      "sha256": "e3352a0e188bea3b1985e64f8b672b2c9ca31a684a388ca0adbf978036c0328c"
+    },
+    "screening.gdshader": {
+      "bytes": 2480,
+      "sha256": "6271a77db7b2d662e0da0d7342a8deb9c0769331c1e85669ae7d999ba7647af3"
+    },
+    "screening.json": {
+      "bytes": 12089,
+      "sha256": "7e94b1c95e14c83f867cd19dd389803646d565c8dc9a2cd8a6b7fa3e02822a14"
+    },
+    "screening_room.gd": {
+      "bytes": 12369,
+      "sha256": "26cc7e76b19acc64c599e8accb09a2a65b8a7f5aa488c6d979ace8f6bee81fec"
+    },
+    "seats-lighting.res": {
+      "bytes": 5592802,
+      "sha256": "27c7444cf4be6e4f752a1e959366876eff962d7198f8e4ca365b26417f16b3d7"
+    },
+    "seats-screen.res": {
+      "bytes": 1398498,
+      "sha256": "f3ebc21efb737aa0af6a38bc603fbd2d939343606b24752e80b0948abbfea6fa"
+    },
+    "seats.bin": {
+      "bytes": 682380,
+      "sha256": "4c0c145f722620402b3ffe3851aeb7653d4a4bba523530c9f0b25677aa5507aa"
+    },
+    "shell-lighting.res": {
+      "bytes": 5592802,
+      "sha256": "6fd152228ff37cf85ef3a37b6f93531b4f13487ca66fb548c440481bf8ae0b53"
+    },
+    "shell-screen.res": {
+      "bytes": 349922,
+      "sha256": "4f0c713e43020824ee42a2cd38bc679659630fc154c82ee9d398b2fa1f08c053"
+    },
+    "shell.bin": {
+      "bytes": 158988,
+      "sha256": "10cacbd47d5ad5c9f19b6c6bb061e2bbe0e8cb816ea3d968ee68d7e5b5aab39b"
+    }
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "revision": "snow-porch-v1",
+  "tuning": {
+    "exposure": 0.15,
+    "tint": [
+      0.92,
+      0.97,
+      1.08
+    ],
+    "agx_contrast": 1.25,
+    "far_blend": [
+      55.0,
+      105.0
+    ],
+    "snow_relief": 0.5,
+    "wood_relief": 0.7,
+    "wood_gain": 7.0,
+    "wood_spill_gain": 0.4,
+    "snow_spill_gain": 0.3
+  },
+  "cap": {
+    "degrees": 30.0,
+    "size": 1536,
+    "mean": [
+      0.0774,
+      0.10165,
+      0.14758
+    ]
+  },
+  "sky": {
+    "width": 8192,
+    "height": 4096,
+    "band_rows": [
+      1592,
+      2776
+    ],
+    "haze_km": 24.0,
+    "haze_gain": 0.85,
+    "terrain_coverage": 0.7887
+  },
+  "build": {
+    "blender": "5.2.2 LTS",
+    "eye": 1.65,
+    "deck_top": 0.4,
+    "rail_top": 1.05,
+    "rail_z": -2.15,
+    "near": {
+      "azimuth": 115.0,
+      "r0": 1.8,
+      "light_r": 150.0,
+      "r1": 520.0,
+      "columns": 384,
+      "ratio": 0.022
+    },
+    "porch_bake": {
+      "width": 2048,
+      "height": 2048,
+      "seconds": 52.6,
+      "samples": 256,
+      "mean": [
+        0.07428999990224838,
+        0.08681000024080276,
+        0.1128700003027916
+      ],
+      "coverage": 0.4019
+    },
+    "snow_bake": {
+      "width": 2048,
+      "height": 2048,
+      "seconds": 91.4,
+      "samples": 192,
+      "mean": [
+        0.14986999332904816,
+        0.17896999418735504,
+        0.2362699955701828
+      ],
+      "coverage": 0.9705
+    },
+    "porch_export": [
+      {
+        "kind": 0,
+        "vertices": 3909,
+        "triangles": 1303
+      }
+    ],
+    "snow_export": [
+      {
+        "kind": 1,
+        "vertices": 100485,
+        "triangles": 198912
+      }
+    ],
+    "pano": {
+      "width": 8192,
+      "rows": [
+        1592,
+        2776
+      ],
+      "samples": 96,
+      "beauty_seconds": 164.1,
+      "seconds": 181.2
+    }
+  }
+}

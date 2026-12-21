@@ -1,0 +1,25 @@
+{
+  "revision": "engawa-garden-v1",
+  "exposure": 0.27,
+  "tint": [
+    0.9,
+    0.95,
+    1.08
+  ],
+  "sky_curve": 0.4,
+  "agx_contrast": 1.25,
+  "relief": 0.7,
+  "spill_gain": 0.45,
+  "halo_spread": 0.45,
+  "lamp_gain": 1.0,
+  "glow": [
+    3.0,
+    1.35,
+    0.45
+  ],
+  "glow_curve": 0.5,
+  "rake_spacing": 0.075,
+  "rake_slope": 0.7,
+  "rake_shade": 0.22,
+  "rake_band": 0.6
+}
