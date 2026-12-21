@@ -1,0 +1,110 @@
+name: Installer
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 90
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check the version
+        id: version
+        run: |
+          version=$(PYTHONPATH=tools python3 -B -c 'import build_on_frame; print(build_on_frame.app_version())')
+          if [ "$GITHUB_REF_TYPE" = tag ] && [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match version $version in app/cinema.gd. Expected v$version."
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Fetch upstream's files
+        env:
+          SHA256: 8baf8d61b167776222a4249f5b961eec6ac2bead201ae7baeac9106083f9d248
+        run: |
+          url=$(jq -r '.downloads[0]' assets.json)
+          file="$RUNNER_TEMP/${url##*/}"
+          curl --fail --location --silent --show-error --retry 3 --output "$file" "$url"
+          echo "$SHA256  $file" | sha256sum --check
+          status=0
+          python3 tools/fetch_assets.py "$file" || status=$?
+          rm "$file"
+          [ "$status" -le 1 ]
+
+      - name: Fetch this fork's files
+        run: |
+          url=$(jq -r '.downloads[1]' assets.json)
+          cd "$RUNNER_TEMP"
+          curl --fail --location --silent --show-error --retry 3 --remote-name "$url" --remote-name "${url%/*}/SHA256SUMS"
+          sha256sum --check SHA256SUMS
+          python3 "$GITHUB_WORKSPACE/tools/fetch_assets.py" "${url##*/}"
+          rm "${url##*/}" SHA256SUMS
+
+      - name: Verify every asset
+        run: python3 tools/fetch_assets.py --check --verify
+
+      - name: Build
+        run: python3 tools/build_on_frame.py
+
+      - name: Prepare the release files
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          mkdir upload
+          mv "dist/$VERSION/FrameCinema-$VERSION-installer.sh" upload/
+          mv "dist/$VERSION/Install Frame Cinema.desktop" upload/Install.Frame.Cinema.desktop
+          cd upload
+          size=$(stat --format %s "FrameCinema-$VERSION-installer.sh")
+          if [ "$size" -ge 2147483648 ]; then
+            echo "::error::The installer is $size bytes. GitHub release files must be under 2 GiB (2147483648 bytes)."
+            exit 1
+          fi
+          sha256sum -- * > SHA256SUMS
+          cat SHA256SUMS
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: installer
+          path: upload/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 3
+
+  release:
+    needs: build
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: installer
+          path: upload
+
+      - name: Create the draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          VERSION: ${{ needs.build.outputs.version }}
+        run: |
+          cd upload
+          sha256sum --check SHA256SUMS
+          if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
+            echo "::error::A release for $GITHUB_REF_NAME already exists. Delete the draft before running this again."
+            exit 1
+          fi
+          gh release create "$GITHUB_REF_NAME" --draft --verify-tag --title "Frame Cinema (fork) $VERSION" \
+            --notes "Not tested on a headset yet. Test the installer and edit these notes before publishing." -- *
