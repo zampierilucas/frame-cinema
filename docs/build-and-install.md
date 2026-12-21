@@ -169,7 +169,7 @@ using `g++`, `cmake` and SteamVR's `libopenvr_api.so` in
 | Program | Source | How it was built |
 |---|---|---|
 | `panel_host` | `app/panel_host.cpp`, `app/stereo/` | `app/stereo/CMakeLists.txt` (with [ncnn](https://github.com/Tencent/ncnn) for 3D mode). Without 3D mode: `g++ -std=c++17 -O2 -I. panel_host.cpp -L/opt/steamvr/bin/linuxarm64 -lopenvr_api -lX11 -lXtst $(pkg-config --cflags --libs atspi-2 gobject-2.0 cairo) -o panel_host` |
-| `ambient_sampler` | `app/ambient_sampler.cpp` | `g++ -std=c++17 -O2 ambient_sampler.cpp -lX11 -lXrender -o ambient_sampler` |
+| `ambient_sampler` | `app/ambient_sampler.cpp` | `g++ -std=c++17 -O2 ambient_sampler.cpp -lX11 -lXrender -lXcomposite -lGL -o ambient_sampler` |
 | `native-ui/native_ui_renderer` | `app/native-ui/native_ui_renderer.cpp` | `g++ -std=c++17 -O2 -I. -Inative-ui native-ui/native_ui_renderer.cpp -L/opt/steamvr/bin/linuxarm64 -lopenvr_api -lEGL -lGLESv2 -pthread -Wl,-rpath,/opt/steamvr/bin/linuxarm64 -o native-ui/native_ui_renderer` |
 | `native-ui/libframe_native_ui.so` | `app/native-ui/frame_native_ui.cpp` | A Godot extension: `g++ -std=c++17 -O2 -fPIC -shared` against [godot-cpp](https://github.com/godotengine/godot-cpp) at commit `27d9dd23c83871e0619fca5dc2cddfbfd69e926a`, with `-DGDEXTENSION -DLINUX_ENABLED -DTHREADS_ENABLED -DUNIX_ENABLED -DXR_USE_TIMESPEC`, linking `libgodot-cpp.linux.template_release.arm64.a -lopenvr_api -ldl -pthread` |
 | `pose-sync/libframe_pose_sync.so`, `water-sync/libframe_water_sync.so` | `native/pose-sync/`, `native/water-sync/` | CMake against the same godot-cpp: `cmake -S native/pose-sync -B build -DGODOT_CPP_DIR=<godot-cpp> -DGODOTCPP_CUSTOM_API_FILE=<extension_api.json> -DCMAKE_BUILD_TYPE=Release` |
