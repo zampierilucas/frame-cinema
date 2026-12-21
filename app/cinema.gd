@@ -1532,6 +1532,7 @@ func _process(delta: float) -> void:
 	_tick_viewing_idle()
 	var timing_rid := get_viewport().get_viewport_rid()
 	frame_pacing.record(xr_active and _placement_session_state() in [OpenXRInterface.SESSION_STATE_VISIBLE, OpenXRInterface.SESSION_STATE_FOCUSED], Time.get_ticks_usec(), _scene_gpu_ms(), RenderingServer.viewport_get_measured_render_time_cpu(timing_rid))
+	_govern_render_scale(delta)
 	ui.tick_focus_hint(delta)
 	ui.sync_composition()
 	if ambient:
