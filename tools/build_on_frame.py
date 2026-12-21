@@ -75,7 +75,7 @@ def check_assets():
                if not (REPO / p).is_file() or (REPO / p).stat().st_size != e['bytes']]
     if missing:
         sys.exit(f'{len(missing)} data files are missing (first: {missing[0]}). '
-                 'Run: python3 tools/fetch_assets.py <Frame Cinema installer>')
+                 'Run python3 tools/fetch_assets.py on both downloads; see docs/build-and-install.md.')
     say(f'assets: all {len(manifest["files"])} files in place')
 
 

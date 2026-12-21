@@ -52,12 +52,12 @@
   },
   "shared_files": {
     "desert.json": {
-      "bytes": 51520,
-      "sha256": "e133bf09872e39311d7f98fb920cee8de206332ffcde59081e83993f9b80d75d"
+      "bytes": 51657,
+      "sha256": "b707d950bbb9acce806b47ea241b921082a0684d8953f12818a39173aab94c0f"
     },
     "desert_room.gd": {
-      "bytes": 9337,
-      "sha256": "06361803523a0868f554f9b856604bbb12ca2271fdbfc4559c2b221b532379de"
+      "bytes": 9483,
+      "sha256": "ae822751a9b14262500c0ea2097e4ee94f053cc70c365d58e68849400659729d"
     },
     "west-alcove.bin": {
       "bytes": 1931388,

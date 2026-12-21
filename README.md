@@ -18,9 +18,10 @@ page and itch.io are the original app, without the changes below.
   that profile from the Chrome Web Store.
 - **Jellyfin**, by [Aritz Lopez](https://github.com/cubedtear/frame-cinema). Type
   your server's address once; `http://` servers on a home network work too.
-- **4K output with hardware video decoding** for YouTube and Jellyfin, if you
-  build and install your own Chromium with V4L2 support. It isn't included.
-  Without it, both services use Chrome at 1080p.
+- **4K output with hardware video decoding** for YouTube and Jellyfin, using a
+  Chromium that you build and install with the scripts in `tools/chromium/`.
+  Without it, both services use Chrome at 1080p. The other services always use
+  Chrome, because this Chromium has no Widevine.
 
 ### Rooms
 
@@ -75,22 +76,26 @@ streaming services.
 
 ## Build and contribute
 
-You can't build the full fork from this repository alone yet. Git holds the code,
-room generators and build tools. Large files live outside it, and these aren't
-published yet:
+Git holds the code, room generators and build tools. Textures, meshes, Godot and
+the prebuilt native helpers come from two downloads, about 0.9 GB each:
 
-- the baked textures and meshes for the ten new rooms
-- the larger Coast and Desert skies
-- the patched Godot binary
+- [FrameCinema-0.5.21-installer.sh](https://github.com/sframelab/frame-cinema/releases/download/v0.5.21/FrameCinema-0.5.21-installer.sh),
+  upstream's installer, for the files this fork shares with it
+- [frame-cinema-assets-0.5.21-1.tar.gz](https://github.com/zampierilucas/frame-cinema/releases/download/assets-0.5.21-1/frame-cinema-assets-0.5.21-1.tar.gz),
+  this fork's own files: the ten new rooms, the larger Coast and Desert skies and
+  the patched Godot
 
-The remaining assets come from upstream's 0.5.21 installer. The script reports the
-files that differ:
+Put both in the repository folder and run the script on each:
 
 ```sh
 git clone https://github.com/zampierilucas/frame-cinema.git
 cd frame-cinema
 python3 tools/fetch_assets.py FrameCinema-0.5.21-installer.sh
+python3 tools/fetch_assets.py frame-cinema-assets-0.5.21-1.tar.gz
+python3 tools/build_on_frame.py          # run on the headset in Desktop Mode
 ```
+
+The first fetch lists the files that the second one supplies. That's expected.
 
 The new rooms' generators are in `rooms/<name>/`. See
 [Getting started](release/GETTING-STARTED.md) for controls and
@@ -111,7 +116,7 @@ The new rooms' generators are in `rooms/<name>/`. See
 | `rooms/coast/tools/` | Coast floor geometry and lighting tools |
 | `rooms/<name>/` | Generators and packing tools for the new rooms |
 | `native/` | Pose and water reflection extensions |
-| `tools/` | Asset fetching and build scripts |
+| `tools/` | Asset fetching and build scripts, including Chromium and the patched Godot |
 | `docs/` | Developer guides |
 
 ## License and credits

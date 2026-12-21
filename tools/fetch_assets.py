@@ -9,12 +9,16 @@ The source can be:
   - an installer:        FrameCinema-0.5.21-installer.sh
   - its archive:         frame-cinema-0.5.21-linux-arm64.tar.gz
   - an installed copy:   ~/.local/share/frame-cinema/app/versions/0.5.21  (on a Steam Frame)
+  - this fork's assets:  frame-cinema-assets-0.5.21-1.tar.gz
 
     python tools/fetch_assets.py FrameCinema-0.5.21-installer.sh
+    python tools/fetch_assets.py frame-cinema-assets-0.5.21-1.tar.gz
     python tools/fetch_assets.py --check          # only list what is missing
 
-An older release supplies matching files and reports the rest as missing or
-different. Requires Python 3.8 or later, with no additional packages.
+This version needs both downloads, in either order. The first run lists what the
+other one supplies and exits with status 1. An older release supplies matching
+files and reports the rest as missing or different. Requires Python 3.8 or
+later, with no additional packages.
 """
 import argparse
 import hashlib
@@ -109,15 +113,18 @@ def main():
     missing = sorted(set(wanted) - set(filled) - set(mismatched))
     print(f'Copied {len(filled)} files from {args.source.name}.')
     if mismatched:
-        print(f'{len(mismatched)} files in that release differ from this version (a different release?):')
+        print(f'{len(mismatched)} files in it differ from this version and were not copied:')
         for path in sorted(mismatched)[:20]:
             print('  differs', path)
     if missing:
-        print(f'{len(missing)} files are not in that release:')
+        print(f'{len(missing)} files are not in it:')
         for path in missing[:20]:
             print('  missing', path)
     if mismatched or missing:
-        print(f'Use the Frame Cinema {manifest["version"]} release to fill in the rest.')
+        print(f'{total - len(mismatched) - len(missing)} of {total} files are in place. '
+              'Run this script again on the other download to fill in the rest:')
+        for url in manifest['downloads']:
+            print('  ' + url)
         return 1
     print(f'All {total} files are in place.')
     return 0

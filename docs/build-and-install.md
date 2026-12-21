@@ -9,8 +9,9 @@ On the Steam Frame:
 - SteamOS for ARM64 with SteamVR.
 - Google Chrome, the ARM64 Flatpak, from Discover in Desktop Mode. The app does
   not include Chrome or its video DRM.
-- Python 3.11 or later (`python3 --version` in Konsole) and about 6 GB free while
-  building: the build folder, the package and the installer are each about 1 GB.
+- Python 3.11 or later (`python3 --version` in Konsole) and about 8 GB free while
+  building: the build folder is about 2.3 GB, and the package and the installer
+  are about 1.8 GB each.
 
 For editing and previews on a PC:
 
@@ -21,20 +22,30 @@ For editing and previews on a PC:
 ## 1. Get the code and assets
 
 ```sh
-git clone https://github.com/sframelab/frame-cinema.git
+git clone https://github.com/zampierilucas/frame-cinema.git
 cd frame-cinema
 ```
 
-Room textures, meshes, Godot and prebuilt native helpers come from the release
-download. [`assets.json`](../assets.json) records their sizes and SHA-256 hashes.
-Fetch them with:
+Room textures, meshes, Godot and prebuilt native helpers come from two downloads.
+[`assets.json`](../assets.json) records their sizes and SHA-256 hashes.
+
+| Download | Supplies |
+|---|---|
+| [FrameCinema-0.5.21-installer.sh](https://github.com/sframelab/frame-cinema/releases/download/v0.5.21/FrameCinema-0.5.21-installer.sh) from upstream | The native programs and the original rooms, except the Coast and Desert skies |
+| [frame-cinema-assets-0.5.21-1.tar.gz](https://github.com/zampierilucas/frame-cinema/releases/download/assets-0.5.21-1/frame-cinema-assets-0.5.21-1.tar.gz) from this fork | The new rooms, the larger Coast and Desert skies and the patched Godot |
+
+Run the script on each, in either order:
 
 ```sh
 python3 tools/fetch_assets.py FrameCinema-0.5.21-installer.sh
+python3 tools/fetch_assets.py frame-cinema-assets-0.5.21-1.tar.gz
 ```
 
-The source can be the installer from the
-[Releases page](https://github.com/sframelab/frame-cinema/releases), a locally built `.tar.gz`, or, on a headset that already has this version installed, the installed copy:
+The first run lists the files still needed and exits with status 1. The second
+ends with `All 265 files are in place.`
+
+The source can also be a locally built `.tar.gz` or, on a headset, an installed
+copy. An installed upstream 0.5.21 supplies the same files as its installer:
 
 ```sh
 python3 tools/fetch_assets.py ~/.local/share/frame-cinema/app/versions/0.5.21
@@ -44,13 +55,21 @@ python3 tools/fetch_assets.py ~/.local/share/frame-cinema/app/versions/0.5.21
 Add `--verify` to check hashes too. An older release supplies matching assets
 and reports the rest as missing.
 
-What comes from the release:
+What comes from the downloads:
 
 | Files | What they are |
 |---|---|
 | `app/godot` | Godot 4.7.2-stable for Linux ARM64 with [godot#124811](https://github.com/godotengine/godot/pull/124811) (by-region subpass dependencies, needed for foveated rendering), built with `scons platform=linuxbsd arch=arm64 target=editor production=yes` and Godot's buildroot SDK (`4.7.2.stable.fdm.ed1daf0bf`). The official build also runs, without foveation |
 | `app/panel_host`, `app/ambient_sampler`, `app/controller_layer`, `app/native-ui/native_ui_renderer` and the `lib*.so` files | Native programs and Godot extensions built on the headset; see [Native helpers](#the-native-helpers) |
-| Everything else under `app/coast`, `app/desert`, `app/lunar`, `app/starship`, `app/ambient-contact`, `app/stereo/model` | Room data: baked light maps, textures, meshes, star data and the 2D-to-3D depth model |
+| Everything else under `app/coast`, `app/desert`, `app/lunar`, `app/starship`, `app/ambient-contact`, `app/stereo/model` and the new rooms' folders | Room data: baked light maps, textures, meshes, star data and the 2D-to-3D depth model |
+
+After changing an asset, update its entry in `assets.json`. To pack the files that
+differ from upstream's release, raise the number in the last `downloads` entry and
+run:
+
+```sh
+python3 tools/pack_assets.py --output DIR
+```
 
 ## 2. Set a build version
 
@@ -122,6 +141,24 @@ requirements or other errors. Panel logs are in `~/.local/share/FrameCinema/logs
   or the room (`observe-request.json`) in `$XDG_RUNTIME_DIR/frame-cinema`. In
   Steam, set the launch options to `FRAME_CINEMA_DEVELOPER=1 %command%`. They're
   off otherwise.
+
+## The patched Godot
+
+`tools/godot/build.sh` builds `app/godot` on an x86-64 Linux PC: Godot
+4.7.2-stable with `by-region-subpass-dependencies.patch`
+([godot#124811](https://github.com/godotengine/godot/pull/124811)). It downloads
+the source, ARM64 toolchain and AccessKit into `~/src/godot-fdm`; set
+`GODOT_WORKDIR` to use another folder. Copy
+`godot/bin/godot.linuxbsd.editor.arm64` from there to `app/godot`.
+
+## Chromium with hardware decoding
+
+`tools/chromium/build.sh` cross-builds Chromium for ARM64 with V4L2 decoding and
+`v4l2-coded-size.patch`. It works in `~/src/chromium-v4l2`, or the folder in
+`CHROMIUM_WORKDIR`; set `TAG` to choose a version. Then run
+`tools/chromium/deploy.sh <ssh-host>` to install it on the headset (`-n` for a dry
+run). Only YouTube and Jellyfin use this build. It doesn't update itself, so
+rebuild it when Chromium releases security fixes.
 
 ## The native helpers
 

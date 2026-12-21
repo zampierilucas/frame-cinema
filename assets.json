@@ -1,7 +1,11 @@
 {
  "schema": 1,
  "version": "0.5.21",
- "about": "Room data and prebuilt programs that live in the release download, not in git. Fill them in with: python tools/fetch_assets.py <FrameCinema installer>",
+ "about": "Room data and prebuilt programs that live in release downloads, not in git. Fill them in by running python tools/fetch_assets.py on each of the downloads.",
+ "downloads": [
+  "https://github.com/sframelab/frame-cinema/releases/download/v0.5.21/FrameCinema-0.5.21-installer.sh",
+  "https://github.com/zampierilucas/frame-cinema/releases/download/assets-0.5.21-1/frame-cinema-assets-0.5.21-1.tar.gz"
+ ],
  "files": {
   "app/ambient-contact/room3-contact.res": {
    "bytes": 179868,
@@ -393,10 +397,146 @@
    "bytes": 1931388,
    "sha256": "f85e15551fed7c6ac20f952ef46adfc9b9f24fa9d072e9806ee5028c29c2d021"
   },
+  "app/engawa/cedar-albedo.res": {
+   "bytes": 5592801,
+   "sha256": "e56e17a2bedf3917db7d14308f70923d3d6cb6d9a532b0efcbfe46b2de7bf2ae"
+  },
+  "app/engawa/cedar-normal.res": {
+   "bytes": 5592806,
+   "sha256": "403c4ed682059399bfbf521a9a91efb37c734229daf721bad1b22ca0a153de69"
+  },
+  "app/engawa/engawa.bin": {
+   "bytes": 2533432,
+   "sha256": "c268c1439900d9ade2616420fb24d57f29265b02faf9a9fa530a890f78f51a1b"
+  },
+  "app/engawa/gravel-albedo.res": {
+   "bytes": 5592801,
+   "sha256": "a40e605858e768ef16730134cc59b83502a6d31cd304b821404aa074c60067a1"
+  },
+  "app/engawa/gravel-normal.res": {
+   "bytes": 5592806,
+   "sha256": "29a1fd94d0be9baa93af435b230e2f9e0fb756f77639dfb395b59fa47be656d1"
+  },
+  "app/engawa/hinoki-albedo.res": {
+   "bytes": 22370017,
+   "sha256": "529dbdde4636290e66cc616344c6534caadf31faea5281b3c9e276eeb82c953f"
+  },
+  "app/engawa/hinoki-normal.res": {
+   "bytes": 22370022,
+   "sha256": "1df894d342ab0e9daf175279bdba8fec8270e66411f951e70731971d97e96cc6"
+  },
+  "app/engawa/lantern-albedo.res": {
+   "bytes": 1398497,
+   "sha256": "22bddc52ee0e63f080487110ad3e1669eedb61836ddf770d88e3bace443f1329"
+  },
+  "app/engawa/lantern-normal.res": {
+   "bytes": 1398502,
+   "sha256": "b095359e599cf299c6f6b78394ef23a38c2c602abb1b5942358bd4fb442b282d"
+  },
+  "app/engawa/lighting.res": {
+   "bytes": 5592802,
+   "sha256": "ca194de7d6233b7ebee58930a373d41a1b488c7ee68570f347efab91a4fb3903"
+  },
+  "app/engawa/moss-albedo.res": {
+   "bytes": 5592801,
+   "sha256": "6c3516021be77367a4ad402b1ab865452b33add7501689e9489f4b4055b19625"
+  },
+  "app/engawa/moss-normal.res": {
+   "bytes": 5592806,
+   "sha256": "c358819d8db6de88e50b517d36e35efa7082395d61b54cf3465afc8e2b55b0f3"
+  },
+  "app/engawa/plaster-albedo.res": {
+   "bytes": 5592801,
+   "sha256": "16d6afa61d23565c537d0bd93cb863ef0b3bc5429616cf3963dc183f7302e3bd"
+  },
+  "app/engawa/plaster-normal.res": {
+   "bytes": 5592806,
+   "sha256": "f2ac4dda0af8b0cab3792ef3e3df47f98db20f1f9ecf7687a6ba3afb78af0a8f"
+  },
+  "app/engawa/rock-albedo.res": {
+   "bytes": 15030433,
+   "sha256": "2890803776f434e60e1342112628c5923e10da664138bc73281494d0df883591"
+  },
+  "app/engawa/rock-normal.res": {
+   "bytes": 3758246,
+   "sha256": "38171f4f9336c60253a482b69733225617baba014f3ea96b07914683ea96b173"
+  },
+  "app/engawa/sky.res": {
+   "bytes": 44739650,
+   "sha256": "b650a421336266e92558c732b2acbb34b0c283874bf4c0cf5beb91a90faf6a33"
+  },
+  "app/engawa/tatami-albedo.res": {
+   "bytes": 22370017,
+   "sha256": "1970bc2c3fd4fca178cf7d0e079cbb7940ff32c50ee19df8096013edfd40be85"
+  },
+  "app/engawa/tatami-normal.res": {
+   "bytes": 22370022,
+   "sha256": "5beb2b97d62d10e6b07902d3331fb09b26ac3e1c5d333c6e96a29852f069cc09"
+  },
   "app/godot": {
    "bytes": 139465200,
    "sha256": "539c1d1035bd9d5ec97815c92fc8a11529394a69846606399519939d63d1aacf",
    "exec": true
+  },
+  "app/hdri/gravelly_sand-albedo.res": {
+   "bytes": 5592801,
+   "sha256": "814b37ea2d4eba46919f77f1b00b8d5913dbe30252c94a1cc7a0b2764577ed24"
+  },
+  "app/hdri/gravelly_sand-normal.res": {
+   "bytes": 5592801,
+   "sha256": "641c6c06c618d3ec9dfb5def4f7555d2d439f268ca1f5da47baf9d4af60d0d88"
+  },
+  "app/hdri/kloppenheim_02-sky.res": {
+   "bytes": 44739650,
+   "sha256": "8d69d9ea9e9a037002234371d2d33acfc5f6f9b979b529db3b4984525f16140a"
+  },
+  "app/hdri/qwantani_night-sky.res": {
+   "bytes": 44739650,
+   "sha256": "acbde9e4bc76c0ac53770cf974f9c6f4e85212a18743c044eb4ca598f8826c8f"
+  },
+  "app/hdri/rogland_clear_night-sky.res": {
+   "bytes": 44739650,
+   "sha256": "0410a3b1e8a6ad74a1f09cbe46a064af4800a9c6fac4ac0e4a018d0b1fe1509f"
+  },
+  "app/hdri/withered_grass-albedo.res": {
+   "bytes": 5592801,
+   "sha256": "9697a25ab41a80f788b44c4d4623626ea9ec1cef42854faaaddb6e6ec403e6ac"
+  },
+  "app/hdri/withered_grass-normal.res": {
+   "bytes": 5592801,
+   "sha256": "8259b321ba883a8a0357d2abbb64be3f7ea9f035742dfed807237e43dd67ffc7"
+  },
+  "app/lake/pier-lighting.res": {
+   "bytes": 1398498,
+   "sha256": "cfb1f931010d03a09a37eaf104713eabfc69c7630aa07739869d2d6f09d06ec2"
+  },
+  "app/lake/pier.bin": {
+   "bytes": 2461752,
+   "sha256": "35a87ece3445c615365e69fef5fdaa1aa9c07034fc42e44c9686e2d580653607"
+  },
+  "app/lake/planks-albedo.res": {
+   "bytes": 22370017,
+   "sha256": "a1360d9985c21708b16a779c03c4c9bbb4c0a72f2a28a3e53de44b89e3568bce"
+  },
+  "app/lake/planks-normal.res": {
+   "bytes": 22370022,
+   "sha256": "a1fccb10d289b6c3045435f1eb87baab490a723b23413109d339d3dda821134b"
+  },
+  "app/lake/poles-albedo.res": {
+   "bytes": 22370017,
+   "sha256": "b0ff66c3c69b78319d6080bb3abe3433d231bffaf94cf5a825b829c6edfabb75"
+  },
+  "app/lake/poles-normal.res": {
+   "bytes": 22370022,
+   "sha256": "4abf740bcf54af8365581334ac25ab8943a4aa037c974269c43534407d7791ac"
+  },
+  "app/lake/sky-cap.res": {
+   "bytes": 3146146,
+   "sha256": "0e445edc42c32b4cb40024f8403b9ba64b54ae350f426ab5f3db1cea53b518a7"
+  },
+  "app/lake/sky.res": {
+   "bytes": 44739650,
+   "sha256": "7247db2a74e0c664ff83945f21ee7edbe8d02bcf9298f325ed28061a8217285c"
   },
   "app/lib/libSPIRV-Tools-opt.so": {
    "bytes": 2315456,
@@ -415,6 +555,126 @@
    "bytes": 2496088,
    "sha256": "212dba5d9f936d28aba4878c33d79545ebeffc4243696448a762d2643d392574",
    "exec": true
+  },
+  "app/lighthouse/layer-ceiling-albedo.res": {
+   "bytes": 5592801,
+   "sha256": "68e6119725e605201dce7b3ae275632c639dbf817f5d680bc57157aeaccaef38"
+  },
+  "app/lighthouse/layer-ceiling-normal.res": {
+   "bytes": 5592806,
+   "sha256": "dfa36d3ba19c699aab9b5cd5d8617b4a440f7095ff8f1229202fd89cddac250b"
+  },
+  "app/lighthouse/layer-clock-albedo.res": {
+   "bytes": 1398497,
+   "sha256": "130d5a36a2fd2172cfa6891c6f1c3b35c434a4b17ec4cfd980300f7a99782a56"
+  },
+  "app/lighthouse/layer-clock-normal.res": {
+   "bytes": 1398502,
+   "sha256": "a70d77f8729490bfc9c22a6aaf72537a01d633facb108ad06a95948e075218be"
+  },
+  "app/lighthouse/layer-crate-albedo.res": {
+   "bytes": 1398497,
+   "sha256": "62d659e87635b515291b3ccf3f896e9bff5f326d7c4d5906fec189df111bb205"
+  },
+  "app/lighthouse/layer-crate-normal.res": {
+   "bytes": 1398502,
+   "sha256": "a1b0f9a3d4bbfe432d852f668884dbb7946f11910eaf4384069a856cfce4e937"
+  },
+  "app/lighthouse/layer-door-albedo.res": {
+   "bytes": 5592801,
+   "sha256": "c90cf48a0af68bba79b9a2d0e3a23de5e5bc82496606bcc8602211b16dc03b3c"
+  },
+  "app/lighthouse/layer-door-normal.res": {
+   "bytes": 5592806,
+   "sha256": "7e8b36fc02574fd92e2711d270a2b53b51629c8bb29adc020bbd02e6dc8ca250"
+  },
+  "app/lighthouse/layer-floor-albedo.res": {
+   "bytes": 5592801,
+   "sha256": "43fda996492a6b35b7a5f249d2dcf1a6bed16ff05dfbd4d715e2efb7759a603c"
+  },
+  "app/lighthouse/layer-floor-normal.res": {
+   "bytes": 5592806,
+   "sha256": "26ca2b53553279075f88395bc062ce29a0347dd75b3969695a31570e815a7b81"
+  },
+  "app/lighthouse/layer-lifebuoy-albedo.res": {
+   "bytes": 1398497,
+   "sha256": "04f74dd456c32c5dae2caa857c05548f051ab0089031414cd7105b66f8efb5a7"
+  },
+  "app/lighthouse/layer-lifebuoy-normal.res": {
+   "bytes": 1398502,
+   "sha256": "e23a896bbc6beb5d1aa78258d412c79cafb46ec51284b28d7e121e46c46bfb12"
+  },
+  "app/lighthouse/layer-plaster-albedo.res": {
+   "bytes": 5592801,
+   "sha256": "79cac20534970af7e0e8a553ae59a55e9054be4684ae01dc17f0863c9bb5dd58"
+  },
+  "app/lighthouse/layer-plaster-normal.res": {
+   "bytes": 5592806,
+   "sha256": "4b3351c5396a51d139a264efbdaeaaf3f7fd59cbb13dbc7d045909ba8ba6c108"
+  },
+  "app/lighthouse/layer-radio-albedo.res": {
+   "bytes": 1398497,
+   "sha256": "a4969177eccb919f325d84f58410b8a8f25b80412ec592a95bcf556058326651"
+  },
+  "app/lighthouse/layer-radio-normal.res": {
+   "bytes": 1398502,
+   "sha256": "8c3719041059dd4b41e4baff8cdd5b50dd909dfb30b49f4a296d18119880e984"
+  },
+  "app/lighthouse/layer-radio_accessories-albedo.res": {
+   "bytes": 1398497,
+   "sha256": "fe47949df8806e887bd824004d51d8ed74f280018d68ca80c8ab74f6142df227"
+  },
+  "app/lighthouse/layer-radio_accessories-normal.res": {
+   "bytes": 1398502,
+   "sha256": "adc8d7a7543fd88c7b4c7b98bc66fe2b11665af8c091f3df86920d75cbc20996"
+  },
+  "app/lighthouse/layer-sconce-albedo.res": {
+   "bytes": 1398497,
+   "sha256": "633e697fd00f4fcbb3a99b4065812b4db4fa812c17dce59e62c4a3e0b555d1ca"
+  },
+  "app/lighthouse/layer-sconce-normal.res": {
+   "bytes": 1398502,
+   "sha256": "802161dd46788fae0fe549a2e5c3f287d21b2eb67d83901cb885f2c149fedaa8"
+  },
+  "app/lighthouse/layer-stool-albedo.res": {
+   "bytes": 1398497,
+   "sha256": "870f29cf9cd6ef442d09c3da39dc0d0c208b6a2629495f01022a8202e8fa59d8"
+  },
+  "app/lighthouse/layer-stool-normal.res": {
+   "bytes": 1398502,
+   "sha256": "623c4ed2c6512d829ec2a7b5678a4f74e8d71e7a4c5590fb1b2c1f34b08d34ff"
+  },
+  "app/lighthouse/props-lighting.res": {
+   "bytes": 1398498,
+   "sha256": "b5c85a298451ee435c06cdf48942ff509fe4e681c65f768550c1494670544352"
+  },
+  "app/lighthouse/props-screen.res": {
+   "bytes": 349922,
+   "sha256": "07dfcd4295c84cde692a691b11d64186afd26d3772255572d1eeb6adaa7bf32d"
+  },
+  "app/lighthouse/props.bin": {
+   "bytes": 3124864,
+   "sha256": "b186796f14a07efe0fa6b620e397b9f30f08f13a641de40678891b2165ace484"
+  },
+  "app/lighthouse/shell-lighting.res": {
+   "bytes": 5592802,
+   "sha256": "7c8bf253fc597ce9acd982ab891a22c8c26d218ceac83a5b6f1dabc29802c205"
+  },
+  "app/lighthouse/shell-screen.res": {
+   "bytes": 1398498,
+   "sha256": "1bae96f58a01c35ae222dbd6c6bf44b641ace429b6df2db2b315a11dff557151"
+  },
+  "app/lighthouse/shell.bin": {
+   "bytes": 198360,
+   "sha256": "e0f682ac879b3bf41189d11e3dbb75c44199c211a6a4f43d01a8b78d6d490c89"
+  },
+  "app/lighthouse/sky-cap.res": {
+   "bytes": 3146146,
+   "sha256": "5f30e99498c0674623f85d1319ab9f5dc7b1aa716583d2fc02666d4428557ecf"
+  },
+  "app/lighthouse/sky.res": {
+   "bytes": 44739650,
+   "sha256": "21d9b4f1296c2d8fdafde05f1c82a02806db656a37d307b6db46b89e4a077bc1"
   },
   "app/lunar/128-lighting.res": {
    "bytes": 5592802,
@@ -512,6 +772,10 @@
    "bytes": 8867208,
    "sha256": "4bc15e9c601748c7552dbc4485d74eab71db3b1e392a64f24c15542e0a847636"
   },
+  "app/namaqualand/sky.res": {
+   "bytes": 44739650,
+   "sha256": "af3a5ca239fc62488a5c35ef6128db2a82b83fbc9fe7a12e9b1d435c3fd99c9b"
+  },
   "app/native-ui/libframe_native_ui.so": {
    "bytes": 970184,
    "sha256": "8576358a2c12ca87599a0bbaa294c8f733fe867d27e27a0d70131d0b23166b66"
@@ -520,6 +784,42 @@
    "bytes": 79696,
    "sha256": "ef70fdfbd367dab6d8662dc3f8f3d14d1dd1278bdf69be8cf37064b9fbdbeb5a",
    "exec": true
+  },
+  "app/openair/grass-albedo.res": {
+   "bytes": 5592801,
+   "sha256": "361587b8462816d4ccbe04873cdbbee811f332952146245577995f7589838ee5"
+  },
+  "app/openair/grass-normal.res": {
+   "bytes": 5592806,
+   "sha256": "f7f8ae1c66d580e880feef8f137ec0aba1fc6204f6605930253af1ef8d591a3a"
+  },
+  "app/openair/lawn-lighting.res": {
+   "bytes": 5592802,
+   "sha256": "94c01551ed6407e6f31f935367dd58659e285760097d1f50d6b433247876aba8"
+  },
+  "app/openair/openair.bin": {
+   "bytes": 3247656,
+   "sha256": "416a3ebd2ce88872661192d207406925db134ce8613b0be2a6159c5fa9eaa151"
+  },
+  "app/openair/props-lighting.res": {
+   "bytes": 5592802,
+   "sha256": "a57e8887814fe89741076e40317d3e314f4c92d94ce942c70d2ca7f523880524"
+  },
+  "app/openair/sky-cap.res": {
+   "bytes": 3146146,
+   "sha256": "96a588146e3f1fd4bd4639629acfe3e54d3060f896c821a01d5f83798bc0d392"
+  },
+  "app/openair/sky.res": {
+   "bytes": 44739650,
+   "sha256": "3ddd7e631a52b986b50fc77b51e4d3cde1a727850e443b07651d566fe09b3f38"
+  },
+  "app/openair/wood-albedo.res": {
+   "bytes": 1398497,
+   "sha256": "5b0fa4b5bb0f53525e27ac7ea1e40c7ee7ad9b3c6733e0aed7a712e3d554f1f3"
+  },
+  "app/openair/wood-normal.res": {
+   "bytes": 1398502,
+   "sha256": "125b3c0483f561a46bddda230d18cc6eb0e00a25f34cebac9ddcd596166875b6"
   },
   "app/panel_host": {
    "bytes": 7239160,
@@ -533,6 +833,106 @@
   "app/scene-owner/libframe_scene_owner_broker.so": {
    "bytes": 891416,
    "sha256": "4f98a0b2dfec18cb4c90888fe133c311a67e57ede96506f3fedfefa3040463fa"
+  },
+  "app/screening/fixtures-lighting.res": {
+   "bytes": 349922,
+   "sha256": "8292e2b8de967dd2e27b09714dcd22a9705f8e80b836b76c45e5193e5e70a043"
+  },
+  "app/screening/fixtures-screen.res": {
+   "bytes": 22242,
+   "sha256": "3679e567aaebde1ee475d780e43c1c55db718f05b4cebee3e559f2d52333ef50"
+  },
+  "app/screening/fixtures.bin": {
+   "bytes": 95076,
+   "sha256": "50a24b0126b80ecb70a4d089321976d23732bcd7d40fad12b12d1bd6f2bde6c6"
+  },
+  "app/screening/layer-carpet-albedo.res": {
+   "bytes": 5592801,
+   "sha256": "41b85d923638bf86065ff878efe7949767a2133877b3b5d7eacf4ef726545c1d"
+  },
+  "app/screening/layer-carpet-normal.res": {
+   "bytes": 5592806,
+   "sha256": "4df3acc8a7de3f5898104c88eff1b8c9470693a652fbd6cea89b886d2a8488f2"
+  },
+  "app/screening/layer-velvet-albedo.res": {
+   "bytes": 5592801,
+   "sha256": "3515f290ac4bfadeff82aa9a7e362a100498f9bf3c20b5eb3cc3fd65af8c712d"
+  },
+  "app/screening/layer-velvet-normal.res": {
+   "bytes": 5592806,
+   "sha256": "1edb76e301122d509314907ce6e33b73302f1691785a450682d22fb2da2ddc71"
+  },
+  "app/screening/layer-wood-albedo.res": {
+   "bytes": 5592801,
+   "sha256": "aabfb2417bd7184fa7ac2b1ca6c5a13020e474c3ce86cf4aaf13b22b041e19f7"
+  },
+  "app/screening/layer-wood-normal.res": {
+   "bytes": 5592806,
+   "sha256": "f029353732b2747ddde6ed6b032738e9fec62256bcbbe8593382fc768a594f72"
+  },
+  "app/screening/seats-lighting.res": {
+   "bytes": 5592802,
+   "sha256": "27c7444cf4be6e4f752a1e959366876eff962d7198f8e4ca365b26417f16b3d7"
+  },
+  "app/screening/seats-screen.res": {
+   "bytes": 1398498,
+   "sha256": "f3ebc21efb737aa0af6a38bc603fbd2d939343606b24752e80b0948abbfea6fa"
+  },
+  "app/screening/seats.bin": {
+   "bytes": 682380,
+   "sha256": "4c0c145f722620402b3ffe3851aeb7653d4a4bba523530c9f0b25677aa5507aa"
+  },
+  "app/screening/shell-lighting.res": {
+   "bytes": 5592802,
+   "sha256": "6fd152228ff37cf85ef3a37b6f93531b4f13487ca66fb548c440481bf8ae0b53"
+  },
+  "app/screening/shell-screen.res": {
+   "bytes": 349922,
+   "sha256": "4f0c713e43020824ee42a2cd38bc679659630fc154c82ee9d398b2fa1f08c053"
+  },
+  "app/screening/shell.bin": {
+   "bytes": 158988,
+   "sha256": "10cacbd47d5ad5c9f19b6c6bb061e2bbe0e8cb816ea3d968ee68d7e5b5aab39b"
+  },
+  "app/snowporch/deck-albedo.res": {
+   "bytes": 5592801,
+   "sha256": "bf264702e83708b502d9319f9a16ea495c4818ddb3c57d15fef0ac5acf606aa9"
+  },
+  "app/snowporch/deck-normal.res": {
+   "bytes": 5592806,
+   "sha256": "71e94ff279ff92c15fe4c53c398491515dfb576896ec4b8892c3f3d7dba40296"
+  },
+  "app/snowporch/porch-lighting.res": {
+   "bytes": 5592802,
+   "sha256": "798fbd66606ec1e5649f67d433df2cd8bcd9330ae47513c0e52c92850da922e3"
+  },
+  "app/snowporch/porch.bin": {
+   "bytes": 172016,
+   "sha256": "8050c2423c700c04124ea7937f796c615e788187844639a9322fdc61e9d6e3c1"
+  },
+  "app/snowporch/sky-cap.res": {
+   "bytes": 3146146,
+   "sha256": "6f5e933db527b56de870dabe0d7c97fbc4e2f0d0d2e78e55cf6a02ec4ce5b612"
+  },
+  "app/snowporch/sky.res": {
+   "bytes": 44739650,
+   "sha256": "68469320e3b3d1f4845cd7bba74573d346e8488712a8805fcdff7f138464d069"
+  },
+  "app/snowporch/snow-albedo.res": {
+   "bytes": 5592801,
+   "sha256": "bd6506311b4497ddea752135c41c37eb18c9a929892f610e1b9c9a4baaeb2ec4"
+  },
+  "app/snowporch/snow-lighting.res": {
+   "bytes": 5592802,
+   "sha256": "db975185d01a7ee1d0bec7ce1787a38cde008c0335fe6d402500413bf343b2f2"
+  },
+  "app/snowporch/snow-normal.res": {
+   "bytes": 5592806,
+   "sha256": "c250dab90cd227b412494146f9dd66ed5cc5f8028b5dd57ee9853f83a1140419"
+  },
+  "app/snowporch/snow.bin": {
+   "bytes": 6406364,
+   "sha256": "91e5e81ca967c9e298717a09ae08df1d8b51ae1f4c428071c725c43587e40e6e"
   },
   "app/starship/cities.dat": {
    "bytes": 1363572,
